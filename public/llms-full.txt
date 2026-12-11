@@ -713,20 +713,27 @@ lock** switch. Stricter rules always start right away.
 **Commitment Lock** is a free, separate, open-source helper app (package
 neth.iecal.curbox.antiuninstall) that runs the commitment lock. Anti-uninstall used
 to live inside Curbox; it now lives only in this app. It works with every Curbox
-variant (Google Play, F-Droid, GitHub). It has no internet permission. Download:
+variant (Google Play, F-Droid, GitHub). It has no internet permission. It is a
+separate app with its own terms of use and privacy policy, shown inside the app;
+they differ from Curbox's, and the curbox.app terms and privacy pages cover Curbox
+only. Download:
 GitHub releases (https://github.com/curbox-app/curbox-android/releases/latest, the
 file starting with commitment-lock). F-Droid and Google Play listings are coming
 soon. Android 8 or newer.
 
 - **While locked** (Android device owner role): Curbox and Commitment Lock cannot
   be uninstalled; on Android 11+ they cannot be force stopped or have their data
-  cleared; the phone cannot start in safe mode or be erased from Settings; Curbox's
-  accessibility service turns itself back on; USB debugging stays off if chosen;
+  cleared; the phone cannot start in safe mode, be erased from Settings, add users or
+  switch to a guest or another user; Curbox's accessibility service turns itself
+  back on; USB debugging stays off if chosen;
   looser Curbox changes set to "After I unlock" keep waiting.
 - **Cannot stop**: a full reset from recovery mode (which erases everything).
 - **Setup**: needs Shizuku or a computer, once. No root. With Shizuku, tap "Set up
-  with Shizuku"; signed-in account apps pause for a few seconds and come back (you
-  stay signed in). With a computer: sign out of every account, then run
+  with Shizuku"; it takes a few seconds. On Android 12 and newer you stay signed in
+  to every account and no apps are paused: setup briefly marks the phone's first-time
+  setup as unfinished (when Android allows a new device owner), then sets it back.
+  On Android 11 and older, sign out of accounts if Android refuses over them. With a
+  computer: sign out of every account, then run
   `adb shell "pm grant neth.iecal.curbox.antiuninstall android.permission.WRITE_SECURE_SETTINGS; dpm set-device-owner neth.iecal.curbox.antiuninstall/.AdminReceiver"`
   and sign back in. A phone can have only one device owner.
 - **Unlock**: by a wait of some days (starts only when you ask, can be called off,
