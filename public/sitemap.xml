@@ -171,6 +171,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://curbox.app/friend-unlock/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://curbox.app/block-all-apps-except/</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.7</priority>

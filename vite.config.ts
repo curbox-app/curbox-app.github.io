@@ -150,6 +150,8 @@ export default defineConfig({
         deleteAccount: resolve(__dirname, 'delete-account.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         terms: resolve(__dirname, 'terms.html'),
+        // Where a friend makes unlock phrases. The Android app links to /friend-unlock/.
+        friendUnlock: resolve(__dirname, 'friend-unlock/index.html'),
         ...guideInputs,
       },
     },

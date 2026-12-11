@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Nothing typed here can leave the page. This policy lets it load only its own files and
+      its fonts, and blocks every request it could send data with. That is also why this page,
+      unlike the rest of the site, has no analytics. Keep it that way.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#000000">
+    <title>Friend unlock: make an unlock phrase · Curbox</title>
+    <meta
+      name="description"
+      content="A friend uses Curbox and wants you to decide when they get into their blocked apps. Make them a 4 word unlock phrase. Works offline, and nothing you type leaves the page."
+    >
+    <link rel="canonical" href="https://curbox.app/friend-unlock/">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Curbox">
+    <meta property="og:title" content="You hold the key: make an unlock phrase for a friend">
+    <meta property="og:description" content="A friend uses Curbox and wants you to decide when they get into their blocked apps. Make them a 4 word unlock phrase.">
+    <meta property="og:url" content="https://curbox.app/friend-unlock/">
+    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="You hold the key: make an unlock phrase for a friend">
+    <meta name="twitter:description" content="A friend uses Curbox and wants you to decide when they get into their blocked apps. Make them a 4 word unlock phrase.">
+    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/src/content.css">
+
+    <style>
+      [hidden] { display: none !important; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+
+      /* A tool first, so the header is shorter than on reading pages. */
+      .page--friend { padding-top: clamp(2rem, 6vh, 4rem); }
+      .page--friend .page__nav { margin-bottom: clamp(2.5rem, 8vh, 4rem); }
+      .page--friend .page__title { font-size: clamp(2.6rem, 1.6rem + 5vw, 4.25rem); }
+      .page--friend .lead { max-width: 33rem; }
+
+      .mono-label, .field__label, .tool legend {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ---------- The tool ---------- */
+      .tool { margin-top: clamp(2.25rem, 6vh, 3.25rem); }
+      .tool > .mono-label { margin-bottom: 0.75rem; }
+
+      .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .tab {
+        appearance: none;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        max-width: 100%;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--fg);
+        font: 500 0.95rem/1.25 var(--font-body);
+        cursor: pointer;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: border-color 0.2s ease;
+      }
+      .tab:hover { border-color: var(--muted); }
+      .tab--add { border-style: dashed; color: var(--muted); }
+      .tab[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); border-style: solid; color: var(--bg); }
+      .tab__flag { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
+
+      .notice {
+        margin-bottom: 1rem;
+        padding: 0.75rem 1rem;
+        border-left: 2px solid var(--fg);
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 0.95rem;
+      }
+      .note { font-size: 0.9rem; color: var(--muted); }
+      .tool > .note { margin-bottom: 1rem; }
+
+      .panel {
+        padding: clamp(1.25rem, 5vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .panel__title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+        outline: none;
+      }
+      .panel__intro { margin-top: 0.6rem; color: var(--muted); }
+      .panel__foot { margin-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+      .panel h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+
+      /* Forms */
+      .field { display: block; margin-top: 1.25rem; }
+      .field__label { margin-bottom: 0.5rem; }
+      .field__help { display: block; margin-top: 0.45rem; font-size: 0.85rem; color: var(--muted); }
+      .page--friend input[type="text"], .page--friend input[type="password"], .page--friend textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #0b0b0b;
+        color: var(--fg);
+        font: 400 1rem/1.4 var(--font-body); /* 16px, so phones do not zoom in */
+        transition: border-color 0.2s ease;
+      }
+      .page--friend input:focus, .page--friend textarea:focus { outline: none; border-color: var(--fg); }
+      .page--friend textarea { font-family: var(--font-mono); font-size: 0.85rem; resize: vertical; }
+      .check { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1rem; font-size: 0.95rem; cursor: pointer; }
+      .check input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--fg); }
+      .check__note { display: block; font-size: 0.85rem; color: var(--muted); }
+      .error { margin-top: 1rem; color: #ff9b8e; font-size: 0.95rem; }
+      .done { margin-top: 1rem; font-size: 0.95rem; }
+
+      /* Buttons */
+      .btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.8rem 1.4rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--fg);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 0.2s ease, opacity 0.2s ease;
+      }
+      .btn:hover { border-color: var(--fg); }
+      .btn--primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+      .btn--primary:hover { opacity: 0.85; }
+      .btn--wide { width: 100%; margin-top: 1.5rem; }
+      .btn:disabled { opacity: 0.55; cursor: default; }
+      .textbtn {
+        appearance: none;
+        padding: 0.4rem 0;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font: 400 0.82rem/1.4 var(--font-mono);
+        letter-spacing: 0.04em;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+      }
+      .textbtn:hover { color: var(--fg); }
+      .textbtn--danger:hover { color: #ff9b8e; }
+      .btn:focus-visible, .tab:focus-visible, .textbtn:focus-visible, .fold summary:focus-visible, .chips input:focus-visible + span, .file input:focus-visible + label {
+        outline: 2px solid var(--fg);
+        outline-offset: 3px;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+      #cancelSecret { display: block; margin: 0.75rem auto 0; }
+
+      .forgot { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); }
+      .forgot strong { color: var(--fg); font-weight: 500; }
+      .forgot .btn { margin-top: 0.9rem; }
+
+      /* One friend */
+      .who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+      .who__actions { display: flex; gap: 1.1rem; }
+      .rename { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.75rem; }
+      .rename input { flex: 1 1 12rem; width: auto !important; }
+      #unsaved { margin-top: 0.75rem; }
+
+      .fold { margin-top: 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .fold + .fold { margin-top: 0; border-top: 0; }
+      .fold summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0;
+        cursor: pointer;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .fold summary::-webkit-details-marker { display: none; }
+      .fold summary::after { content: '+'; color: var(--muted); transition: transform 0.2s ease; }
+      .fold[open] summary::after { transform: rotate(45deg); }
+      .fold__body { padding-bottom: 1.25rem; }
+      .fold__body > p { font-size: 0.95rem; }
+      .count { color: var(--muted); font-weight: 400; }
+      .next {
+        display: inline-block;
+        margin-bottom: 0.6rem;
+        padding: 0.15rem 0.55rem;
+        border-radius: 4px;
+        background: var(--fg);
+        color: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .code {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 0;
+        margin-top: 1rem;
+        font-family: var(--font-mono);
+        font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+        letter-spacing: 0.05em;
+      }
+      .code span { white-space: nowrap; }
+      .code span:not(:last-child)::after { content: '-'; color: var(--muted); }
+
+      .maker { margin-top: 1.75rem; }
+      .tool fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+      .tool legend { margin-bottom: 0.75rem; padding: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .chips label { position: relative; cursor: pointer; }
+      .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+      .chips span {
+        display: block;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.92rem;
+        transition: border-color 0.2s ease;
+      }
+      .chips label:hover span { border-color: var(--muted); }
+      .chips input:checked + span { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+      /* Not an amount of time, so it should not look like one. */
+      .chips .chip--off span { border-style: dashed; }
+      .maker .btn--wide { margin-top: 0.25rem; }
+
+      /* The phrase, set like a ticket so it reads as the thing to hand over. */
+      .ticket {
+        margin-top: 1.5rem;
+        padding: clamp(1.25rem, 5vw, 1.75rem);
+        border-radius: 18px;
+        background: var(--fg);
+        color: var(--bg);
+      }
+      .ticket__for { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; overflow-wrap: anywhere; }
+      .ticket__words { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 1.25rem; margin-top: 0.75rem; list-style: none; }
+      .ticket__words li { display: flex; align-items: baseline; gap: 0.55rem; min-width: 0; }
+      .ticket__n { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.45; }
+      .ticket__word {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(1.75rem, 1.1rem + 3.6vw, 2.75rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .ticket__info { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(0, 0, 0, 0.3); font-size: 0.93rem; }
+      .ticket .btn { border-color: rgba(0, 0, 0, 0.22); color: var(--bg); }
+      .ticket .btn:hover { border-color: var(--bg); }
+      .ticket .btn--primary { background: var(--bg); border-color: var(--bg); color: var(--fg); }
+      .ticket .btn:focus-visible { outline-color: var(--bg); }
+      .nudge { margin-top: 0.9rem; font-size: 0.88rem; color: var(--muted); }
+
+      .made-list { list-style: none; }
+      .made { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+      .made:first-child { border-top: 0; padding-top: 0; }
+      .made__words { font-family: var(--font-mono); font-size: 0.92rem; overflow-wrap: anywhere; }
+      .made__info { grid-column: 1; font-size: 0.82rem; color: var(--muted); }
+      .made .textbtn { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+      .made--ended .made__words { color: var(--muted); }
+
+      /* ---------- Backups ---------- */
+      .panel--quiet { margin-top: 1.5rem; background: transparent; }
+      .panel--quiet > p.note { margin-top: 0.35rem; }
+      .file { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; }
+      #restoreFileName { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+      #backupEmpty { margin-top: 1.5rem; }
+      #forgetAll { margin-top: 1.25rem; }
+
+      /* ---------- Reading sections ---------- */
+      .section .steps { margin-top: 0.75rem; list-style: none; }
+      .section .steps li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; margin: 0; padding: 0.9rem 0 0.9rem; border-top: 1px solid var(--line); }
+      .section .steps li:last-child { border-bottom: 1px solid var(--line); }
+      .section .steps li::before { content: none; }
+      .steps b { padding-top: 0.25rem; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .steps + p { margin-top: 1.25rem; }
+
+      .faq details { border-top: 1px solid var(--line); }
+      .faq details:last-child { border-bottom: 1px solid var(--line); }
+      .faq summary { padding: 1rem 0; cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+      .faq p { padding: 0 0 1rem; color: var(--muted); }
+
+      /* ---------- Curbox, for the friend ---------- */
+      .pitch__title {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(2rem, 1.3rem + 3.2vw, 3.1rem);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.25rem;
+      }
+      .pitch__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.6rem 2rem; margin-top: 2.25rem; }
+      .pitch__grid h3 { margin-bottom: 0.35rem; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; }
+      .pitch__grid p { color: var(--muted); font-size: 0.96rem; line-height: 1.55; }
+      .swap {
+        margin-top: 2.5rem;
+        padding-left: 1.25rem;
+        border-left: 3px solid var(--fg);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+      .pitch .dl-cta { margin-top: 2.5rem; }
+
+      .foot { margin-top: 3rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--muted); }
+      .foot a { margin-right: 1.25rem; }
+
+      @media (max-width: 30rem) {
+        .section .steps li { grid-template-columns: 1fr; gap: 0.25rem; }
+        .row .btn { flex: 1 1 auto; }
+      }
+    </style>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Curbox friend unlock",
+      "url": "https://curbox.app/friend-unlock/",
+      "description": "Make 4 word unlock phrases for a friend who blocks apps with Curbox. Works offline, and nothing you type leaves the page.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a modern browser with JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Curbox",
+        "url": "https://curbox.app/",
+        "logo": { "@type": "ImageObject", "url": "https://curbox.app/icons/android-chrome-512x512.png" }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can my friend make their own phrases with the setup code?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not on this page. It only takes your secret, never the setup code, so keep the secret to yourself and send only the code." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I hold the key for more than one friend?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add each friend here with their own secret, so a phrase you make for one of them does not work on the other's phone. When a request comes in, its link tells this page who it is from." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I forget my secret?",
+          "acceptedAnswer": { "@type": "Answer", "text": "If this device remembers your friend, you do not need it. If it does not, restore a backup. If you have neither, set your friend up again with a new secret and send them the new setup code." }
+        },
+        {
+          "@type": "Question",
+          "name": "My friend says the phrase did not work.",
+          "acceptedAnswer": { "@type": "Answer", "text": "Check that you made it for the right friend. Each phrase works one time and stops working at the time shown, so make a new one if it ran out. Their phone's clock also needs to be right." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Turn the block off do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your friend can make Curbox ask for your OK before they switch off a block. When they ask for that, pick Turn the block off. That phrase lets them switch the block off, instead of opening an app for a while." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is anything sent to Curbox?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Your secret, the setup code and the phrases stay in this browser. This page has no analytics, and its security policy stops it from sending anything over the network." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this need the internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only to open this page. Your friend's phone checks phrases without a connection." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://curbox.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Friend unlock", "item": "https://curbox.app/friend-unlock/" }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <main class="page page--friend">
+        <nav class="page__nav">
+            <a class="page__wordmark" href="/">Curbox</a>
+            <a class="page__back" href="#curbox">What is Curbox?</a>
+            <a class="page__dl" href="/download.html">Download</a>
+        </nav>
+
+        <header>
+            <span class="kicker">Friend unlock</span>
+            <h1 class="page__title">You hold the key.</h1>
+            <p class="lead">Someone who uses Curbox wants you to decide when they get back into their blocked apps. Make them a 4 word unlock phrase here. Nothing you type leaves this page.</p>
+        </header>
+
+        <noscript><p class="error">This page needs JavaScript to make phrases. It runs only in your browser.</p></noscript>
+        <p id="unsupported" class="error" hidden>This page needs a newer browser and a safe (https) link.</p>
+
+        <section id="tool" class="tool" aria-busy="true" aria-label="Unlock phrases">
+            <div id="friendBar" class="bar" role="group" aria-label="Your friends" hidden></div>
+            <p id="notice" class="notice" role="status" hidden></p>
+            <p id="noStorage" class="note" hidden>This browser does not let pages save anything, maybe because it is a private tab. Friends you add last until you close the page. Keep your secrets, or make a backup.</p>
+
+            <!-- Set up a new friend, or type the secret for a link from a phone this device does not know. -->
+            <div id="secretView" class="panel" hidden>
+                <h2 id="secretTitle" class="panel__title" tabindex="-1">Set up your friend</h2>
+                <p id="secretIntro" class="panel__intro"></p>
+                <form id="secretForm" novalidate>
+                    <label class="field">
+                        <span class="field__label">Their name</span>
+                        <input id="name" type="text" autocomplete="username" maxlength="60" placeholder="Sam">
+                        <span class="field__help">Only you see this.</span>
+                    </label>
+                    <label class="field">
+                        <span class="field__label">Your secret</span>
+                        <input id="secret" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                        <span id="secretHelp" class="field__help"></span>
+                    </label>
+                    <label class="check"><input id="showSecret" type="checkbox"> Show my secret</label>
+                    <label class="check">
+                        <input id="save" type="checkbox" checked>
+                        <span>Remember this friend on this device<span id="saveNote" class="check__note"></span></span>
+                    </label>
+                    <p id="secretError" class="error" role="alert" hidden></p>
+                    <button id="secretButton" class="btn btn--primary btn--wide">Make the setup code</button>
+                    <button id="cancelSecret" type="button" class="textbtn" hidden>Cancel</button>
+                </form>
+                <div id="forgot" class="forgot" hidden>
+                    <p><strong>Forgot it?</strong> Pick a new secret instead, then send your friend the new setup code to paste in Curbox.</p>
+                    <button id="startOver" type="button" class="btn">Set up with a new secret</button>
+                </div>
+                <p id="restoreHint" class="panel__foot" hidden>Did this device forget your friends? <a href="#backup">Restore a backup</a>.</p>
+            </div>
+
+            <!-- One friend: their setup code, the phrase maker, and phrases made before. -->
+            <div id="friendView" class="panel" hidden>
+                <div class="who">
+                    <h2 id="friendName" class="panel__title" tabindex="-1"></h2>
+                    <div id="friendActions" class="who__actions">
+                        <button id="renameButton" type="button" class="textbtn">Rename</button>
+                        <button id="removeFriend" type="button" class="textbtn textbtn--danger">Remove</button>
+                    </div>
+                </div>
+                <form id="renameForm" class="rename" hidden>
+                    <label class="sr-only" for="renameInput">New name</label>
+                    <input id="renameInput" type="text" maxlength="60" autocomplete="off">
+                    <button class="btn btn--primary">Save</button>
+                    <button id="renameCancel" type="button" class="textbtn">Cancel</button>
+                </form>
+                <p id="unsaved" class="note" hidden>Not saved on this device, so <span class="js-name"></span> goes away when you close this page. <button id="saveFriend" type="button" class="textbtn">Save</button></p>
+
+                <details id="setup" class="fold">
+                    <summary>Setup code</summary>
+                    <div class="fold__body">
+                        <p id="setupNew" class="next" hidden>Next step</p>
+                        <p>Send this to <span class="js-name"></span> one time. They paste it in Curbox, where it asks for the setup code. After that, they only need phrases from you.</p>
+                        <p id="setupCode" class="code"></p>
+                        <div class="row">
+                            <button id="copySetup" type="button" class="btn">Copy setup code</button>
+                            <button id="shareSetup" type="button" class="btn" hidden>Share</button>
+                        </div>
+                    </div>
+                </details>
+
+                <form id="phraseForm" class="maker">
+                    <fieldset>
+                        <legend>How long can <span class="js-name"></span> use the app?</legend>
+                        <div id="lengths" class="chips"></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>How long do they have to use the phrase?</legend>
+                        <div id="validity" class="chips"></div>
+                    </fieldset>
+                    <button class="btn btn--primary btn--wide">Make a phrase</button>
+                </form>
+
+                <div id="ticket" hidden>
+                    <div class="ticket">
+                        <p class="ticket__for">Unlock phrase for <span class="js-name"></span></p>
+                        <ol id="phraseWords" class="ticket__words" aria-label="The 4 words"></ol>
+                        <p id="phraseInfo" class="ticket__info" aria-live="polite"></p>
+                        <div class="row">
+                            <button id="copyPhrase" type="button" class="btn btn--primary">Copy phrase</button>
+                            <button id="sharePhrase" type="button" class="btn" hidden>Share</button>
+                        </div>
+                    </div>
+                    <p class="nudge">Want someone to hold your key too? <a href="#curbox">Curbox is free</a>.</p>
+                </div>
+
+                <details id="history" class="fold" hidden>
+                    <summary><span>Phrases you made <span id="historyCount" class="count"></span></span></summary>
+                    <div class="fold__body">
+                        <ol id="historyList" class="made-list"></ol>
+                        <button id="clearHistory" type="button" class="textbtn">Clear this list</button>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="section" id="backup">
+            <h2 class="section__title">Back up your friends</h2>
+            <p>Your friends live in this browser only. Clearing your browsing data, or moving to a new phone, loses them. Your secrets still work, though: type one here on any device and that friend comes back.</p>
+            <p>To skip that, keep a backup. It is locked with a password you pick, because anyone who can open it can make phrases for your friends.</p>
+
+            <div id="backupMake" class="panel panel--quiet" hidden>
+                <h3>Make a backup</h3>
+                <p class="note">Holds <span id="backupCount">your friends</span>.</p>
+                <label class="field">
+                    <span class="field__label">Backup password</span>
+                    <input id="backupPassword" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+                </label>
+                <label class="check"><input id="showBackupPassword" type="checkbox"> Show password</label>
+                <p id="backupError" class="error" role="alert" hidden></p>
+                <div class="row">
+                    <button id="downloadBackup" type="button" class="btn btn--primary">Download file</button>
+                    <button id="copyBackup" type="button" class="btn">Copy as text</button>
+                </div>
+                <p id="backupDone" class="done" role="status" hidden></p>
+            </div>
+            <p id="backupEmpty" class="note">Add a friend above, and you can back them up here.</p>
+
+            <form id="restoreForm" class="panel panel--quiet" novalidate>
+                <h3>Restore a backup</h3>
+                <div class="file">
+                    <input id="restoreFile" type="file" accept=".txt,text/plain" class="sr-only">
+                    <label class="btn" for="restoreFile">Choose file</label>
+                    <span id="restoreFileName"></span>
+                </div>
+                <label class="field">
+                    <span class="field__label">Or paste the backup text</span>
+                    <textarea id="restoreText" rows="3" spellcheck="false" autocapitalize="none"></textarea>
+                </label>
+                <label class="field">
+                    <span class="field__label">Backup password</span>
+                    <input id="restorePassword" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+                </label>
+                <p id="restoreError" class="error" role="alert" hidden></p>
+                <button id="restoreButton" class="btn btn--primary btn--wide">Restore</button>
+            </form>
+            <button id="forgetAll" type="button" class="textbtn textbtn--danger" hidden>Remove all friends from this device</button>
+        </section>
+
+        <section class="section" id="how">
+            <h2 class="section__title">How it works</h2>
+            <ol class="steps">
+                <li><b>Once</b><span>Your friend sends you this page. You pick a secret, and the page turns it into a setup code. You send them the code, and they paste it in Curbox.</span></li>
+                <li><b>When they ask</b><span>When Curbox stops them, they can ask you for time. Their message links back here, and the page knows which friend sent it.</span></li>
+                <li><b>You decide</b><span>Choose how long they get and make a phrase. They type its 4 words on their phone. It works one time, and only until the time you picked.</span></li>
+            </ol>
+            <p>It works like the codes in an authenticator app. This page and their phone share a key made from your secret, so neither needs the internet to check a phrase.</p>
+        </section>
+
+        <section class="section" id="private">
+            <h2 class="section__title">What this page keeps</h2>
+            <p>For each friend you choose to remember, this browser keeps:</p>
+            <ul>
+                <li>The name you gave them.</li>
+                <li>A key made from your secret. The secret itself is never saved.</li>
+                <li>The last 20 phrases you made for them, so you can send one again.</li>
+            </ul>
+            <p style="margin-top:1rem">None of it goes to Curbox or anyone else. This page has no analytics, and its security policy stops it from sending anything over the network. You can remove one friend, or all of them, at any time. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Questions</h2>
+            <div class="faq">
+                <details><summary>Can my friend make their own phrases with the setup code?</summary><p>Not on this page. It only takes your secret, never the setup code, so keep the secret to yourself and send only the code.</p></details>
+                <details><summary>Can I hold the key for more than one friend?</summary><p>Yes. Add each friend here with their own secret, so a phrase you make for one of them does not work on the other's phone. When a request comes in, its link tells this page who it is from.</p></details>
+                <details><summary>What if I forget my secret?</summary><p>If this device remembers your friend, you do not need it. If it does not, restore a backup. If you have neither, set your friend up again with a new secret and send them the new setup code.</p></details>
+                <details><summary>My friend says the phrase did not work.</summary><p>Check that you made it for the right friend. Each phrase works one time and stops working at the time shown, so make a new one if it ran out. Their phone's clock also needs to be right.</p></details>
+                <details><summary>What does Turn the block off do?</summary><p>Your friend can make Curbox ask for your OK before they switch off a block. When they ask for that, pick Turn the block off. That phrase lets them switch the block off, instead of opening an app for a while.</p></details>
+                <details><summary>Is anything sent to Curbox?</summary><p>No. Your secret, the setup code and the phrases stay in this browser. This page has no analytics, and its security policy stops it from sending anything over the network.</p></details>
+                <details><summary>Does this need the internet?</summary><p>Only to open this page. Your friend's phone checks phrases without a connection.</p></details>
+            </div>
+        </section>
+
+        <section class="section pitch" id="curbox">
+            <span class="kicker">Your turn</span>
+            <h2 class="pitch__title">Want someone to hold your key too?</h2>
+            <p class="lead">Your friend uses Curbox to stop opening apps on autopilot. It is free, it has no ads, and you do not need an account.</p>
+            <div class="pitch__grid">
+                <div><h3>Block what pulls you in</h3><p>Apps, websites, Reels and Shorts. Block them on a schedule, after a daily limit, or for good.</p></div>
+                <div><h3>Choose the price of getting back in</h3><p>Wait it out, say why you want in, scan a QR code, tap an NFC tag, solve some math, or ask a friend for a phrase like this one.</p></div>
+                <div><h3>Focus when it counts</h3><p>Start a focus session to pause distractions while you work, study, or spend time with people.</p></div>
+                <div><h3>See where your time goes</h3><p>Time spent in apps and on websites, and how many short videos you watched.</p></div>
+                <div><h3>Private by design</h3><p>The Android app has no internet permission. Your rules and history stay on your phone.</p></div>
+                <div><h3>Open source</h3><p>Free under the GPL v3. Anyone can <a href="https://github.com/curbox-app/curbox-android">read the code</a>.</p></div>
+            </div>
+            <p class="swap">Set it up, then send this page to your friend. You hold their key, and they hold yours.</p>
+            <aside class="dl-cta" aria-labelledby="dl-cta-title">
+                <p class="dl-cta__kicker">Free · Open source · Android</p>
+                <h2 class="dl-cta__title" id="dl-cta-title">Get Curbox</h2>
+                <div class="dl-cta__row">
+                    <a class="dl-cta__btn dl-cta__btn--primary" href="https://play.google.com/store/apps/details?id=neth.iecal.curbox" target="_blank" rel="noopener noreferrer">Google Play</a>
+                    <a class="dl-cta__btn" href="https://f-droid.org/en/packages/neth.iecal.curbox/" target="_blank" rel="noopener noreferrer">F-Droid</a>
+                    <a class="dl-cta__btn" href="https://github.com/curbox-app/curbox-android/releases/latest" target="_blank" rel="noopener noreferrer">APK</a>
+                </div>
+                <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>. <a href="/features.html">See every feature</a>.</p>
+            </aside>
+        </section>
+
+        <p class="foot"><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>
+    </main>
+    <script type="module" src="/friend-unlock/page.js"></script>
+</body>
+</html>

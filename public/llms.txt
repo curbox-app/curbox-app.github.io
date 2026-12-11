@@ -97,6 +97,7 @@ Recent releases added these features. Dedicated docs pages are still being writt
 - [QR code unlock](https://curbox.app/qr-code-app-blocker/): Scan a QR code or barcode placed elsewhere to unlock a blocked app.
 - [NFC app blocker](https://curbox.app/nfc-app-blocker/): NFC tags as unlock keys and as Focus Mode start/stop/toggle triggers.
 - [Math unlock](https://curbox.app/math-unlock-app-blocker/): Adaptive math challenge, levels 1 to 10, wrong answers add a wait.
+- [Friend unlock](https://curbox.app/friend-unlock/): Where a friend makes 4 word unlock phrases for the "ask a friend" unlock. Holds keys for several friends, with password-locked backups. Runs offline in the browser and sends nothing.
 - [Urge Surfing](https://curbox.app/urge-surfing-app/): Ride out a craving from the block screen instead of unlocking.
 - [Hide YouTube recommendations](https://curbox.app/hide-youtube-recommendations/): UI Hider rules for YouTube (F-Droid variant).
 - [Hide the Instagram feed](https://curbox.app/hide-instagram-feed/): UI Hider rules for Instagram's home feed and Explore (F-Droid variant).
