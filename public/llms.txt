@@ -101,7 +101,8 @@ Recent releases added these features. Dedicated docs pages are still being writt
 - [Urge Surfing](https://curbox.app/urge-surfing-app/): Ride out a craving from the block screen instead of unlocking.
 - [Hide YouTube recommendations](https://curbox.app/hide-youtube-recommendations/): UI Hider rules for YouTube (F-Droid variant).
 - [Hide the Instagram feed](https://curbox.app/hide-instagram-feed/): UI Hider rules for Instagram's home feed and Explore (F-Droid variant).
-- [Uninstall protection](https://curbox.app/prevent-app-blocker-uninstall/): Anti-uninstall via device administrator (F-Droid variant) and how to turn it off.
+- [Commitment Lock setup](https://curbox.app/anti-uninstall/): How to set up Commitment Lock, the free anti-uninstall app behind Curbox tamper protection. While locked, Curbox can't be uninstalled, force stopped or switched off, and safe mode and erasing from Settings are blocked. Setup through Shizuku or a computer, unlock by a wait or a password, escape keys, and removal. Works with every Curbox variant. Download from GitHub releases for now; F-Droid and Google Play coming soon.
+- [Uninstall protection](https://curbox.app/prevent-app-blocker-uninstall/): Layers that stop you uninstalling or bypassing your app blocker on impulse, from unlock challenges to Commitment Lock.
 - [Block all apps except](https://curbox.app/block-all-apps-except/): Allowlist mode with Focus Groups.
 - [Screen time tracker](https://curbox.app/screen-time-tracker-android/): Usage stats, website stats, CSV export, widgets, heatmap.
 - [Reels counter](https://curbox.app/reels-counter/): Live short-form video count and attention span tracking.

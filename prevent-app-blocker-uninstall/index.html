@@ -119,7 +119,7 @@
       "url": "https://curbox.app/prevent-app-blocker-uninstall/",
       "mainEntityOfPage": "https://curbox.app/prevent-app-blocker-uninstall/",
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-11",
       "image": "https://curbox.app/icons/android-chrome-512x512.png",
       "author": {
         "@type": "Organization",
@@ -144,7 +144,7 @@
           "name": "Is there an app blocker that can't be uninstalled?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not in an absolute sense, and you would not want one. Android always lets the owner of a phone remove an app in the end. What an app blocker can do is make uninstalling slow and deliberate. Curbox's anti-uninstall protection uses Android's device administrator feature, so the app cannot be removed until that access is switched off in your phone's settings first."
+            "text": "Not in an absolute sense, and you would not want one. A full reset from recovery mode always remains. What an app blocker can do is make uninstalling slow and deliberate. With Curbox, the free Commitment Lock app uses Android's device owner role, so while it is locked, Curbox can't be uninstalled, force stopped or switched off until you unlock it with a wait or a password."
           }
         },
         {
@@ -152,15 +152,15 @@
           "name": "How do I uninstall Curbox if anti-uninstall is on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deactivate Curbox's device administrator access in your phone's settings, usually under Security or Security and privacy, in a section called Device admin apps or similar. After that, Curbox uninstalls normally. On some phones you may need to restart into safe mode first to deactivate it."
+            "text": "Unlock Commitment Lock with your wait or password, tap Remove this app in Commitment Lock and confirm, then uninstall both apps normally. Safe mode won't help while it is locked, because Commitment Lock blocks it."
           }
         },
         {
           "@type": "Question",
-          "name": "Does device administrator access let Curbox lock or wipe my phone?",
+          "name": "Can Commitment Lock lock or wipe my phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Curbox uses it only to resist being uninstalled. It does not lock your device, wipe anything, or collect any data. The Curbox Android app has no internet permission in any variant."
+            "text": "No. It uses the device owner role only to keep Curbox installed and running, and to block safe mode and erasing from Settings while locked. It does not lock your screen, wipe anything, or collect any data. Like Curbox, it has no internet permission."
           }
         },
         {
@@ -168,7 +168,7 @@
           "name": "Which version of Curbox has anti-uninstall protection?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The F-Droid variant. The Playstore variant never asks for device administrator access. Both variants can add Curbox itself to an app blocking group and use Never Unlock and Proceed Limits. All official downloads are on the downloads page."
+            "text": "Every variant. Commitment Lock works with Curbox from Google Play, F-Droid and GitHub releases. Download it from GitHub releases for now; F-Droid and Google Play are coming soon. Every variant can also add Curbox itself to an app blocking group and use Never Unlock and Proceed Limits."
           }
         },
         {
@@ -184,7 +184,7 @@
           "name": "Do I need to turn anti-uninstall on again after restoring a backup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Restoring a Curbox backup replaces your settings and rules, and you will need to turn uninstall protection on again afterwards."
+            "text": "Yes. Restoring a Curbox backup replaces your settings and rules, and you will need to turn the commitment lock on again afterwards."
           }
         }
       ]
@@ -253,7 +253,7 @@
 
         <p class="truth">
             The goal is to beat the impulse, not the person.
-            <span>No app can stop the owner of a phone forever, and one that tried would be dangerous. A determined person can always find a way out: factory reset, safe mode, a computer. Good protection does something smaller and more useful. It turns a two-second tap into a slow, deliberate process, long enough for the urge to pass.</span>
+            <span>No app can stop the owner of a phone forever, and one that tried would be dangerous. A determined person can always find a way out, even if it means erasing the whole phone from recovery mode. Good protection does something smaller and more useful. It turns a two-second tap into a slow, deliberate process, long enough for the urge to pass.</span>
         </p>
 
         <section class="section">
@@ -271,8 +271,8 @@
                             <div class="layer__head"><span class="layer__n">Layer 3</span><span class="layer__name">Curbox blocks itself</span><span class="layer__who">Every variant</span></div>
                             <p>You can <strong>add Curbox itself to an app blocking group</strong>. Then opening Curbox to loosen a rule hits the same pause screen as Instagram does. Pair it with a Time Based window so settings are only editable at a calm hour, such as Sunday morning.</p>
                             <div class="layer">
-                                <div class="layer__head"><span class="layer__n">Layer 4</span><span class="layer__name">Anti-uninstall protection</span><span class="layer__who">F-Droid variant</span></div>
-                                <p>Curbox uses Android's <strong>device administrator</strong> feature so it cannot simply be uninstalled while your blocks are active. Long-press, uninstall: nothing happens until device admin access is switched off in your phone's settings first. The Playstore variant does not include this layer and never asks for device admin access.</p>
+                                <div class="layer__head"><span class="layer__n">Layer 4</span><span class="layer__name">Commitment Lock</span><span class="layer__who">Every variant</span></div>
+                                <p>The free <a href="/anti-uninstall/">Commitment Lock</a> app uses Android's <strong>device owner</strong> role. While it is locked, Curbox can't be uninstalled, force stopped or switched off, and the phone can't start in safe mode. It opens only after a wait you chose, or with a password you can hand to a friend.</p>
                             </div>
                         </div>
                     </div>
@@ -281,32 +281,31 @@
         </section>
 
         <section class="section">
-            <h2 class="section__title">What device administrator access does, and does not do</h2>
-            <p>"Device administrator" sounds alarming, so it is worth being exact. Curbox uses it for one job.</p>
+            <h2 class="section__title">What Commitment Lock does, and does not do</h2>
+            <p>"Device owner" sounds alarming, so it is worth being exact. Commitment Lock uses it for one job: keeping Curbox in place until you unlock.</p>
             <div class="pairs">
                 <div class="pairs__head"><span>Does</span><span>Does not</span></div>
-                <div class="pairs__row"><div>Makes Curbox resist being uninstalled while your blocks are active</div><div>Lock your device or change your screen lock</div></div>
-                <div class="pairs__row"><div>Adds a deliberate extra step before removal</div><div>Wipe or reset anything</div></div>
-                <div class="pairs__row"><div>Stay switchable: you can deactivate it in Android settings</div><div>Collect data or send anything anywhere. The Curbox app has no internet permission in any variant</div></div>
+                <div class="pairs__row"><div>Keeps Curbox installed and running while locked</div><div>Lock your screen or change your screen lock</div></div>
+                <div class="pairs__row"><div>Blocks safe mode and erasing the phone from Settings while locked</div><div>Wipe or reset anything, or stop a full reset from recovery mode</div></div>
+                <div class="pairs__row"><div>Lifts everything the moment you unlock</div><div>Collect data or send anything anywhere. Neither Curbox nor Commitment Lock has internet permission</div></div>
                 <div class="pairs__row"><div>Work entirely on your phone</div><div>Hide Curbox. The UI Hider hides parts of other apps, never the Curbox icon</div></div>
             </div>
-            <p style="margin-top:1rem">Because Curbox is open source under the GPL v3, you do not have to take this on trust. The <a href="https://github.com/curbox-app/curbox-android">source code</a> is public, and the <a href="/privacy.html">privacy policy</a> describes every permission.</p>
+            <p style="margin-top:1rem">Because Curbox and Commitment Lock are open source under the GPL v3, you do not have to take this on trust. The <a href="https://github.com/curbox-app/curbox-android">source code</a> is public, and the <a href="/privacy.html">privacy policy</a> describes every permission.</p>
         </section>
 
         <section class="section">
             <h2 class="section__title">How to turn it off and uninstall</h2>
             <p>You should always know the way out before you lock the door. Here it is.</p>
             <div class="hatch">
-                <h3>Removing Curbox when anti-uninstall is on</h3>
+                <h3>Removing Curbox when Commitment Lock is on</h3>
                 <ol>
-                    <li>Open your phone's <strong>Settings</strong>.</li>
-                    <li>Go to <strong>Security</strong> (or <strong>Security and privacy</strong>), then the section for <strong>device admin apps</strong>. The exact name and place vary by phone maker; searching Settings for "device admin" usually finds it.</li>
-                    <li>Select <strong>Curbox</strong> and deactivate it.</li>
-                    <li>Uninstall Curbox the normal way.</li>
+                    <li>Open <strong>Commitment Lock</strong> and tap <strong>Unlock</strong>. With a wait, start it and let it run out. With a password, type it.</li>
+                    <li>Tap <strong>Remove this app</strong> and confirm. It gives up the device owner role.</li>
+                    <li>Uninstall Commitment Lock and Curbox the normal way.</li>
                 </ol>
-                <p><strong>On some phones, deactivating device administrator access may require booting into safe mode first.</strong> Safe mode starts Android with only built-in apps running. How to enter it varies by model; on many phones you press and hold the power-off option in the power menu.</p>
+                <p><strong>Lost your password?</strong> Curbox's Tamper protection screen can ask the developer for a one-time escape key. Keys are a courtesy, not a promise. Every detail is in the <a href="/anti-uninstall/#unlock">Commitment Lock guide</a>.</p>
             </div>
-            <p style="margin-top:1.25rem">That process takes a few minutes and a little effort, which is the whole point. By the time you reach step three, you have had time to ask whether you really want to.</p>
+            <p style="margin-top:1.25rem">With a wait set, removal takes as many days as you chose, which is the whole point. By the time it opens, the urge has usually passed.</p>
         </section>
 
         <section class="section">
@@ -316,26 +315,27 @@
                 <div class="recipe-line"><b>Gentle</b><span>A daily App Pause limit on your worst app with a 30-second delay timer before the unlock challenge. During the countdown the screen brightens and the phone vibrates, a physical cue that a choice is coming.</span></div>
                 <div class="recipe-line"><b>Firm</b><span>Add a <a href="/qr-code-app-blocker/">QR or barcode unlock</a> using a code stuck somewhere inconvenient, and a Proceed Limit of two unlocks per day.</span></div>
                 <div class="recipe-line"><b>Strict</b><span>Put Curbox in its own App Pause group so its settings are only reachable in a weekly window, and set your worst apps to Never Unlock.</span></div>
-                <div class="recipe-line"><b>Locked in</b><span>Everything above, plus anti-uninstall protection in the F-Droid variant.</span></div>
+                <div class="recipe-line"><b>Locked in</b><span>Everything above, plus <a href="/anti-uninstall/">Commitment Lock</a> with a wait of a week or a password held by a friend.</span></div>
             </div>
-            <p style="margin-top:1.25rem"><strong>About backups.</strong> Curbox can back up your settings and rules to a file, and a backup can be restored during setup. Restoring replaces your settings and rules, and you will need to turn uninstall protection on again afterwards. See the <a href="/docs/unlock-challenges/overview/">unlock challenges docs</a> for every pause screen option and the <a href="/docs/reducers/app-pause/">App Pause docs</a> for groups and schedules.</p>
+            <p style="margin-top:1.25rem"><strong>About backups.</strong> Curbox can back up your settings and rules to a file, and a backup can be restored during setup. Restoring replaces your settings and rules, and you will need to turn the commitment lock on again afterwards. See the <a href="/docs/unlock-challenges/overview/">unlock challenges docs</a> for every pause screen option and the <a href="/docs/reducers/app-pause/">App Pause docs</a> for groups and schedules.</p>
         </section>
 
         <section class="section">
             <h2 class="section__title">Questions</h2>
 <div class="faq faq--lock">
-<details><summary>Is there an app blocker that can&#x27;t be uninstalled?</summary><p>Not in an absolute sense, and you would not want one. Android always lets the owner of a phone remove an app in the end. What an app blocker can do is make uninstalling slow and deliberate. Curbox's anti-uninstall protection uses Android's device administrator feature, so the app cannot be removed until that access is switched off in your phone's settings first.</p></details>
-<details><summary>How do I uninstall Curbox if anti-uninstall is on?</summary><p>Deactivate Curbox's device administrator access in your phone's settings, usually under Security or Security and privacy, in a section called Device admin apps or similar. After that, Curbox uninstalls normally. On some phones you may need to restart into safe mode first to deactivate it.</p></details>
-<details><summary>Does device administrator access let Curbox lock or wipe my phone?</summary><p>No. Curbox uses it only to resist being uninstalled. It does not lock your device, wipe anything, or collect any data. The Curbox Android app has no internet permission in any variant.</p></details>
-<details><summary>Which version of Curbox has anti-uninstall protection?</summary><p>The F-Droid variant. The Playstore variant never asks for device administrator access. Both variants can add Curbox itself to an app blocking group and use Never Unlock and Proceed Limits. All official downloads are on the <a href="/download.html">downloads page</a>.</p></details>
+<details><summary>Is there an app blocker that can&#x27;t be uninstalled?</summary><p>Not in an absolute sense, and you would not want one. A full reset from recovery mode always remains. What an app blocker can do is make uninstalling slow and deliberate. With Curbox, the free <a href="/anti-uninstall/">Commitment Lock</a> app uses Android's device owner role, so while it is locked, Curbox can't be uninstalled, force stopped or switched off until you unlock it with a wait or a password.</p></details>
+<details><summary>How do I uninstall Curbox if anti-uninstall is on?</summary><p>Unlock Commitment Lock with your wait or password, tap Remove this app in Commitment Lock and confirm, then uninstall both apps normally. Safe mode won't help while it is locked, because Commitment Lock blocks it.</p></details>
+<details><summary>Can Commitment Lock lock or wipe my phone?</summary><p>No. It uses the device owner role only to keep Curbox installed and running, and to block safe mode and erasing from Settings while locked. It does not lock your screen, wipe anything, or collect any data. Like Curbox, it has no internet permission.</p></details>
+<details><summary>Which version of Curbox has anti-uninstall protection?</summary><p>Every variant. <a href="/anti-uninstall/">Commitment Lock</a> works with Curbox from Google Play, F-Droid and GitHub releases. Download it from GitHub releases for now; F-Droid and Google Play are coming soon. Every variant can also add Curbox itself to an app blocking group and use Never Unlock and Proceed Limits.</p></details>
 <details><summary>Can I stop myself changing my Curbox settings too?</summary><p>Yes. Curbox can add itself to an App Pause group, so opening Curbox to loosen a rule hits the same pause screen as any other blocked app. Combine it with Never Unlock or a demanding unlock challenge for the hours you want to protect.</p></details>
-<details><summary>Do I need to turn anti-uninstall on again after restoring a backup?</summary><p>Yes. Restoring a Curbox backup replaces your settings and rules, and you will need to turn uninstall protection on again afterwards.</p></details>
+<details><summary>Do I need to turn anti-uninstall on again after restoring a backup?</summary><p>Yes. Restoring a Curbox backup replaces your settings and rules, and you will need to turn the commitment lock on again afterwards.</p></details>
 </div>
         </section>
 
         <section class="section">
             <h2 class="section__title">Related</h2>
             <ul class="rel-lock">
+                <li><a href="/anti-uninstall/">Set up Commitment Lock</a></li>
                 <li><a href="/qr-code-app-blocker/">QR code app blocker</a></li>
                 <li><a href="/nfc-app-blocker/">NFC tag app blocker</a></li>
                 <li><a href="/math-unlock-app-blocker/">Math unlock</a></li>

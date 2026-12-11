@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>How to Set Up Curbox Commitment Lock (Tamper Protection) · Curbox</title>
+    <meta
+      name="description"
+      content="Set up Commitment Lock, the free anti-uninstall app behind Curbox tamper protection: download, Shizuku or computer setup, locking, unlocking and removal."
+    >
+    <link rel="canonical" href="https://curbox.app/anti-uninstall/">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Curbox">
+    <meta property="og:title" content="How to set up Curbox Commitment Lock">
+    <meta property="og:description" content="The free anti-uninstall app behind Curbox tamper protection. Once locked, Curbox can't be uninstalled or switched off until you unlock it.">
+    <meta property="og:url" content="https://curbox.app/anti-uninstall/">
+    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to set up Curbox Commitment Lock">
+    <meta name="twitter:description" content="The free anti-uninstall app behind Curbox tamper protection. Once locked, Curbox can't be uninstalled or switched off until you unlock it.">
+    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/src/content.css">
+
+    <style>
+      .page--cl .lead { max-width: 36rem; }
+
+      /* Quick facts under the lead, set as a mono strip. */
+      .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 2rem; }
+      .facts li { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+      /* The life of the lock, as one line of states. */
+      .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 2.5rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .flow__state { padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid var(--line); }
+      .flow__state--locked { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700; }
+      .flow__arrow { color: var(--muted); }
+      .flow__how { color: var(--muted); text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: 0.8rem; }
+
+      /* Where to get it: one live source, two coming soon. */
+      .src { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+      .src__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+      .src__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+      .src__name small { display: block; margin-top: 0.2rem; font-family: var(--font-body); font-weight: 400; font-size: 0.88rem; color: var(--muted); }
+      .src__soon, .dl-cta__soon { display: inline-block; padding: 0.8rem 1.4rem; border: 1px dashed var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); cursor: default; }
+
+      /* Read-first box, inverted because it matters. */
+      .hatch { margin-top: 1.5rem; padding: 1.5rem; border-radius: 14px; background: var(--fg); color: var(--bg); }
+      .hatch h2 { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem); line-height: 1.15; margin-bottom: 0.9rem; }
+      .hatch ul { list-style: none; }
+      .hatch li { position: relative; padding-left: 1.4rem; }
+      .hatch li + li { margin-top: 0.6rem; }
+      .hatch li::before { content: '!'; position: absolute; left: 0; font-family: var(--font-mono); font-weight: 700; }
+      .hatch strong { font-weight: 700; }
+      .page--cl .hatch a { color: var(--bg) !important; text-decoration-color: var(--bg) !important; }
+
+      /* Locked versus still possible, side by side. */
+      .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+      .split__col { border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+      .split__col--on { background: rgba(255, 255, 255, 0.04); border-color: #3a3a3a; }
+      .split__head { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+      .page--cl .split ul { margin-top: 0.35rem; }
+      .page--cl .split li { font-size: 0.95rem; margin-top: 0.5rem; }
+      .page--cl .split__col--on li::before { content: '×'; color: var(--fg); }
+
+      /* Numbered steps with a rail. */
+      .steps { list-style: none; counter-reset: step; margin-top: 1.5rem; }
+      .page--cl .steps > li { counter-increment: step; position: relative; padding: 0 0 2rem 3.5rem; margin: 0; }
+      .page--cl .steps > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0.05rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border: 1px solid var(--fg); border-radius: 50%; color: var(--fg); }
+      .page--cl .steps > li::after { content: ''; position: absolute; left: 1.2rem; top: 2.7rem; bottom: 0.4rem; width: 1px; background: var(--line); }
+      .page--cl .steps > li:last-child::after { display: none; }
+      .page--cl .steps > li.step--optional::before { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+      .step__title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; padding-top: 0.45rem; }
+      .step__title em { font-style: normal; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-left: 0.5rem; vertical-align: 0.15em; }
+      .steps > li > p { margin-top: 0.5rem; color: var(--muted); }
+      .steps > li > p strong, .opt p strong, .opt li strong { color: var(--fg); font-weight: 500; }
+      .ui { font-family: var(--font-mono); font-size: 0.85em; color: var(--fg); white-space: nowrap; }
+
+      /* Two ways to make it the device owner. */
+      .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+      .opt { border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1.2rem; min-width: 0; }
+      .opt__tag { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+      .opt h3 { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.2; margin: 0.3rem 0 0.4rem; }
+      .opt ol { margin: 0.25rem 0 0 1.1rem; font-size: 0.92rem; color: var(--muted); }
+      .page--cl .opt ol li { margin-top: 0.45rem; padding-left: 0.2rem; }
+      .page--cl .opt ol li::before { content: none; }
+
+      /* The adb command, with a copy button. */
+      .cmd { position: relative; margin-top: 0.6rem; }
+      .cmd pre { margin: 0; padding: 0.85rem 0.9rem 2.6rem; border-radius: 10px; background: #0d0d0d; border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55; color: var(--fg); white-space: pre-wrap; word-break: break-all; }
+      .cmd button { position: absolute; right: 0.5rem; bottom: 0.5rem; font: 700 0.66rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+      .cmd button:hover { border-color: var(--fg); }
+
+      /* Unlock choices as definition rows. */
+      .rows { margin-top: 1rem; }
+      .rows__item { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.95rem 0; border-top: 1px solid var(--line); }
+      .rows__item:last-child { border-bottom: 1px solid var(--line); }
+      .rows__item b { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 0.25rem; }
+      .rows__item p { color: var(--muted); }
+      .page--cl .rows__item p + p { margin-top: 0.5rem; }
+
+      .page--cl .numbered { list-style: decimal; margin: 0.75rem 0 0 1.25rem; }
+      .page--cl .numbered li { padding-left: 0.3rem; }
+      .page--cl .numbered li::before { content: none; }
+
+      .faq--cl details { border-top: 1px solid var(--line); }
+      .faq--cl details:last-child { border-bottom: 1px solid var(--line); }
+      .faq--cl summary { cursor: pointer; padding: 1rem 0; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+      .faq--cl details p { padding: 0 0 1rem; color: var(--muted); }
+
+      .rel-cl { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .page--cl .rel-cl li { padding: 0; margin: 0; }
+      .page--cl .rel-cl li::before { content: none; }
+      .rel-cl a { display: inline-block; padding: 0.45rem 0.85rem; border: 1px solid var(--line); border-radius: 6px; font-size: 0.88rem; text-decoration: none !important; }
+      .rel-cl a:hover { border-color: var(--fg); }
+
+      @media (max-width: 40rem) {
+        .split, .opts { grid-template-columns: 1fr; }
+        .rows__item { grid-template-columns: 1fr; gap: 0.25rem; }
+        .page--cl .steps > li { padding-left: 3rem; }
+      }
+    </style>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to set up Curbox Commitment Lock (tamper protection)",
+      "description": "Set up Commitment Lock, the free anti-uninstall app behind Curbox tamper protection, so Curbox can't be uninstalled or switched off until you unlock it.",
+      "url": "https://curbox.app/anti-uninstall/",
+      "image": "https://curbox.app/icons/android-chrome-512x512.png",
+      "totalTime": "PT10M",
+      "supply": [
+        { "@type": "HowToSupply", "name": "An Android phone running Android 8 or newer with Curbox installed" }
+      ],
+      "tool": [
+        { "@type": "HowToTool", "name": "Commitment Lock" },
+        { "@type": "HowToTool", "name": "Shizuku, or a computer with adb" }
+      ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Use Curbox on its own first", "text": "Set your limits in Curbox and live with them for a few days. Lock them in only once they feel right.", "url": "https://curbox.app/anti-uninstall/#step-1" },
+        { "@type": "HowToStep", "position": 2, "name": "Install and open Commitment Lock", "text": "Download Commitment Lock from the official GitHub releases page, open it, agree to the terms and privacy policy, and read the warning about trying Curbox first.", "url": "https://curbox.app/anti-uninstall/#step-2" },
+        { "@type": "HowToStep", "position": 3, "name": "Make it the device owner", "text": "Start Shizuku and tap Set up with Shizuku in Commitment Lock. Without Shizuku, sign out of every account, connect a computer and run the adb command shown in the app once, then sign back in.", "url": "https://curbox.app/anti-uninstall/#step-3" },
+        { "@type": "HowToStep", "position": 4, "name": "Choose how you unlock it later", "text": "Pick a wait of some days or a password. Optionally turn off USB debugging while locked.", "url": "https://curbox.app/anti-uninstall/#step-4" },
+        { "@type": "HowToStep", "position": 5, "name": "Tap Lock", "text": "The status changes to Locked. Curbox can no longer be uninstalled, force stopped or switched off until you unlock.", "url": "https://curbox.app/anti-uninstall/#step-5" },
+        { "@type": "HowToStep", "position": 6, "name": "Optionally hold looser rules until you unlock", "text": "In Curbox, open Tamper protection and set When should a looser rule start? to After I unlock.", "url": "https://curbox.app/anti-uninstall/#step-6" }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Commitment Lock",
+      "alternateName": ["Curbox Commitment Lock", "Curbox anti-uninstall", "Curbox tamper protection"],
+      "description": "A free, open-source helper app that stops Curbox from being uninstalled, force stopped or switched off until you unlock it with a wait or a password.",
+      "operatingSystem": "Android 8.0 or newer",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0",
+      "url": "https://curbox.app/anti-uninstall/",
+      "downloadUrl": "https://github.com/curbox-app/curbox-android/releases/latest",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Curbox", "url": "https://curbox.app/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Curbox Commitment Lock?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Commitment Lock is a free, separate helper app for Curbox. Once you set it up and lock it, Curbox and Commitment Lock can't be uninstalled, Curbox can't be force stopped or switched off, and the phone can't start in safe mode or be erased from Settings, until you unlock it with a wait you chose or a password." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Commitment Lock the same as Curbox tamper protection?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tamper protection is the screen in Curbox that makes your rules harder to undo. It has two parts: a wait before looser rules start, and the Commitment lock switch. That switch is run by the Commitment Lock app, which you install separately." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I download Commitment Lock?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For now, from the official Curbox GitHub releases page: download the file that starts with commitment-lock. F-Droid and Google Play listings are coming soon." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Commitment Lock work with the Google Play version of Curbox?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Commitment Lock works with Curbox from Google Play, F-Droid and GitHub releases." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need root or a computer to set up Commitment Lock?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You don't need root. You need Shizuku or a computer, once. On Android 11 and newer, Shizuku can start over wireless debugging, so no computer is needed." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I forget my Commitment Lock password?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You can't unlock it yourself, and the password can't be recovered. You can ask the Curbox developer for an escape key from Curbox's Tamper protection screen, but escape keys are a courtesy, not a promise." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can safe mode or a factory reset get around Commitment Lock?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Safe mode can't: it is blocked while locked, and so is erasing the phone from Settings. A full reset from recovery mode can't be blocked, but it erases everything on the phone, Curbox included." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Commitment Lock collect any data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It has no internet permission. It stores only what it needs to run the lock on your phone, and it opts out of Android's app backup." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I uninstall Curbox when Commitment Lock is on?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Unlock Commitment Lock with your wait or password, tap Remove this app in Commitment Lock and confirm, then uninstall both apps normally." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://curbox.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://curbox.app/features.html" },
+        { "@type": "ListItem", "position": 3, "name": "Commitment Lock", "item": "https://curbox.app/anti-uninstall/" }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Sn Cn init Hn Un Gn Yi zn Kn qn capture Vn kn calculateEventProperties es register register_once register_for_session unregister unregister_for_session os Bn ss getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync ls identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset us shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rs Xn createPersonProfile is_capturing clear_opt_in_out_capturing Jn debug tr At getPageViewId captureTraceFeedback captureTraceMetric Ln".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_CoWQ2X7F68VxjSBEPr888kvU23pydNvcaMt7aLFz5uub', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30',
+        person_profiles: 'identified_only'
+      })
+    </script>
+</head>
+<body>
+    <main class="page page--cl">
+        <nav class="page__nav">
+            <a class="page__wordmark" href="/">Curbox</a>
+            <a class="page__back" href="/features.html">← All features</a>
+            <a class="page__dl" href="#download">Get it</a>
+        </nav>
+
+        <header>
+            <span class="kicker">Commitment Lock · Tamper protection · Android</span>
+            <h1 class="page__title">How to set up Commitment Lock.</h1>
+            <p class="lead">Commitment Lock is the free anti-uninstall app behind Curbox's tamper protection. Once you lock it, Curbox can't be uninstalled, force stopped or switched off until you unlock it again, after a wait you choose or with a password you hand to a friend.</p>
+            <ul class="facts" aria-label="Quick facts">
+                <li>Free</li>
+                <li>Open source, GPL v3</li>
+                <li>No internet permission</li>
+                <li>Android 8 and newer</li>
+                <li>No root needed</li>
+            </ul>
+        </header>
+
+        <div class="flow" aria-label="How the lock moves between states">
+            <span class="flow__state">Not set up</span>
+            <span class="flow__arrow" aria-hidden="true">→</span>
+            <span class="flow__how">Shizuku or a computer, once</span>
+            <span class="flow__arrow" aria-hidden="true">→</span>
+            <span class="flow__state">Unlocked</span>
+            <span class="flow__arrow" aria-hidden="true">⇄</span>
+            <span class="flow__state flow__state--locked">Locked</span>
+            <span class="flow__how">opens after your wait, or with your password</span>
+        </div>
+
+        <section class="section" id="download">
+            <h2 class="section__title">Download Commitment Lock</h2>
+            <p>Commitment Lock is a small app of its own that sits next to Curbox. It works with Curbox from Google Play, F-Droid or GitHub.</p>
+            <div class="src">
+                <div class="src__row">
+                    <div class="src__name">GitHub releases<small>Available now. The official Curbox release page.</small></div>
+                    <a class="dl-cta__btn dl-cta__btn--primary" href="https://github.com/curbox-app/curbox-android/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+                </div>
+                <div class="src__row">
+                    <div class="src__name">F-Droid<small>Updates through the F-Droid app store.</small></div>
+                    <span class="src__soon" aria-disabled="true">Coming soon</span>
+                </div>
+                <div class="src__row">
+                    <div class="src__name">Google Play<small>Updates through the Play Store.</small></div>
+                    <span class="src__soon" aria-disabled="true">Coming soon</span>
+                </div>
+            </div>
+            <p style="margin-top:1.25rem">On the release page, open <strong>Assets</strong> and download the file whose name starts with <code>commitment-lock</code>. Your browser may ask for permission to install apps. Don't have Curbox yet? Get it from the <a href="/download.html">downloads page</a> first.</p>
+        </section>
+
+        <aside class="hatch" aria-labelledby="first-title">
+            <h2 id="first-title">Read this before you lock it</h2>
+            <ul>
+                <li><strong>Use Curbox on its own for a few days first.</strong> Lock it only once your limits feel right. Commitment Lock makes you wait 20 seconds on this warning before you can go on.</li>
+                <li><strong>Locked means locked.</strong> Until your wait ends or you type your password, you can't remove or switch off Curbox, even if you change your mind. That is the feature working.</li>
+                <li><strong>A lost password can't be recovered.</strong> If you choose a password and lose it, you can't unlock Commitment Lock yourself.</li>
+                <li><strong>Escape keys are a courtesy.</strong> The developer can send one if you get stuck, but there is no promise to answer quickly, or at all.</li>
+            </ul>
+        </aside>
+
+        <section class="section">
+            <h2 class="section__title">What it does while locked</h2>
+            <p>Commitment Lock uses Android's device owner role. That is what lets it block things an ordinary app can't.</p>
+            <div class="split">
+                <div class="split__col split__col--on">
+                    <span class="split__head">Blocked while locked</span>
+                    <ul>
+                        <li>Uninstalling Curbox or Commitment Lock</li>
+                        <li>Force stopping them or clearing their data (Android 11 and newer)</li>
+                        <li>Starting the phone in safe mode</li>
+                        <li>Erasing the phone from Settings</li>
+                        <li>Switching off Curbox's accessibility service: it turns itself back on</li>
+                        <li>USB debugging, if you choose</li>
+                        <li>Looser Curbox rules you set to wait "After I unlock"</li>
+                    </ul>
+                </div>
+                <div class="split__col">
+                    <span class="split__head">Still possible</span>
+                    <ul>
+                        <li>Unlocking the way you picked</li>
+                        <li>Making your rules stricter</li>
+                        <li>A full reset from recovery mode, which erases everything, Curbox included</li>
+                        <li>Using your phone as usual</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top:1rem">When you unlock, all of it is lifted at once. Phone makers and Android updates can change what a device owner app is allowed to block, so it may not close every way around it on every phone.</p>
+        </section>
+
+        <section class="section" id="setup">
+            <h2 class="section__title">Set up Curbox tamper protection, step by step</h2>
+            <p>Android hands out the device owner role only through Shizuku or a computer, and only once. You don't need root. Most people are done in under ten minutes.</p>
+
+            <ol class="steps">
+                <li id="step-1">
+                    <h3 class="step__title">Use Curbox on its own first</h3>
+                    <p>Set your limits in Curbox and live with them for a few days. In Curbox, the commitment lock sits on the <strong>Reducers</strong> tab under <span class="ui">Tamper protection</span>.</p>
+                </li>
+                <li id="step-2">
+                    <h3 class="step__title">Install and open Commitment Lock</h3>
+                    <p>Get it from <a href="#download">GitHub releases</a>. Open it, read and agree to the <a href="/terms.html#commitment-lock">terms</a> and <a href="/privacy.html#commitment-lock">privacy policy</a>, then read the <span class="ui">Try Curbox on its own first</span> note. Its <span class="ui">I understand</span> button wakes up after 20 seconds.</p>
+                </li>
+                <li id="step-3">
+                    <h3 class="step__title">Make it the device owner</h3>
+                    <p>Pick one of these. Android refuses while accounts such as Google are signed in, and each route deals with that differently.</p>
+                    <div class="opts">
+                        <div class="opt">
+                            <span class="opt__tag">Easiest</span>
+                            <h3>With Shizuku</h3>
+                            <ol>
+                                <li>Install <a href="https://shizuku.rikka.app/" target="_blank" rel="noopener noreferrer">Shizuku</a> and start it. On Android 11 and newer it starts over wireless debugging, so no computer is needed. Older phones need a computer once.</li>
+                                <li>In Commitment Lock, tap <span class="ui">Set up with Shizuku</span> and allow it.</li>
+                                <li>If accounts are signed in, it lists the apps that own them. Tap <span class="ui">Continue</span>. They pause for a few seconds and come back on their own. <strong>You stay signed in.</strong></li>
+                                <li>Wait for <span class="ui">All set</span>.</li>
+                            </ol>
+                        </div>
+                        <div class="opt">
+                            <span class="opt__tag">No Shizuku</span>
+                            <h3>With a computer</h3>
+                            <ol>
+                                <li><strong>Sign out of every account</strong> on the phone.</li>
+                                <li>Turn on USB debugging, connect the phone, and run this once:</li>
+                            </ol>
+                            <div class="cmd">
+                                <pre id="adb-cmd">adb shell "pm grant neth.iecal.curbox.antiuninstall android.permission.WRITE_SECURE_SETTINGS; dpm set-device-owner neth.iecal.curbox.antiuninstall/.AdminReceiver"</pre>
+                                <button type="button" data-copy="adb-cmd">Copy</button>
+                            </div>
+                            <ol start="3">
+                                <li>Sign back in to your accounts.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </li>
+                <li id="step-4">
+                    <h3 class="step__title">Choose how you unlock it later</h3>
+                    <p><strong>Wait some days:</strong> 1 day, 3 days, 1 week, 2 weeks, 1 month, or any number you type. The wait only starts when you ask to unlock. <strong>Password:</strong> at least four characters. It unlocks the moment you type it, so give it to a friend if you don't trust yourself with it.</p>
+                    <p>You can also switch on <span class="ui">Also turn off USB debugging</span>. That closes the computer route around the lock, but Shizuku and anything else that needs USB debugging stop working until you unlock. You can only choose this while locking.</p>
+                </li>
+                <li id="step-5">
+                    <h3 class="step__title">Tap Lock</h3>
+                    <p>The status changes to <span class="ui">Locked</span>. Back in Curbox, <span class="ui">Tamper protection</span> shows the commitment lock as on. A quiet notification, <span class="ui">Curbox is protected</span>, keeps it running.</p>
+                </li>
+                <li id="step-6" class="step--optional">
+                    <h3 class="step__title">Hold looser rules until you unlock <em>Optional</em></h3>
+                    <p>In Curbox's Tamper protection, set <span class="ui">When should a looser rule start?</span> to <span class="ui">After I unlock</span>. Turning off a block or giving an app more time then waits for the lock to open. Stricter rules still start right away. Prefer a fixed delay? Pick one from 10 minutes to 2 days instead.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="section" id="unlock">
+            <h2 class="section__title">How to unlock it</h2>
+            <div class="rows">
+                <div class="rows__item">
+                    <b>With a wait</b>
+                    <div>
+                        <p>Open Commitment Lock, tap <span class="ui">Unlock</span>, then <span class="ui">Start waiting</span>. A countdown shows how long is left. Tap <span class="ui">Keep it locked</span> any time to call it off.</p>
+                        <p>Only time the phone is switched on counts, and changing the date or time doesn't shorten it.</p>
+                    </div>
+                </div>
+                <div class="rows__item">
+                    <b>With a password</b>
+                    <div><p>Open Commitment Lock, tap <span class="ui">Unlock</span> and type the password. It opens right away.</p></div>
+                </div>
+                <div class="rows__item">
+                    <b>Locked out</b>
+                    <div>
+                        <p>In Curbox, open Tamper protection and tap <span class="ui">Locked out? Use an escape key</span>. Send the code it shows to the Curbox developer through the <a href="/about.html">contact links on the About page</a>, then paste the key you get back.</p>
+                        <p>One key turns off every wait and unlocks Commitment Lock at once. Your blocks stay on. It works only on your phone, only once, and it runs out.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="remove">
+            <h2 class="section__title">How to remove it and uninstall Curbox</h2>
+            <ol class="numbered">
+                <li>Unlock Commitment Lock.</li>
+                <li>Tap <span class="ui">Remove this app</span> and confirm. It gives up the device owner role and unpauses any apps Curbox paused through it.</li>
+                <li>Uninstall Commitment Lock, and Curbox if you want, like any other app.</li>
+            </ol>
+            <p style="margin-top:1rem">To use it again later, you set it up again from step 3. Older advice about deactivating a device admin from safe mode doesn't apply here: safe mode is blocked while the lock is on.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">What it lends Curbox, locked or not</h2>
+            <p>As long as Commitment Lock is the device owner, Curbox can borrow a few of its rights, even without Shizuku and after a restart:</p>
+            <ul>
+                <li><strong>Pause blocked apps.</strong> They turn gray on your home screen and won't open, even when Curbox is closed.</li>
+                <li><strong>Grayscale.</strong> The Grayscale filter can turn your screen black and white.</li>
+                <li><strong>Its blocker.</strong> Curbox can switch its own accessibility service back on.</li>
+            </ul>
+            <p>Commitment Lock answers only Curbox, and checks which app is asking.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Privacy, and what Android may show you</h2>
+            <ul>
+                <li><strong>No internet permission.</strong> Like Curbox, it can't send anything anywhere.</li>
+                <li><strong>Stores only the lock.</strong> Whether it is locked, how you unlock, the number of days, a scrambled hash of your password (never the password), and a random escape key code. It opts out of Android's app backup.</li>
+                <li><strong>Setup reads account types only.</strong> To know which apps to pause during Shizuku setup, it reads kinds of accounts, like "Google", never names or email addresses.</li>
+                <li><strong>"This phone is managed."</strong> Android may say this on some screens because of the device owner role. No company or school is involved, and nobody gets remote access.</li>
+            </ul>
+            <p>The full details are in the <a href="/privacy.html#commitment-lock">privacy policy</a>, and the source is in the <a href="https://github.com/curbox-app/curbox-android" target="_blank" rel="noopener noreferrer">Curbox repository</a>.</p>
+        </section>
+
+        <section class="section" id="troubleshooting">
+            <h2 class="section__title">If setup doesn't work</h2>
+            <div class="faq faq--cl">
+                <details><summary>It says "Setup did not work"</summary><p>Commitment Lock shows what Android said underneath. If it mentions accounts, try again, or sign out of every account and use the computer route. A phone can only have one device owner, so a phone managed by work or school can't use it. Extra users or profiles, like a guest user, a work profile or a second space, can block setup on some phones too. Setup may not work on every phone.</p></details>
+                <details><summary>I made Curbox itself a device owner earlier</summary><p>On the F-Droid variant, Curbox's Service protection screen can make Curbox the device owner. Remove that on the same screen first, since only one app can hold the role.</p></details>
+                <details><summary>Shizuku stopped working after I locked</summary><p>You turned on "Also turn off USB debugging". Shizuku needs it, so it comes back when you unlock.</p></details>
+                <details><summary>Curbox's accessibility service keeps turning back on</summary><p>That is the lock doing its job. It stops once you unlock.</p></details>
+                <details><summary>I installed Curbox after Commitment Lock</summary><p>That's fine. Commitment Lock protects Curbox the moment it is installed.</p></details>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Questions</h2>
+            <div class="faq faq--cl">
+                <details><summary>What is Curbox Commitment Lock?</summary><p>A free, separate helper app for Curbox. Once you set it up and lock it, Curbox and Commitment Lock can't be uninstalled, Curbox can't be force stopped or switched off, and the phone can't start in safe mode or be erased from Settings, until you unlock it with a wait you chose or a password.</p></details>
+                <details><summary>Is Commitment Lock the same as Curbox tamper protection?</summary><p>Tamper protection is the screen in Curbox that makes your rules harder to undo. It has two parts: a wait before looser rules start, and the Commitment lock switch. That switch is run by the Commitment Lock app, which you install separately.</p></details>
+                <details><summary>Where can I download Commitment Lock?</summary><p>For now, from the official <a href="https://github.com/curbox-app/curbox-android/releases/latest" target="_blank" rel="noopener noreferrer">Curbox GitHub releases</a> page: download the file that starts with <code>commitment-lock</code>. F-Droid and Google Play listings are coming soon.</p></details>
+                <details><summary>Does it work with the Google Play version of Curbox?</summary><p>Yes. Commitment Lock works with Curbox from Google Play, F-Droid and GitHub releases.</p></details>
+                <details><summary>Do I need root or a computer?</summary><p>You don't need root. You need Shizuku or a computer, once. On Android 11 and newer, Shizuku can start over wireless debugging, so no computer is needed.</p></details>
+                <details><summary>What if I forget my password?</summary><p>You can't unlock it yourself, and the password can't be recovered. You can ask for an escape key from Curbox's Tamper protection screen, but escape keys are a courtesy, not a promise.</p></details>
+                <details><summary>Can safe mode or a factory reset get around it?</summary><p>Safe mode can't: it is blocked while locked, and so is erasing the phone from Settings. A full reset from recovery mode can't be blocked, but it erases everything on the phone, Curbox included.</p></details>
+                <details><summary>Does Commitment Lock collect any data?</summary><p>No. It has no internet permission. It stores only what it needs to run the lock on your phone, and it opts out of Android's app backup.</p></details>
+                <details><summary>How do I uninstall Curbox when Commitment Lock is on?</summary><p>Unlock Commitment Lock with your wait or password, tap Remove this app and confirm, then uninstall both apps normally.</p></details>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Related</h2>
+            <ul class="rel-cl">
+                <li><a href="/prevent-app-blocker-uninstall/">Stop yourself uninstalling a blocker</a></li>
+                <li><a href="/friend-unlock/">Friend unlock</a></li>
+                <li><a href="/qr-code-app-blocker/">QR code unlock</a></li>
+                <li><a href="/block-all-apps-except/">Block all apps except a few</a></li>
+                <li><a href="/grayscale-apps-android/">Grayscale apps</a></li>
+                <li><a href="/features.html">All features</a></li>
+            </ul>
+        </section>
+
+        <aside class="dl-cta" aria-labelledby="dl-cta-title">
+            <p class="dl-cta__kicker">Free · Open source · Android</p>
+            <h2 class="dl-cta__title" id="dl-cta-title">Get Commitment Lock</h2>
+            <div class="dl-cta__row">
+                <a class="dl-cta__btn dl-cta__btn--primary" href="https://github.com/curbox-app/curbox-android/releases/latest" target="_blank" rel="noopener noreferrer">GitHub releases</a>
+                <span class="dl-cta__soon" aria-disabled="true">F-Droid · Soon</span>
+                <span class="dl-cta__soon" aria-disabled="true">Google Play · Soon</span>
+            </div>
+            <p class="dl-cta__note">It needs Curbox. <a href="/download.html">Download Curbox</a>.</p>
+        </aside>
+    </main>
+
+    <script>
+      document.querySelectorAll('[data-copy]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var text = document.getElementById(button.getAttribute('data-copy')).textContent;
+          navigator.clipboard.writeText(text).then(function () {
+            button.textContent = 'Copied';
+            setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+          });
+        });
+      });
+    </script>
+</body>
+</html>

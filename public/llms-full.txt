@@ -697,7 +697,46 @@ More views:
 Save your settings and rules to a file with **Back up settings**. Usage history is
 not included. A backup can be restored only during setup (before you finish
 onboarding): restoring replaces your settings and rules, and you will need to turn
-on uninstall protection again afterwards.
+on the commitment lock again afterwards.
+
+---
+
+## Tamper Protection and Commitment Lock (anti-uninstall)
+
+Setup guide: https://curbox.app/anti-uninstall/
+
+**Tamper protection** is a screen on Curbox's Reducers tab that makes your rules
+harder to undo. It has two parts: a wait before looser rules start (Right away, a
+fixed wait from 10 minutes to 2 days, or "After I unlock"), and the **Commitment
+lock** switch. Stricter rules always start right away.
+
+**Commitment Lock** is a free, separate, open-source helper app (package
+neth.iecal.curbox.antiuninstall) that runs the commitment lock. Anti-uninstall used
+to live inside Curbox; it now lives only in this app. It works with every Curbox
+variant (Google Play, F-Droid, GitHub). It has no internet permission. Download:
+GitHub releases (https://github.com/curbox-app/curbox-android/releases/latest, the
+file starting with commitment-lock). F-Droid and Google Play listings are coming
+soon. Android 8 or newer.
+
+- **While locked** (Android device owner role): Curbox and Commitment Lock cannot
+  be uninstalled; on Android 11+ they cannot be force stopped or have their data
+  cleared; the phone cannot start in safe mode or be erased from Settings; Curbox's
+  accessibility service turns itself back on; USB debugging stays off if chosen;
+  looser Curbox changes set to "After I unlock" keep waiting.
+- **Cannot stop**: a full reset from recovery mode (which erases everything).
+- **Setup**: needs Shizuku or a computer, once. No root. With Shizuku, tap "Set up
+  with Shizuku"; signed-in account apps pause for a few seconds and come back (you
+  stay signed in). With a computer: sign out of every account, then run
+  `adb shell "pm grant neth.iecal.curbox.antiuninstall android.permission.WRITE_SECURE_SETTINGS; dpm set-device-owner neth.iecal.curbox.antiuninstall/.AdminReceiver"`
+  and sign back in. A phone can have only one device owner.
+- **Unlock**: by a wait of some days (starts only when you ask, can be called off,
+  only counts time the phone is on) or a password (min four characters, cannot be
+  recovered). Stuck users can ask the developer for a one-time escape key from
+  Curbox's Tamper protection screen; keys are a courtesy, not a promise.
+- **Remove**: unlock, tap "Remove this app", then uninstall both apps normally.
+  The old "deactivate device admin, maybe from safe mode" advice no longer applies.
+- **Lends Curbox** (while it is the device owner, locked or not): pausing blocked
+  apps, grayscale, and turning Curbox's blocker back on, without Shizuku.
 
 ---
 
@@ -781,6 +820,7 @@ connected app is uninstalled.
 - Grayscale Filter: https://curbox.app/docs/reducers/grayscale/
 - Unlock Challenges: https://curbox.app/docs/unlock-challenges/overview/
 - Usage Stats: https://curbox.app/docs/usage/usage-stats/
+- Commitment Lock setup (tamper protection, anti-uninstall): https://curbox.app/anti-uninstall/
 - Android app blocker comparison: https://curbox.app/comparison.html
 - Source code: https://github.com/curbox-app/curbox-android
 - License (GPL-3.0): https://github.com/curbox-app/curbox-android/blob/main/LICENSE

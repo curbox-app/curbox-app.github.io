@@ -47,6 +47,8 @@ const guidePages = [
   'hide-youtube-recommendations',
   'hide-instagram-feed',
   'prevent-app-blocker-uninstall',
+  // Setup guide for the Commitment Lock app. Curbox's Download button opens /anti-uninstall.
+  'anti-uninstall',
   'block-all-apps-except',
   'screen-time-tracker-android',
   'reels-counter',
