@@ -7,7 +7,7 @@
     <title>Privacy Policy · Curbox</title>
     <meta
       name="description"
-      content="Curbox keeps your data on your phone. No tracking, no data collection, no accounts, and no internet permission in the app. Read the full privacy policy."
+      content="Curbox keeps your data on your phone. No tracking, no data collection, no accounts, and no internet permission in Curbox or Commitment Lock. Read the full privacy policy."
     >
     <link rel="canonical" href="https://curbox.app/privacy.html">
 
@@ -53,15 +53,21 @@
         </nav>
 
         <header>
-            <span class="kicker">Privacy Policy · Last updated November 12, 2026</span>
+            <span class="kicker">Privacy Policy · Last updated December 11, 2026</span>
             <h1 class="page__title">Privacy Policy</h1>
-            <p class="lead">Thanks for using Curbox. This policy explains, in plain words, what the app does with your information. The short version is easy to remember: Curbox keeps your data on your phone.</p>
+            <p class="lead">Thanks for using Curbox. This policy explains, in plain words, what our apps do with your information. The short version is easy to remember: Curbox keeps your data on your phone.</p>
             <p style="margin-top: 1.5rem; color: var(--muted);">Curbox is a screen time and digital wellbeing app. It helps you block apps and websites, focus, and understand your own habits. To do that, the app needs to look at what is happening on your screen. We know that sounds sensitive, so we built Curbox so that your data stays yours: it lives on your own devices and never reaches us.</p>
         </header>
 
         <section class="section">
-            <h2 class="section__title">One app, two variants</h2>
-            <p>The Curbox app comes in two variants. They share the same core, but a few features differ, and those differences matter for privacy:</p>
+            <h2 class="section__title">What this policy covers</h2>
+            <p>This one policy covers everything we make:</p>
+            <ul>
+                <li><strong>The Curbox app</strong> for Android, in both of its variants: Playstore and F-Droid.</li>
+                <li><strong>Commitment Lock</strong>, the Curbox anti-uninstall app. It is a separate, optional app that keeps Curbox from being removed or switched off while you have it locked. Anti-uninstall used to be a feature inside Curbox; it now lives in this app of its own, and it works with both Curbox variants. Commitment Lock links to this same policy and the same <a href="/terms.html">Terms</a>.</li>
+                <li><strong>The Curbox browser extension</strong>, which has its own section below.</li>
+            </ul>
+            <p>The two Curbox variants share the same core, but a few features differ:</p>
             <div class="matrix-wrap">
                 <table class="matrix">
                     <thead>
@@ -72,21 +78,92 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Anti-uninstall</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Works with Commitment Lock</td><td>Yes</td><td>Yes</td></tr>
                         <tr><td>UI hider</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Pausing apps with Shizuku</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Turning the blocker back on with Shizuku</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Device owner option inside Curbox</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Tip jar through Google Play</td><td>Yes</td><td>No</td></tr>
                         <tr><td>Internet permission</td><td>None</td><td>None</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p style="margin-top: 1.25rem;">The privacy story is the same for every variant: none of them has the internet permission, so both are fully offline. Anti-uninstall and the UI hider work entirely on your device; you will find them explained in the permissions section below.</p>
-            <p>There is also a Curbox browser extension, which has its own section below.</p>
+            <p style="margin-top: 1.25rem;">The privacy story is the same for every variant: none of them has the internet permission, and neither does Commitment Lock, so they are all fully offline. Each feature in the table is explained below.</p>
         </section>
 
         <section class="section">
             <h2 class="section__title">The most important thing to know</h2>
             <p>Curbox does not collect your data. We cannot see it.</p>
-            <p>The Curbox app does not have permission to use the internet, in any variant. You can check this yourself in the app's permission list or in the source code. Because it cannot reach the internet, it is technically impossible for the app to send your information to us, to a server, or to any other company.</p>
+            <p>The Curbox app, in every variant, and the Commitment Lock app have no permission to use the internet. You can check this yourself in each app's permission list or in the source code. Because they cannot reach the internet, it is technically impossible for them to send your information to us, to a server, or to any other company.</p>
             <p>There are no accounts to create and nothing to log in to.</p>
+            <p>The one place another company is involved is the optional tip jar in the Playstore variant. There, the Google Play app on your phone takes the payment over its own connection, and Curbox itself still never goes online. See <a href="#tips">Tips and donations</a> below.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">What information Curbox uses</h2>
+            <p>Curbox works with a few kinds of information. All of it lives on your device, in a local database, local settings files, and Curbox's own private storage.</p>
+            <p><strong>App usage.</strong> The app records which apps you open, how long you use them, how many times you open them, and when you last used them. This includes web apps you added to your home screen from a browser. This is what powers your usage charts, screen time stats, widgets, daily recaps, and the group suggestions Curbox makes for you.</p>
+            <p><strong>Past usage from your phone.</strong> If you give Curbox usage access, it can read the screen time records your phone already keeps (the same ones Digital Wellbeing uses, usually covering the last week or two) and add them to your stats. It can also fill in time it missed while it was switched off. It reads which apps you opened and for how long.</p>
+            <p><strong>Website usage.</strong> When you browse in a supported browser, Curbox notes the website's domain and the section you are on (for example, <code>youtube.com/shorts</code>) along with how long you spend there and at which hours of the day. It does not save the full web address. Things like search terms, query parameters, and the rest of the link are dropped. We keep just enough to group your time by site.</p>
+            <p><strong>Short videos.</strong> If you turn on the reel counter or the reel blocker, the app counts how many short videos (like Reels or Shorts) you scroll through and how long you spend on them, and stores a daily total. To count accurately, it learns how fast you usually scroll in each app. That is stored as a few numbers per app, not as anything you watched.</p>
+            <p><strong>How long your history is kept.</strong> Your usage history stays on your phone for as long as you keep Curbox. To keep the database small, days older than four weeks are packed into compressed monthly files in Curbox's private storage. You can clear your app or website history at any time in Curbox.</p>
+            <p><strong>Focus sessions.</strong> When you run a focus session, the app saves when it started, how long it was meant to last, when it actually ended, and whether you finished it. Focus cards and timelapses you make are saved on your phone too; see <a href="#focus">Focus timelapses, cards and music</a>.</p>
+            <p><strong>Unlocks and blocked attempts.</strong> When a block stops you, the app may log that moment so you can review it later in the analytics screen. This can include the app you tried to open, the reason you typed if your warning screen asks for one, and how long it was unlocked for.</p>
+            <p><strong>Urge surfing.</strong> If you tap "I'm struggling" or use urge surfing, Curbox saves when it happened, which app was blocked, how strong the urge felt before and after, and which activity you picked.</p>
+            <p><strong>Your settings.</strong> This includes your block lists, focus groups, keyword lists, website lists you import, schedules, warning messages, mindful messages and any pictures you add to them, your unlock methods (such as QR codes, NFC tags, or a friend's setup code), and settings changes that are still waiting to start. A picture you add to a mindful message is copied into Curbox's private storage and made smaller; your original stays where it was.</p>
+            <p><strong>Notifications, if you turn on Scheduled Notifications.</strong> Curbox sees your notifications as they arrive so it can hold them until the delivery times you pick. Android itself keeps the held notifications and hands them back at the right time. Curbox only keeps a count of how many are waiting. It does not save what your notifications say.</p>
+            <p><strong>Screen content, while the app is running.</strong> Curbox uses Android's Accessibility service. This lets the app read what is on your screen, such as the name of the app in front of you or the address in your browser bar. The app reads this in the moment to decide whether to block something or count it. It is processed on your device as it happens and is not collected into a profile or sent anywhere.</p>
+        </section>
+
+        <section class="section" id="commitment-lock">
+            <h2 class="section__title">Commitment Lock</h2>
+            <p>Commitment Lock is the Curbox anti-uninstall app. You do not need it to use Curbox. If you set it up and lock it, it keeps Curbox on your phone until you unlock it again. Like Curbox, it has no internet permission and sends nothing anywhere.</p>
+            <p><strong>What it does while locked.</strong> It uses Android's device owner role to stop Curbox and itself from being uninstalled, and on Android 11 and newer from being force stopped or having their data cleared. It stops the phone from starting in safe mode or being erased from Settings, and, if you choose, it turns off USB debugging. If Curbox's accessibility service gets switched off, it switches it back on. When you unlock, all of this is lifted.</p>
+            <p><strong>What it lends Curbox.</strong> Once set up, Commitment Lock lets Curbox pause blocked apps, turn your screen gray, and switch its blocker back on without Shizuku. It only does this for Curbox, and it checks which app is asking.</p>
+            <p><strong>What it stores.</strong> Only what it needs to run the lock, kept in its own private storage on your phone: whether it is locked, how you chose to unlock (a wait of some days, or a password), how many days, whether USB debugging stays off, and when a wait you started will end. If you pick a password, it stores a scrambled form of it (a hash), never the password itself. It also keeps a random request code for <a href="#sharing">escape keys</a> and whether you agreed to the terms. Commitment Lock opts out of Android's app backup, so none of this leaves your phone.</p>
+            <p><strong>During setup.</strong> Android only lets an app become the device owner while no accounts are signed in on the phone. So that you do not have to sign out, setup through Shizuku reads which kinds of accounts are on your phone (for example, a Google account) to find the apps that own them, and pauses those apps for a few seconds. It reads only the account types. It never keeps account names or email addresses. Your accounts stay signed in, and the apps come back on their own; if setup is cut off, Commitment Lock turns them back on the next time it opens. For a moment during setup, it also adds and removes a placeholder account of its own, which holds nothing.</p>
+            <p><strong>What it can see.</strong> It checks whether Curbox and Shizuku are installed, and, so it can unpause apps that Curbox paused, it can see which installed apps have a home screen icon. It does not read your screen, your usage, your notifications, or your files.</p>
+            <p><strong>Permissions it uses.</strong> The device owner role and permission to change secure settings, both granted once through Shizuku or a computer (secure settings let it switch Curbox's accessibility service and grayscale back on). It also starts when your phone starts and runs a foreground service with a visible notification, so it keeps guarding while your phone is on.</p>
+            <p><strong>Managed device notices.</strong> Because Commitment Lock is a device owner, Android may say on some screens that your phone is managed. No company or organization is involved, and nobody gets remote access to your phone.</p>
+        </section>
+
+        <section class="section" id="focus">
+            <h2 class="section__title">Focus timelapses, cards and music</h2>
+            <p><strong>Timelapses.</strong> If you start a focus timelapse, Curbox takes a photo with your camera, or a small picture of your screen, every few seconds while you focus, and turns them into a short video. A notification shows the whole time, and you can stop it from there. Screen pictures can include anything you open, such as messages and names. Curbox never records sound. The pictures and the video stay in Curbox's storage on your phone unless you share them or save them to your gallery.</p>
+            <p><strong>Focus cards and usage cards.</strong> You can make a card about a finished focus session, with a photo if you like, or a card about your screen time. They stay on your phone unless you share or save them.</p>
+            <p><strong>Focus beats.</strong> Focus music is made on your phone as it plays. Nothing is downloaded or streamed.</p>
+        </section>
+
+        <section class="section" id="sharing">
+            <h2 class="section__title">Things you share yourself</h2>
+            <p>Curbox and Commitment Lock never send anything on their own. A few features let you share something, always through your phone's normal share menu and only when you tap to do it. Once you send something through another app, that app's own privacy rules apply.</p>
+            <ul>
+                <li><strong>Cards and timelapses.</strong> Your focus cards, usage cards, and timelapse videos, if you choose to share them.</li>
+                <li><strong>Backups and exports.</strong> You can save your settings, and if you choose your usage history, to a backup file, or export your usage as a CSV file. The file goes wherever you save it.</li>
+                <li><strong>Escape keys.</strong> If you are locked out by your own settings change delay or by Commitment Lock, you can ask the Curbox developer for an escape key. Curbox shows a request code, which you send us yourself, for example by email or chat. The code is random and says nothing about you or your phone. We use it only to make your key. We see the message you send it in, the way we see any message you send us.</li>
+                <li><strong>Unlock requests to a friend.</strong> If you use the "ask a friend" unlock, you send your friend a link and messages such as "Can you let me use Instagram?". See below.</li>
+                <li><strong>Invites.</strong> Curbox may suggest telling a friend about it, joining our community chat, or starring the project. It checks whether the Discord or GitHub app is on your phone only to decide which invite to show.</li>
+                <li><strong>Crash logs.</strong> See <a href="#crash-logs">Crash logs</a> below.</li>
+            </ul>
+            <p>When you tap a link in Curbox, such as the docs or the community chat, it opens in your browser or in that app, which works under its own privacy policy.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Asking a friend to unlock</h2>
+            <p>One unlock method lets a friend decide when you get more time. You send your friend a link to a page on curbox.app. On that page, your friend picks a secret, and the page turns it into a setup code that they send you. After that, your friend can make short unlock phrases on the same page, and your phone checks them without any internet connection.</p>
+            <p>The page does all of this inside your friend's browser. The secret, the setup code, and the phrases are not sent to us. If your friend chooses to be remembered, the page keeps a key made from the secret in that browser's own storage, so they do not have to type the secret again. They can clear it on the page at any time.</p>
+        </section>
+
+        <section class="section" id="tips">
+            <h2 class="section__title">Tips and donations</h2>
+            <p>The Playstore variant has a tip jar where you can leave a one time or a monthly tip. Tips are optional and unlock nothing.</p>
+            <p>Google Play handles the payment through the Google Play app on your phone. Curbox only learns which tip you picked and whether it went through. It never sees your card, your payment details, or your Google account. It keeps a count of your tips and your current monthly tip on your phone so it can thank you, even while offline. Google receives your payment details under its own privacy policy, as with any purchase on Google Play. You can change or stop a monthly tip in Google Play at any time.</p>
+            <p>The F-Droid variant has no tip jar. Its donate buttons open our donation page in your browser, where the payment service you pick handles your payment under its own rules.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Your phone's own backups</h2>
+            <p>Android can back up app data by itself, for example to your Google account if backup is turned on in your phone's settings. Curbox allows this, so your settings and history can come back when you move to a new phone. That backup is made and stored by Android and your backup provider, not by us, and we cannot read it. You can turn it off in your phone's settings. Commitment Lock opts out of these backups.</p>
         </section>
 
         <section class="section">
@@ -117,25 +194,23 @@
                 <li><strong>Away from home.</strong> If you choose to install Tailscale on both devices, Sync can reach your phone from any network through Tailscale. The data stays encrypted by Curbox the whole way, and Tailscale's own privacy policy covers its service.</li>
                 <li><strong>Turning it off.</strong> Tap Unpair in the extension under Reducers, then Sync. The extension forgets your phone and its key and stops sharing. Anything already sent stays on your phone until you remove it there.</li>
             </ul>
+            <p>On your phone, Curbox Sync talks to the Curbox app through the Curbox API described below, so it needs your approval like any other app.</p>
         </section>
 
         <section class="section">
             <h2 class="section__title">The Curbox API</h2>
-            <p>Curbox includes an API that other apps on your device can use, but only if you give them permission first. Nothing can connect to it without your explicit approval, and if you never grant access, the API shares nothing.</p>
-            <p>An app you approve can read all of your usage stats, read your Curbox configurations, and change those configurations on your behalf, for example by editing a block list or a schedule. This exchange happens on your device, directly between Curbox and that app.</p>
-            <p>Once another app has your data, what it does with it is governed by that app's own privacy policy, not this one. Only grant access to apps you trust, and revoke access in Curbox whenever you want.</p>
-        </section>
-
-        <section class="section">
-            <h2 class="section__title">What information Curbox uses</h2>
-            <p>Curbox works with a few kinds of information. All of it lives on your device in a local database and local settings files.</p>
-            <p><strong>App usage.</strong> The app records which apps you open, how long you use them, how many times you open them, and when you last used them. This is what powers your usage charts and screen time stats.</p>
-            <p><strong>Website usage.</strong> When you browse in a supported browser, Curbox notes the website's domain and the section you are on (for example, <code>youtube.com/shorts</code>) along with how long you spend there. It does not save the full web address. Things like search terms, query parameters, and the rest of the link are dropped. We keep just enough to group your time by site.</p>
-            <p><strong>Short video counts.</strong> If you turn on the reel counter, the app counts how many short videos (like Reels or Shorts) you scroll through, and stores a daily total.</p>
-            <p><strong>Focus sessions.</strong> When you run a focus session, the app saves when it started, how long it was meant to last, when it actually ended, and whether you finished it.</p>
-            <p><strong>Blocked attempts.</strong> When a block stops you from opening something, the app may log that moment so you can review it later in the analytics screen. This can include the name of the app you tried to open and how long it was unblocked for.</p>
-            <p><strong>Your settings.</strong> This includes your block lists, focus groups, keyword lists, warning messages, mindful messages, and the apps you have chosen to manage.</p>
-            <p><strong>Screen content, while the app is running.</strong> Curbox uses Android's Accessibility service. This lets the app read what is on your screen, such as the name of the app in front of you or the address in your browser bar. The app reads this in the moment to decide whether to block something or count it. It is processed on your device as it happens and is not collected into a profile or sent anywhere.</p>
+            <p>Curbox includes an API that other apps on your device can use, but only if you approve them first. Nothing can connect to it without your explicit approval, and if you never approve an app, the API shares nothing.</p>
+            <p>An app you approve can:</p>
+            <ul>
+                <li>read your daily screen time for apps and websites, your short video count, and whether a focus session is running;</li>
+                <li>see your groups, turn app blocker, keyword, and grayscale groups on or off, and switch some blockers on or off;</li>
+                <li>start and stop focus sessions and Pomodoro rounds, and read and edit your focus groups;</li>
+                <li>ask Curbox to change Do Not Disturb;</li>
+                <li>offer its own unlock check, which you can then choose to use on your warning screens;</li>
+                <li>ask Curbox to keep it running in the background while Curbox runs.</li>
+            </ul>
+            <p>Changes that loosen your rules still go through your settings change delay. This exchange happens on your device, directly between Curbox and that app.</p>
+            <p>Once another app has your data, what it does with it is governed by that app's own privacy policy, not this one. Only approve apps you trust, and revoke access in Curbox whenever you want.</p>
         </section>
 
         <section class="section">
@@ -144,67 +219,84 @@
                 <li>It does not collect your data or build a profile of you.</li>
                 <li>It does not sell or share your data. We could not even if we wanted to: we never hold a readable copy.</li>
                 <li>It does not let any other app read or change your Curbox data unless you approve that app through the Curbox API.</li>
-                <li>The Android app does not connect to the internet at all, in any variant.</li>
-                <li>It does not contain analytics, tracking, or crash reporting tools that phone home.</li>
-                <li>It does not read or store your messages, photos, contacts, passwords, or the content you type, beyond what is needed in the moment to block or count something.</li>
+                <li>Neither the Curbox app nor Commitment Lock connects to the internet, in any variant.</li>
+                <li>Neither contains analytics, ads, tracking, or crash reporting tools that phone home.</li>
+                <li>It does not save what your notifications say, and it never records sound.</li>
+                <li>It does not read or store your messages, photos, contacts, passwords, or the content you type, beyond what is needed in the moment to block or count something, and what you choose to capture in a screen timelapse.</li>
             </ul>
         </section>
 
         <section class="section">
-            <h2 class="section__title">Permissions and why they are needed</h2>
-            <p>Curbox asks for a number of permissions so it can do its job. None of them are used to gather data about you for anyone else. Below is each permission, what it actually does inside the app, and why the app would not work properly without it. You stay in control and can turn most of these off in your phone's settings, though the related feature will stop working when you do.</p>
+            <h2 class="section__title">Permissions and why Curbox needs them</h2>
+            <p>Curbox asks for a number of permissions so it can do its job. None of them are used to gather data about you for anyone else. Below is each permission, what it actually does inside the app, and why. Many are only asked for when you turn on the feature that needs them. You stay in control and can turn most of these off in your phone's settings, though the related feature will stop working when you do. The permissions Commitment Lock uses are listed in <a href="#commitment-lock">its own section</a>.</p>
 
             <p class="label">The Accessibility service</p>
             <p>Curbox runs one Accessibility service, the App Blocker service. It reads screen information only while it is running, only to do the two jobs described here, and only on your device. Nothing it sees is stored as a profile.</p>
-            <p><strong>Blocking.</strong> The service watches which app or website is in front of you so it can act on it the moment it appears. This powers app blocking, website and keyword blocking, short video (reel) blocking, focus mode, and the warning and mindful message screens. When it sees something on your block list, it can press back or home for you, or show a block screen on top, so you are gently pulled away from it. To stay quick and reliable, it reads the current screen as events happen and decides in that instant whether a block is needed.</p>
+            <p><strong>Blocking.</strong> The service watches which app or website is in front of you so it can act on it the moment it appears. This powers app blocking, website and keyword blocking, short video (reel) blocking, focus mode, grayscale, and the warning and mindful message screens. When it sees something on your block list, it can press back or home for you, or show a block screen on top, so you are gently pulled away from it. To stay quick and reliable, it reads the current screen as events happen and decides in that instant whether a block is needed.</p>
             <p><strong>Usage tracking.</strong> The same service also measures how you actually spend your time so the app can show you honest stats. It records how long you stay in each app, how many times you open it, and when. For supported browsers it notes the website domain and section you are on (not the full link) and how long you spend there. It also counts short videos for the reel counter if you turn that on. All of this is written to a database on your phone and used to draw your charts and history.</p>
             <p>The service is core functionality, not an optional extra. Without Accessibility access, Curbox cannot block anything or measure anything, and the app cannot do its job.</p>
 
-            <p class="label">Foreground service</p>
-            <p><strong>Run as a foreground service (special use).</strong> Curbox runs its blocking and tracking work as a foreground service. On Android, a foreground service is one that stays active in the background with a visible notification, instead of being quietly killed by the system. Curbox needs this because blocking and tracking have to keep working the whole time you use your phone, not just while the app is open on screen. The "special use" type tells Android, and you, that the service exists for digital wellbeing: app blocking and usage monitoring. This permission is about staying alive to do its job. It does not collect any extra information.</p>
+            <p class="label">Foreground services</p>
+            <p><strong>Run as a foreground service.</strong> Curbox runs its blocking and tracking work as a foreground service. On Android, a foreground service is one that stays active in the background with a visible notification, instead of being quietly killed by the system. Curbox needs this because blocking and tracking have to keep working the whole time you use your phone, not just while the app is open on screen. The "special use" type tells Android, and you, that the service exists for digital wellbeing: app blocking and usage monitoring. Curbox also uses short foreground services, each with its own notification, to take timelapse pictures with the camera or screen, to play focus beats, and to finish making a focus video after you leave the app. These permissions are about staying alive to do a job. They do not collect any extra information.</p>
 
             <p class="label">Other permissions</p>
             <p><strong>See other apps installed (query all packages).</strong> Curbox shows you a list of the apps on your phone so you can choose which ones to block, track, or include in a focus session. To build that list and to match the app in front of you against your block list, it needs to know which apps are installed. The list of your apps stays on your device.</p>
-            <p><strong>Display over other apps (system alert window).</strong> This lets Curbox draw on top of whatever you are using. It is how block screens, warnings, mindful messages, and the reel counter overlay appear over the app you are trying to open. Without it, Curbox could decide to block something but would have no way to show you the screen that stops you.</p>
-            <p><strong>Notifications.</strong> Android requires a foreground service to show a notification, and the app uses notifications to tell you what it is doing, such as that a focus session is running. This keeps the background work honest and visible to you.</p>
-            <p><strong>Do Not Disturb access.</strong> This is used by the Auto DND feature so the app can turn Do Not Disturb on and off for you on the schedule you set. It only changes the Do Not Disturb state. It does not read your notifications.</p>
-            <p><strong>Vibrate.</strong> Used for small haptic feedback inside the app, such as a light buzz when something is blocked or confirmed.</p>
-            <p><strong>Camera.</strong> Used in only one place: if you set up an unlock that asks you to scan a QR code or barcode before a block lifts (for example, scanning a code on a product box in another room to add a moment of friction before unlocking). The camera turns on live only while you are scanning, and turns off right after. No photos are taken, and nothing from the camera is saved or sent anywhere.</p>
-            <p><strong>Device administrator (F-Droid variant).</strong> Used by anti-uninstall protection to make the app harder to remove in a moment of impulse while your blocks are active. It is used only to resist uninstalling. It does not lock your device, wipe anything, or collect any data. You can deactivate it in your phone's settings, though on some phones this may require restarting into safe mode first; after that, the app uninstalls normally. The Playstore variant never asks for it.</p>
+            <p><strong>Display over other apps (system alert window).</strong> This lets Curbox draw on top of whatever you are using. It is how block screens, warnings, mindful messages, grayscale, and the reel counter overlay appear over the app you are trying to open. Without it, Curbox could decide to block something but would have no way to show you the screen that stops you.</p>
+            <p><strong>Hide other apps' floating windows.</strong> When an app asks for access to the Curbox API, Curbox hides other apps' floating windows over its approval screen, so nothing can trick you into tapping Allow.</p>
+            <p><strong>Notifications.</strong> Android requires a foreground service to show a notification, and the app uses notifications to tell you what it is doing, such as that a focus session is running. If you turn them on, Curbox also sends daily recaps, gentle nudges, break reminders, and a note when held notifications arrive. This keeps the background work honest and visible to you.</p>
+            <p><strong>Notification access.</strong> Used only by Scheduled Notifications, if you turn it on, so Curbox can hold notifications until the times you pick. It sees notifications as they arrive, but it does not save what they say or send them anywhere. Android holds them and gives them back.</p>
+            <p><strong>Usage access.</strong> Used only to read the screen time your phone already recorded, when you import it or when Curbox fills in time it missed while it was off. Daily tracking does not need it.</p>
+            <p><strong>Do Not Disturb access.</strong> This is used by the Auto DND feature and focus mode so the app can turn Do Not Disturb on and off for you when you ask it to. It only changes the Do Not Disturb state. It does not read your notifications.</p>
+            <p><strong>Start at boot.</strong> Lets Curbox start its blocker again after your phone restarts or after Curbox updates, so your blocks keep working.</p>
+            <p><strong>Run in the background (F-Droid variant).</strong> Asks your phone to stop putting Curbox to sleep to save battery, because a sleeping Curbox cannot block. It may use a little more battery. It gives Curbox none of your data. The Playstore variant never asks for it.</p>
+            <p><strong>Keep the phone awake.</strong> Lets a focus timelapse keep taking pictures while the screen is off.</p>
+            <p><strong>Vibrate.</strong> Used for small haptic feedback inside the app, such as a light buzz when something is blocked or confirmed, or when focus ends.</p>
+            <p><strong>Camera.</strong> Used in three places, only when you start them: to scan a QR code or barcode for an unlock, to take timelapse photos during a focus session, and to take a photo for a focus card (this opens your camera app, and you choose when to take the photo). The camera is on only while that feature runs. What it sees stays on your phone unless you share it.</p>
+            <p><strong>Screen recording.</strong> Used only for a screen timelapse that you start. Android asks you for permission again each time. Curbox saves a small picture of your screen every few seconds and records no sound. The pictures stay on your phone unless you share the video.</p>
+            <p><strong>Storage (Android 9 and older).</strong> Used only to save a card or video to your gallery. Curbox does not look through your files.</p>
+            <p><strong>NFC.</strong> Used to read NFC tags that you set up to unlock an app or to start a focus session.</p>
+            <p><strong>Device administrator (F-Droid variant).</strong> On the Service protection screen, you can choose to make Curbox itself a device owner through Shizuku. This keeps Curbox running even after a force stop and blocks uninstalling it until you remove it on the same screen. It is used for that alone. It does not lock your device, wipe anything, or collect any data. Anti-uninstall now lives in Commitment Lock, so if an older version of Curbox made itself a device admin for its old lock, you can remove that on the same Service protection screen. The Playstore variant never asks for device administrator access.</p>
+            <p><strong>Change secure settings (F-Droid variant).</strong> Granted only if you allow it through Shizuku. It lets Curbox turn your screen gray directly. The Playstore variant never asks for it.</p>
             <p><strong>The UI hider (F-Droid variant).</strong> Not a separate permission: it uses the same Accessibility and overlay access described above to hide distracting interface elements inside other apps, such as a feed or a recommendations row. It works entirely on your device and stores nothing beyond your own list of what to hide.</p>
-            <p><strong>Shizuku (optional).</strong> If you choose to connect Shizuku, Curbox can use it for features like turning your screen grayscale or pausing apps during a focus session. These run as local system commands on your own device. Shizuku is a separate tool with its own setup, and nothing about it sends data over a network.</p>
-            </section>
+            <p><strong>Shizuku (optional).</strong> If you choose to connect Shizuku, Curbox can use it for features like turning your screen grayscale, pausing blocked apps so they turn gray on your home screen and will not open, and switching its blocker back on if it gets turned off (pausing apps and switching the blocker back on are F-Droid variant only). These run as local system commands on your own device. To keep paused apps correct, Curbox keeps a small list of them in its own storage and runs a small helper on your phone that unpauses everything if Curbox is uninstalled or the phone shuts down. Shizuku is a separate tool with its own setup, and nothing about it sends data over a network.</p>
+            <p><strong>Commitment Lock (optional).</strong> If you set up Commitment Lock, Curbox asks it to pause blocked apps, turn grayscale on and off, and switch its blocker back on. Curbox can also see whether Commitment Lock is locked, so changes you set to wait "until I unlock" can start when you unlock.</p>
+        </section>
 
-        <section class="section">
+        <section class="section" id="crash-logs">
             <h2 class="section__title">Crash logs</h2>
             <p>If the app ever crashes, it may save a crash log file on your phone to help with fixing bugs. This file stays on your device. We never receive it automatically. If you want to help us fix a problem, you can choose to share a crash log yourself using your phone's normal share menu, and pick where it goes (for example, a chat app or email). That is entirely your decision, and once you send it through another app, that app's own privacy rules apply.</p>
         </section>
 
         <section class="section">
+            <h2 class="section__title">This website</h2>
+            <p>This website, curbox.app, uses PostHog, an analytics service, to count visits and see which pages people read. Like any website, it receives the usual details your browser sends when it loads a page, such as the page address, your browser type, and your IP address, and PostHog's own privacy policy applies. Nothing from the Curbox app, Commitment Lock, or the browser extension is sent to it.</p>
+        </section>
+
+        <section class="section">
             <h2 class="section__title">Children</h2>
-            <p>Curbox is not designed for or directed at children under 13. It is a tool for managing your own screen habits. Because the app does not collect or transmit any personal data, it does not knowingly gather information from children.</p>
+            <p>Curbox is not designed for or directed at children under 13. It is a tool for managing your own screen habits. Because neither app collects or transmits any personal data, we do not knowingly gather information from children.</p>
         </section>
 
         <section class="section">
             <h2 class="section__title">Your control over your data</h2>
             <p>Whichever variant you use, you are always in charge:</p>
             <ul>
-                <li>You can clear or reset data inside the app.</li>
-                <li>You can revoke any permission in your phone's settings.</li>
+                <li>You can clear or reset data inside the app, including your app and website history, and delete your cards, timelapses, and mindful message pictures.</li>
+                <li>You can revoke any permission in your phone's settings, including usage access and notification access.</li>
                 <li>If you gave another app access through the Curbox API, you can revoke that access at any time in Curbox.</li>
                 <li>In the browser extension, you can unpair Sync at any time. Removing the extension deletes everything it stored in your browser.</li>
-                <li>You can uninstall Curbox at any time. If you turned on anti-uninstall protection, deactivate Curbox's device administrator access in your phone's settings first (on some phones this may require restarting into safe mode), then uninstall normally. Uninstalling removes the app's local database and settings from your device. (If you have made your own separate backups through your phone or another tool, those are outside our control.)</li>
+                <li>You can uninstall Curbox at any time. If Commitment Lock is locked, unlock it first (with your password, or once your wait is over), tap "Remove this app" in Commitment Lock, and then uninstall both apps normally. If you made Curbox a device owner on the F-Droid variant's Service protection screen, remove that on the same screen first. Uninstalling removes each app's local data from your device. (Backups you made yourself, or that your phone made through its own backup service, are outside our control.)</li>
             </ul>
         </section>
 
         <section class="section">
             <h2 class="section__title">Open source</h2>
-            <p>Curbox is open source. If you ever doubt anything in this policy, you can read the code yourself and confirm how the app handles your information.</p>
+            <p>Curbox and Commitment Lock are open source, and both live in the same public repository. If you ever doubt anything in this policy, you can read the code yourself and confirm how the apps handle your information.</p>
         </section>
 
         <section class="section">
             <h2 class="section__title">Changes to this policy</h2>
-            <p>If we change how the app works in a way that affects your privacy, we will update this policy and change the date at the top. The best way to stay current is to check this page, the app's listing, or its public repository.</p>
+            <p>If we change how the apps work in a way that affects your privacy, we will update this policy and change the date at the top. The best way to stay current is to check this page, the app's listing, or its public repository.</p>
         </section>
 
         <section class="section">
