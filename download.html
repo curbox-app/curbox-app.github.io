@@ -99,7 +99,18 @@
       .btn:hover {
         transform: translateY(-2px);
       }
-    </style>
+        .section .specs-inline {
+        display: flex; flex-wrap: wrap; gap: 0.5rem;
+        list-style: none; padding: 0; margin: 1.25rem 0 1.75rem;
+    }
+    .section .specs-inline > li {
+        margin: 0; padding: 0.3rem 0.75rem;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em;
+        color: var(--fg-soft);
+    }
+    .section .specs-inline > li::before { display: none; }
+</style>
 
     <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Sn Cn init Hn Un Gn Yi zn Kn qn capture Vn kn calculateEventProperties es register register_once register_for_session unregister unregister_for_session os Bn ss getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync ls identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset us shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rs Xn createPersonProfile is_capturing clear_opt_in_out_capturing Jn debug tr At getPageViewId captureTraceFeedback captureTraceMetric Ln".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -108,6 +119,106 @@
         defaults: '2026-05-30',
         person_profiles: 'identified_only'
       })
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://curbox.app/download.html#webpage",
+            "url": "https://curbox.app/download.html",
+            "name": "Download Curbox",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@type": "WebSite",
+              "@id": "https://curbox.app/#website",
+              "name": "Curbox",
+              "url": "https://curbox.app/"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://curbox.app/og/download.jpg",
+              "width": 1200,
+              "height": 630
+            },
+            "mainEntity": {
+              "@id": "https://curbox.app/#app"
+            },
+            "dateModified": "2026-12-12"
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://curbox.app/#app",
+            "name": "Curbox",
+            "url": "https://curbox.app/",
+            "operatingSystem": "Android 8.0 or later",
+            "applicationCategory": "LifestyleApplication",
+            "softwareVersion": "8",
+            "fileSize": "3MB",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "installUrl": "https://play.google.com/store/apps/details?id=neth.iecal.curbox",
+            "downloadUrl": "https://github.com/curbox-app/curbox-android/releases/latest",
+            "image": "https://curbox.app/icons/android-chrome-512x512.png",
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://curbox.app/#organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/"
+            },
+            "sameAs": [
+              "https://play.google.com/store/apps/details?id=neth.iecal.curbox",
+              "https://f-droid.org/en/packages/neth.iecal.curbox/",
+              "https://github.com/curbox-app/curbox-android"
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Curbox browser extension",
+            "url": "https://curbox.app/website-blocker-extension/",
+            "browserRequirements": "Chrome, Edge, Brave or Firefox on desktop",
+            "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+            "applicationCategory": "BrowserApplication",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "installUrl": [
+              "https://chromewebstore.google.com/detail/curbox/pibbkglphadkglpndilhefjkjpojmlie",
+              "https://addons.mozilla.org/en-US/firefox/addon/curbox/"
+            ],
+            "publisher": {
+              "@id": "https://curbox.app/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://curbox.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Download",
+                "item": "https://curbox.app/download.html"
+              }
+            ]
+          }
+        ]
+      }
     </script>
 </head>
 <body>
@@ -124,6 +235,12 @@
         <section class="section" id="android">
             <h2 class="section__title">Android app</h2>
             <p>Block distracting apps, Reels, Shorts, and websites on your phone. Pick whichever source you prefer.</p>
+            <ul class="specs-inline" aria-label="Requirements">
+                <li>Android 8.0 or newer</li>
+                <li>About 3 MB</li>
+                <li>No internet permission</li>
+                <li>No account</li>
+            </ul>
             <div class="dl-list">
                 <div class="dl-card">
                     <div class="dl-card__body">
