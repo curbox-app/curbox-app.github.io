@@ -53,7 +53,7 @@
         </nav>
 
         <header>
-            <span class="kicker">Terms &amp; Conditions · Last updated December 11, 2026</span>
+            <span class="kicker">Terms &amp; Conditions · Last updated December 12, 2026</span>
             <h1 class="page__title">Terms &amp; Conditions</h1>
             <p class="lead">Welcome, and thanks for installing Curbox. These terms are the agreement between you and the people who make Curbox ("we", "us", "the developers"). By installing or using Curbox or the Curbox browser extension, you agree to what is written here.</p>
             <p style="margin-top: 1.5rem; color: var(--muted);">If you do not agree, please do not use them. We have tried to keep this readable, because terms you cannot understand are not worth much.</p>
@@ -81,7 +81,7 @@
                         <tr><td>UI hider</td><td>No</td><td>Yes</td></tr>
                         <tr><td>Pausing apps with Shizuku</td><td>No</td><td>Yes</td></tr>
                         <tr><td>Turning the blocker back on with Shizuku</td><td>No</td><td>Yes</td></tr>
-                        <tr><td>Device owner option inside Curbox</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Making Curbox itself a device owner, with Shizuku</td><td>No</td><td>Yes</td></tr>
                         <tr><td>Tip jar through Google Play</td><td>Yes</td><td>No</td></tr>
                         <tr><td>Internet permission</td><td>None</td><td>None</td></tr>
                     </tbody>
@@ -124,7 +124,7 @@
             <p><strong>Screen recording.</strong> Used only for a screen timelapse you start. Android asks you each time.</p>
             <p><strong>Storage (Android 9 and older).</strong> Used only to save cards and videos to your gallery.</p>
             <p><strong>NFC.</strong> Used to read NFC tags you set up to unlock an app or start focus.</p>
-            <p><strong>Device administrator (F-Droid variant).</strong> Used only if you choose to make Curbox a device owner on the Service protection screen, described below. The Playstore variant never asks for it.</p>
+            <p><strong>Device administrator (F-Droid variant).</strong> Used only if you choose to make Curbox itself a device owner on the Service protection screen, described below, and to turn off the device admin access that Curbox versions up to 7 used for their old uninstall lock. The Playstore variant never asks for it.</p>
             <p style="margin-top: 1rem;">You are responsible for choosing which of these permissions to grant and for the way you set up the features that rely on them.</p>
         </section>
 
@@ -135,7 +135,7 @@
 
         <section class="section">
             <h2 class="section__title">Escape keys</h2>
-            <p>If you are stuck behind your own settings change delay, you can ask the Curbox developer for an escape key. A key starts every waiting change at once, and turns off the delay and "After I unlock". Your blocks themselves stay on. A key works only on the phone it was made for, only once, and only until it runs out.</p>
+            <p>If you are stuck behind your own settings change delay, you can ask the Curbox developer for an escape key. A key starts every waiting change at once, and turns off the delay and "After I unlock". Your blocks themselves stay on. A key works only on the phone it was made for, only once, and only until it runs out. If a companion lock app is set up, Curbox also hands the key to that app; what the key does there is covered by that app's own terms.</p>
             <p>Escape keys are a courtesy, not a service we promise. We decide whether to send one, and we do not promise to answer within any time, or at all. Please do not lock anything you could not live with until your wait ends.</p>
         </section>
 
@@ -147,7 +147,7 @@
 
         <section class="section">
             <h2 class="section__title">Pausing apps</h2>
-            <p>With Shizuku (F-Droid variant) or a companion app that has device owner access, Curbox can pause blocked apps, so they turn gray on your home screen and will not open, even while Curbox is closed. Curbox unpauses them when the block ends. If you uninstall Curbox, its Shizuku helper or the companion app unpauses them; the Shizuku helper also unpauses them when your phone shuts down. Paused apps may still miss notifications or background work while they are paused. If an app stays paused when it should not, open Curbox so it can catch up, or contact us.</p>
+            <p>Curbox can pause blocked apps, so they turn gray on your home screen and will not open, even while Curbox is closed. It does this with Shizuku (F-Droid variant), or with access that a companion lock app gives it. Curbox unpauses them when the block ends. With Shizuku, a small helper unpauses them if you uninstall Curbox or your phone shuts down. Apps paused through a companion lock app stay paused after a restart, and unpausing them once Curbox is uninstalled is up to that app, under its own terms. Paused apps may still miss notifications or background work while they are paused. If an app stays paused when it should not, open Curbox so it can catch up, or contact us.</p>
         </section>
 
         <section class="section">
@@ -179,7 +179,8 @@
             <h2 class="section__title">The UI hider and the device owner option (F-Droid variant)</h2>
             <p>The F-Droid variant includes two more features that add friction on purpose. The Playstore variant has neither.</p>
             <p><strong>The UI hider</strong> hides interface elements inside other apps, so the distracting parts of an app, like a feed or a recommendations row, stay out of sight while the rest keeps working. Hiding parts of an app can make it look or behave unexpectedly. You choose what to hide, and you accept the quirks that can come with it.</p>
-            <p><strong>The device owner option</strong> on the Service protection screen makes Curbox itself a device owner through Shizuku. It is the strongest way to keep Curbox running, and it blocks uninstalling Curbox. It only works on a phone with no accounts added, it is hard to undo, and it cannot be used together with another device owner app, since a phone can have only one device owner. You remove it on the same screen. By turning it on, you accept the friction it creates.</p>
+            <p><strong>The device owner option.</strong> "Make Curbox a device owner" on the Service protection screen uses Shizuku to make Curbox itself your phone's device owner. It is the strongest way to keep Curbox running: Curbox keeps working after a force stop, and it cannot be uninstalled while it is the device owner. Curbox uses this access for nothing else. It only works on a phone with no accounts added, and it is hard to undo later. It has no lock or wait of its own: you turn it off on the same screen.</p>
+            <p>This option is part of Curbox and is not a companion lock app. A phone can have only one device owner, so you cannot use this option while a companion lock app is the device owner, and you cannot set up a companion lock app while Curbox is the device owner. By turning it on, you accept the friction it creates.</p>
         </section>
 
         <section class="section">
@@ -193,7 +194,7 @@
             <p>Some features are optional and rely on tools outside of Curbox:</p>
             <ul>
                 <li><strong>Shizuku.</strong> If you connect Shizuku, Curbox can use it for features like grayscale mode or pausing apps. Shizuku is a separate project with its own terms. We are not responsible for how Shizuku works or for anything that happens through it.</li>
-                <li><strong>Companion apps.</strong> Apps that work alongside Curbox, such as Curbox Sync or a companion lock app, are separate apps with their own terms and privacy policies.</li>
+                <li><strong>Companion apps.</strong> Apps that work alongside Curbox, such as Curbox Sync or a companion lock app, are separate apps with their own terms and privacy policies. These terms do not cover them, and agreeing to Curbox's terms is not agreeing to theirs. A companion lock app shows you its own terms before you use it. These terms cover only what Curbox itself does with such an app: pausing apps, grayscale, switching the blocker back on, "After I unlock", and handing over escape keys.</li>
                 <li><strong>Google Play.</strong> Tips in the Playstore variant are handled by Google Play, which has its own terms.</li>
                 <li><strong>Tailscale.</strong> If you set up Tailscale so the browser extension can sync with your phone away from home, Tailscale is a separate service with its own terms and privacy policy. We are not responsible for how it works or for its availability.</li>
                 <li><strong>GitHub.</strong> Community website packs for the browser extension are downloaded from GitHub, which has its own terms.</li>
@@ -241,7 +242,7 @@
 
         <section class="section">
             <h2 class="section__title">Ending use</h2>
-            <p>You can stop using Curbox at any time by turning off its permissions or uninstalling it. If you use a companion app that keeps Curbox from being uninstalled, remove that first by following its own instructions. If you made Curbox a device owner on the F-Droid variant's Service protection screen, remove that on the same screen first. To stop using the browser extension, remove it from your browser. If you used Sync, also unpair it in Curbox Sync on your phone. These terms stop applying to you once you uninstall the app and the extension, except for the parts that by their nature should continue, such as the limits on our responsibility.</p>
+            <p>You can stop using Curbox at any time by turning off its permissions or uninstalling it. If a companion lock app is set up, Android may not let you uninstall Curbox while that app is locked; that app's own instructions explain how to unlock and remove it. If you made Curbox a device owner on the F-Droid variant's Service protection screen, turn that off on the same screen first. To stop using the browser extension, remove it from your browser. If you used Sync, also unpair it in Curbox Sync on your phone. These terms stop applying to you once you uninstall the app and the extension, except for the parts that by their nature should continue, such as the limits on our responsibility.</p>
         </section>
 
         <section class="section">

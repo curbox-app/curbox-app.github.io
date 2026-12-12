@@ -53,7 +53,7 @@
         </nav>
 
         <header>
-            <span class="kicker">Privacy Policy · Last updated December 11, 2026</span>
+            <span class="kicker">Privacy Policy · Last updated December 12, 2026</span>
             <h1 class="page__title">Privacy Policy</h1>
             <p class="lead">Thanks for using Curbox. This policy explains, in plain words, what our apps do with your information. The short version is easy to remember: Curbox keeps your data on your phone.</p>
             <p style="margin-top: 1.5rem; color: var(--muted);">Curbox is a screen time and digital wellbeing app. It helps you block apps and websites, focus, and understand your own habits. To do that, the app needs to look at what is happening on your screen. We know that sounds sensitive, so we built Curbox so that your data stays yours: it lives on your own devices and never reaches us.</p>
@@ -80,7 +80,7 @@
                         <tr><td>UI hider</td><td>No</td><td>Yes</td></tr>
                         <tr><td>Pausing apps with Shizuku</td><td>No</td><td>Yes</td></tr>
                         <tr><td>Turning the blocker back on with Shizuku</td><td>No</td><td>Yes</td></tr>
-                        <tr><td>Device owner option inside Curbox</td><td>No</td><td>Yes</td></tr>
+                        <tr><td>Making Curbox itself a device owner, with Shizuku</td><td>No</td><td>Yes</td></tr>
                         <tr><td>Tip jar through Google Play</td><td>Yes</td><td>No</td></tr>
                         <tr><td>Internet permission</td><td>None</td><td>None</td></tr>
                     </tbody>
@@ -126,7 +126,7 @@
             <ul>
                 <li><strong>Cards and timelapses.</strong> Your focus cards, usage cards, and timelapse videos, if you choose to share them.</li>
                 <li><strong>Backups and exports.</strong> You can save your settings, and if you choose your usage history, to a backup file, or export your usage as a CSV file. The file goes wherever you save it.</li>
-                <li><strong>Escape keys.</strong> If you are locked out by your own settings change delay, you can ask the Curbox developer for an escape key. Curbox shows a request code, which you send us yourself, for example by email or chat. The code is random and says nothing about you or your phone. We use it only to make your key. We see the message you send it in, the way we see any message you send us.</li>
+                <li><strong>Escape keys.</strong> If you are locked out by your own settings change delay, you can ask the Curbox developer for an escape key. Curbox shows a request code, which you send us yourself, for example by email or chat. The code is random and says nothing about you or your phone. If a companion lock app is set up, Curbox shows that app's request code instead and hands your key to that app; its own privacy policy covers its code. We use the code only to make your key. We see the message you send it in, the way we see any message you send us.</li>
                 <li><strong>Unlock requests to a friend.</strong> If you use the "ask a friend" unlock, you send your friend a link and messages such as "Can you let me use Instagram?". See below.</li>
                 <li><strong>Invites.</strong> Curbox may suggest telling a friend about it, joining our community chat, or starring the project. It checks whether the Discord or GitHub app is on your phone only to decide which invite to show.</li>
                 <li><strong>Crash logs.</strong> See <a href="#crash-logs">Crash logs</a> below.</li>
@@ -242,11 +242,19 @@
             <p><strong>Screen recording.</strong> Used only for a screen timelapse that you start. Android asks you for permission again each time. Curbox saves a small picture of your screen every few seconds and records no sound. The pictures stay on your phone unless you share the video.</p>
             <p><strong>Storage (Android 9 and older).</strong> Used only to save a card or video to your gallery. Curbox does not look through your files.</p>
             <p><strong>NFC.</strong> Used to read NFC tags that you set up to unlock an app or to start a focus session.</p>
-            <p><strong>Device administrator (F-Droid variant).</strong> On the Service protection screen, you can choose to make Curbox itself a device owner through Shizuku. This keeps Curbox running even after a force stop and blocks uninstalling it until you remove it on the same screen. It is used for that alone. It does not lock your device, wipe anything, or collect any data. If an older version of Curbox made itself a device admin for its old anti-uninstall lock, you can remove that on the same Service protection screen. The Playstore variant never asks for device administrator access.</p>
+            <p><strong>Device administrator (F-Droid variant).</strong> Curbox only becomes a device owner if you tap "Make Curbox a device owner" on the Service protection screen. That option uses Shizuku to make Curbox itself your phone's device owner, which keeps Curbox running even after a force stop and stops it from being uninstalled. Curbox uses this access for that alone. It does not use it to pause apps, change your settings, lock your device, wipe anything, or collect any data. There is no lock or wait on it: you can turn it off on the same screen at any time. This option is part of Curbox and is not a companion lock app. A phone can have only one device owner, so Curbox hides the option while a companion lock app is the device owner.</p>
+            <p>Versions of Curbox up to 7 had their own uninstall lock, which made Curbox a device admin. That lock is gone. When Curbox updates from one of those versions, it gives the device admin access back by itself, and if any is left, you can turn it off on the Service protection screen. The Playstore variant never asks for device administrator access.</p>
             <p><strong>Change secure settings (F-Droid variant).</strong> Granted only if you allow it through Shizuku. It lets Curbox turn your screen gray directly. The Playstore variant never asks for it.</p>
             <p><strong>The UI hider (F-Droid variant).</strong> Not a separate permission: it uses the same Accessibility and overlay access described above to hide distracting interface elements inside other apps, such as a feed or a recommendations row. It works entirely on your device and stores nothing beyond your own list of what to hide.</p>
             <p><strong>Shizuku (optional).</strong> If you choose to connect Shizuku, Curbox can use it for features like turning your screen grayscale, pausing blocked apps so they turn gray on your home screen and will not open, and switching its blocker back on if it gets turned off (pausing apps and switching the blocker back on are F-Droid variant only). These run as local system commands on your own device. To keep paused apps correct, Curbox keeps a small list of them in its own storage and runs a small helper on your phone that unpauses everything if Curbox is uninstalled or the phone shuts down. Shizuku is a separate tool with its own setup, and nothing about it sends data over a network.</p>
-            <p><strong>Companion apps (optional).</strong> If you set up a companion app that has device owner access, Curbox can ask it to pause blocked apps, turn grayscale on and off, and switch its blocker back on. Curbox can also see whether it is locked, so changes you set to wait "until I unlock" can start when you unlock. Companion apps have their own privacy policies.</p>
+            <p><strong>Companion lock app (optional).</strong> A companion lock app is a separate app with its own terms and privacy policy, which it shows you itself. This policy does not cover it. If you set one up, it can let Curbox use some of its access, and Curbox then does the following, all on your phone:</p>
+            <ul>
+                <li>pauses blocked apps itself, and unpauses them when the block ends;</li>
+                <li>asks that app to turn grayscale on and off, and to switch Curbox's blocker back on if it gets turned off;</li>
+                <li>checks whether that app is locked, so changes you set to wait "After I unlock" can start when you unlock;</li>
+                <li>hands that app an escape key you type in Curbox (see Escape keys above).</li>
+            </ul>
+            <p>Curbox does not send that app your usage history, settings, or block lists. Anything that app keeps or does is covered by its own privacy policy, not this one.</p>
         </section>
 
         <section class="section" id="crash-logs">
@@ -272,7 +280,7 @@
                 <li>You can revoke any permission in your phone's settings, including usage access and notification access.</li>
                 <li>If you gave another app access through the Curbox API, you can revoke that access at any time in Curbox.</li>
                 <li>In the browser extension, you can unpair Sync at any time. Removing the extension deletes everything it stored in your browser.</li>
-                <li>You can uninstall Curbox at any time. If you use a companion app that keeps Curbox from being uninstalled, remove that first by following its own instructions. If you made Curbox a device owner on the F-Droid variant's Service protection screen, remove that on the same screen first. Uninstalling removes the app's local data from your device. (Backups you made yourself, or that your phone made through its own backup service, are outside our control.)</li>
+                <li>You can uninstall Curbox at any time. If a companion lock app is set up, Android may not let you uninstall Curbox while that app is locked; that app's own instructions explain how to unlock and remove it. If you made Curbox a device owner on the F-Droid variant's Service protection screen, turn that off on the same screen first. Uninstalling removes the app's local data from your device. (Backups you made yourself, or that your phone made through its own backup service, are outside our control.)</li>
             </ul>
         </section>
 
