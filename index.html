@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0a0e0d" />
 
-    <title>Curbox · Take Back Your Screen Time</title>
+    <title>Curbox · Free, Open Source App Blocker for Android</title>
     <meta
       name="description"
-      content="Curbox helps you spend less time on distracting apps, websites, Reels, and Shorts. Set limits, start focus sessions, and choose thoughtful unlock challenges that work for you."
+      content="Block apps, websites, Reels and Shorts on Android. Curbox is a free, open source app blocker and screen time tracker with no ads, no account and no internet."
     />
     <link rel="canonical" href="https://curbox.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Instructions" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
@@ -22,222 +23,31 @@
     <!-- Open Graph / Twitter: rich link previews on social and chat apps. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Curbox" />
-    <meta property="og:title" content="Curbox · Take back your screen time" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Curbox · Block the apps that waste your time" />
     <meta
       property="og:description"
-      content="Spend less time scrolling and more time on what matters. Curbox helps you block distractions, focus, and build healthier phone habits."
+      content="A free, open source app blocker and screen time tracker for Android. Block apps, websites, Reels and Shorts. No ads, no account, fully offline."
     />
     <meta property="og:url" content="https://curbox.app/" />
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png" />
+    <meta property="og:image" content="https://curbox.app/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Curbox: block the apps that waste your time" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Curbox · Take back your screen time" />
+    <meta name="twitter:title" content="Curbox · Block the apps that waste your time" />
     <meta
       name="twitter:description"
-      content="Spend less time scrolling and more time on what matters. Curbox helps you block distractions, focus, and build healthier phone habits."
+      content="A free, open source app blocker and screen time tracker for Android. Block apps, websites, Reels and Shorts. No ads, no account, fully offline."
     />
-    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png" />
+    <meta name="twitter:image" content="https://curbox.app/og/default.png" />
+    <meta name="twitter:image:alt" content="Curbox: block the apps that waste your time" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/screens/hero-phone-900.webp" as="image" type="image/webp" imagesrcset="/screens/hero-phone-480.webp 480w, /screens/hero-phone-900.webp 900w" imagesizes="(max-width: 52rem) 22rem, 26rem" fetchpriority="high" />
     <link rel="stylesheet" href="/src/content.css" />
-
-    <!-- Landing-only bits: top nav row, hero CTAs, feature grid, footer. -->
-    <style>
-      .home-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem 1.5rem;
-        align-items: baseline;
-        justify-content: space-between;
-        margin-bottom: clamp(3rem, 10vh, 5rem);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .home-nav__brand {
-        color: var(--fg);
-        text-decoration: none;
-        font-weight: 700;
-      }
-
-      .home-nav__links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem 1.4rem;
-        list-style: none;
-      }
-
-      .home-nav__links a {
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 0.2s ease;
-      }
-
-      .home-nav__links a:hover {
-        color: var(--fg);
-      }
-
-      /* Call-to-action row under the hero lead. */
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.9rem;
-        margin-top: 2rem;
-      }
-
-      .btn {
-        display: inline-block;
-        max-width: 100%;
-        padding: 0.85rem 1.8rem;
-        border-radius: 999px;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        text-decoration: none;
-        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-      }
-
-      .btn--primary {
-        background: var(--fg);
-        color: var(--bg);
-      }
-
-      .btn--primary:hover {
-        transform: translateY(-2px);
-      }
-
-      .btn--ghost {
-        border: 1px solid var(--line);
-        color: var(--fg);
-      }
-
-      .btn--ghost:hover {
-        border-color: var(--fg);
-      }
-
-      /* A two-column grid for the feature themes. */
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-        gap: 1.75rem 2rem;
-        margin-top: 1.5rem;
-      }
-
-      .feature-grid h3 {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 1.15rem;
-        letter-spacing: -0.01em;
-        margin-bottom: 0.4rem;
-      }
-
-      .feature-grid p {
-        color: var(--muted);
-        font-size: 0.98rem;
-        line-height: 1.55;
-      }
-
-      /* Footer link cluster. */
-      .home-footer {
-        margin-top: clamp(3.5rem, 9vh, 5rem);
-        padding-top: clamp(2rem, 5vh, 3rem);
-        border-top: 1px solid var(--line);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-      }
-
-      .home-footer ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.8rem 1.4rem;
-        list-style: none;
-        margin-bottom: 1.25rem;
-      }
-
-      .home-footer__legal {
-        line-height: 1.6;
-      }
-
-      /* FAQ accordion - native <details>, no JS required. */
-      .faq-list {
-        margin-top: 0.5rem;
-      }
-
-      .faq-item {
-        border-top: 1px solid var(--line);
-      }
-
-      .faq-item:last-child {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .faq-item summary {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 1.5rem;
-        padding: 1.15rem 0;
-        cursor: pointer;
-        list-style: none;
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 1.05rem;
-        letter-spacing: -0.01em;
-      }
-
-      .faq-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .faq-item summary::after {
-        content: '+';
-        flex-shrink: 0;
-        font-family: var(--font-mono);
-        color: var(--muted);
-        transition: transform 0.2s ease;
-      }
-
-      .faq-item[open] summary::after {
-        transform: rotate(45deg);
-      }
-
-      .faq-item p {
-        max-width: var(--measure);
-        padding-bottom: 1.35rem;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      @media (max-width: 30rem) {
-        .home-nav,
-        .home-nav__links {
-          width: 100%;
-        }
-
-        .home-nav__links {
-          gap: 0.75rem 1rem;
-        }
-
-        .cta-row .btn {
-          width: 100%;
-          text-align: center;
-        }
-
-        .feature-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/src/home.css" />
 
     <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Sn Cn init Hn Un Gn Yi zn Kn qn capture Vn kn calculateEventProperties es register register_once register_for_session unregister unregister_for_session os Bn ss getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync ls identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset us shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rs Xn createPersonProfile is_capturing clear_opt_in_out_capturing Jn debug tr At getPageViewId captureTraceFeedback captureTraceMetric Ln".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -249,285 +59,455 @@
     </script>
 </head>
 <body>
-    <main class="page">
-        <nav class="home-nav" aria-label="Primary">
-            <ul class="home-nav__links">
-                <li><a href="/features.html">Features</a></li>
-                <li><a href="/comparison.html">Compare</a></li>
-                <li><a href="/about.html">About</a></li>
-                <li><a href="/download.html">Download</a></li>
-                <li><a href="/docs">Help</a></li>
-                <li><a href="/guides/">Guides</a></li>
-                <li><a href="/screen-addiction/">Screen addiction</a></li>
-                <li><a href="/blog/">Blog</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="/donate.html">Donate</a></li>
-            </ul>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="home">
+        <div class="wrap">
+            <section class="hero" aria-labelledby="hero-title">
+                <div>
+                    <span class="kicker">Free · Open source · Android</span>
+                    <h1 class="hero__title" id="hero-title">Block the apps that <span class="accent">waste your time.</span></h1>
+                    <p class="lead">
+                        Curbox is a free app blocker and screen time tracker for Android. Block apps,
+                        websites, Reels and Shorts, see where your hours go, and make giving in a lot
+                        harder. Everything stays on your phone.
+                    </p>
+                    <div class="cta-row">
+                        <a class="btn btn--primary" href="/download.html#android">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            Get Curbox for Android
+                        </a>
+                        <a class="btn btn--ghost" href="/download.html#browser">Browser extension</a>
+                    </div>
+                    <ul class="trust" aria-label="Why people trust Curbox">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ads, ever</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Never goes online</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>About 3 MB</li>
+                    </ul>
+                </div>
+                <div class="hero__art">
+                    <img
+                        src="/screens/hero-phone-900.webp"
+                        srcset="/screens/hero-phone-480.webp 480w, /screens/hero-phone-900.webp 900w"
+                        sizes="(max-width: 52rem) 22rem, 26rem"
+                        width="900" height="1260"
+                        fetchpriority="high"
+                        alt="Curbox pause screen over Instagram: You said you would read tonight. The book is on your desk. Breathe in, with Cancel and I'm struggling buttons."
+                    />
+                </div>
+            </section>
 
-        <header>
-            <span class="kicker">Less scrolling · More living</span>
-            <h1 class="page__title">Break the doomscroll loop.</h1>
-            <p class="lead">
-                Curbox helps you stop opening distracting apps on autopilot. Choose
-                what gets in your way, set limits that fit your day, and add a pause
-                before you can continue. You stay in control of what is blocked and
-                what it takes to unlock it.
-            </p>
+            <div class="seen" aria-label="Creators who featured Curbox">
+                <span class="seen__label">Featured by</span>
+                <a href="https://youtu.be/B59glf2bweo?t=546" target="_blank" rel="noopener">HowToMen</a>
+                <a href="https://youtu.be/bR19smAQfUs?t=624" target="_blank" rel="noopener">Sam Beckman</a>
+                <a href="https://youtu.be/FWn5ZEyqdvQ?t=273" target="_blank" rel="noopener">Sillycorns</a>
+                <a href="https://www.instagram.com/reel/DJjcOc8yKOR/" target="_blank" rel="noopener">Techy Marathi</a>
+                <a href="https://www.youtube.com/watch?v=M2ufnTybmH4" target="_blank" rel="noopener">Anubhav Roy</a>
+                <a href="https://www.youtube.com/watch?v=rps2uw8Cokw" target="_blank" rel="noopener">El Androide Feliz</a>
+            </div>
+
+            <div class="stats">
+                <div><b>3 MB</b><span>download, with about the battery use of your keyboard</span></div>
+                <div><b>0</b><span>ads, trackers, accounts or internet permission</span></div>
+                <div><b>11</b><span>languages, from Arabic to Vietnamese</span></div>
+                <div><b>GPL v3</b><span>open source, so anyone can check the code</span></div>
+            </div>
+        </div>
+
+        <section class="block wrap" id="block" aria-labelledby="block-title">
+            <div class="split">
+                <div>
+                    <span class="kicker">Block</span>
+                    <h2 id="block-title">Limits that <span class="accent">actually hold.</span></h2>
+                    <p class="lead">Block an app fully, on a schedule, or after a daily time limit. Give social apps 30 minutes a day, or allow WhatsApp for one hour between 7 AM and 9 PM.</p>
+                    <ul class="ticks">
+                        <li><strong>Apps and websites in one place.</strong> One group can hold Instagram, reddit.com and a game, with one shared limit.</li>
+                        <li><strong>Parts of a website.</strong> Block <code>youtube.com/shorts</code> and keep the rest of YouTube.</li>
+                        <li><strong>Smart groups.</strong> Curbox looks at your last two weeks and suggests groups that fit your habits. It all happens on your phone.</li>
+                        <li><strong>New apps get caught.</strong> Groups can add apps you install later on their own.</li>
+                        <li><strong>Pause blocked apps.</strong> They turn gray on your home screen and will not open, even when Curbox is closed.</li>
+                    </ul>
+                    <a class="more" href="/block-all-apps-except/">Or block everything except a few apps</a>
+                </div>
+                <div class="split__shot">
+                    <img src="/screens/phone-apps-and-websites-600.webp" width="600" height="840" loading="lazy" decoding="async" alt="Curbox Apps and Websites screen with groups for Social media, Videos, Bedtime and Work hours, each with its own schedule." />
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap" id="short-videos" aria-labelledby="short-title">
+            <div class="split split--flip">
+                <div>
+                    <span class="kicker">Short videos</span>
+                    <h2 id="short-title">Stop the endless <span class="accent">short videos.</span></h2>
+                    <p class="lead">Curbox pulls you out of short video feeds while the rest of the app keeps working. Messages, search and regular videos stay right where they are.</p>
+                    <ul class="ticks">
+                        <li><strong><a href="/block-instagram-reels/">Instagram Reels</a>, <a href="/block-youtube-shorts/">YouTube Shorts</a>, Facebook Reels and Snapchat Spotlight</strong>, with one shared daily limit by time or by count.</li>
+                        <li><strong>A live <a href="/reels-counter/">reel counter</a></strong> on screen, plus your average attention span per video.</li>
+                        <li><strong>Hide the feed itself.</strong> Keep YouTube as a search box, or Instagram as a messenger. <span class="badge badge--muted">F-Droid and GitHub</span></li>
+                    </ul>
+                    <a class="more" href="/stop-doomscrolling/">How to stop doomscrolling</a>
+                </div>
+                <div class="split__shot">
+                    <img src="/screens/phone-short-videos-600.webp" width="600" height="840" loading="lazy" decoding="async" alt="Curbox blocking short videos: Enough short videos for today. Go outside for ten minutes." />
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap" id="unlock" aria-labelledby="unlock-title">
+            <div class="split">
+                <div>
+                    <span class="kicker">Make giving in harder</span>
+                    <h2 id="unlock-title">You choose what it takes <span class="accent">to get back in.</span></h2>
+                    <p class="lead">When time runs out, Curbox shows a calm card over the app with your own message first. Then it asks for whatever you picked in advance.</p>
+                    <ul class="chips" aria-label="Unlock options">
+                        <li>No way in at all</li>
+                        <li>Wait a set time</li>
+                        <li><a href="/qr-code-app-blocker/">Scan a QR code or barcode</a></li>
+                        <li><a href="/nfc-app-blocker/">Tap an NFC tag</a></li>
+                        <li><a href="/math-unlock-app-blocker/">Solve harder math</a></li>
+                        <li>Type a long sentence</li>
+                        <li>Write why you want in</li>
+                        <li><a href="/friend-unlock/">Ask a friend</a></li>
+                        <li>Focus first</li>
+                        <li>A cap on unlocks</li>
+                    </ul>
+                    <p style="margin-top:1.5rem;color:var(--muted)">Struggling? Tap <a href="/urge-surfing-app/">I'm struggling</a> to ride out the craving for three minutes instead of unlocking.</p>
+                    <a class="more" href="/docs/unlock-challenges/overview/">Every unlock option, explained</a>
+                </div>
+                <div class="split__shot">
+                    <img src="/screens/phone-unlock-tasks-600.webp" width="600" height="840" loading="lazy" decoding="async" alt="Curbox Pick a task screen: scan a code, type a sentence, say why you are opening it, tap an NFC tag, solve math problems, or ask a friend." />
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap" id="commitment" aria-labelledby="commit-title">
+            <div class="split split--flip">
+                <div>
+                    <span class="kicker">Weak moments</span>
+                    <h2 id="commit-title">Weak moments <span class="accent">have to wait.</span></h2>
+                    <p class="lead">Making a rule stricter works right away. Making it looser waits, for up to a full day. By then the urge has usually passed.</p>
+                    <ul class="ticks">
+                        <li><strong>Change delay.</strong> A waiting change shows exactly what it will do, like "Usage limit: 30m → 1h". Moving the phone's clock forward does not end the wait.</li>
+                        <li><strong>Turning a blocker off asks for its challenge.</strong> Lost your QR code or NFC tag? Wait five minutes instead.</li>
+                        <li><strong><a href="/anti-uninstall/">Commitment Lock</a></strong>, a free companion app, stops Curbox from being uninstalled or switched off until you unlock it.</li>
+                    </ul>
+                    <a class="more" href="/prevent-app-blocker-uninstall/">Make your blocker hard to remove</a>
+                </div>
+                <div class="split__shot">
+                    <img src="/screens/phone-change-delay-600.webp" width="600" height="840" loading="lazy" decoding="async" alt="Curbox Apps and Websites screen with a waiting change: Still on. Turns off in 24h." />
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap" id="focus" aria-labelledby="focus-title">
+            <div class="split">
+                <div>
+                    <span class="kicker">Focus</span>
+                    <h2 id="focus-title">Lock in. <span class="accent">Get it done.</span></h2>
+                    <p class="lead">Focus mode blocks your distractions until the timer ends. Add time while you work, or switch to Pomodoro rounds with breaks.</p>
+                    <ul class="ticks">
+                        <li><strong>Focus beats.</strong> Calm music your phone makes as you go, in 13 styles like soft piano, café jazz, rain and brown noise. No words, and it never repeats.</li>
+                        <li><strong>Focus timelapse.</strong> Film your desk or your screen and get a short video when you finish.</li>
+                        <li><strong>Focus cards.</strong> Share a session as a card, with your time, streak and a photo of your desk.</li>
+                        <li><strong>Gray or hide while you focus.</strong> Turn chosen apps gray, or hide parts of apps, only during a session.</li>
+                    </ul>
+                    <a class="more" href="/pomodoro-app-blocker/">Pomodoro timer that blocks apps</a>
+                </div>
+                <div class="split__shot split__shot--top">
+                    <img src="/screens/phone-focus-mode-600.webp" width="600" height="780" loading="lazy" decoding="async" alt="Curbox focus mode timer showing 58 minutes of deep work, with Add time and End Session buttons." />
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap" id="insights" aria-labelledby="insights-title">
+            <div class="split split--flip">
+                <div>
+                    <span class="kicker">Insight</span>
+                    <h2 id="insights-title">See where your <span class="accent">time goes.</span></h2>
+                    <p class="lead">Screen time by day and by week, for apps and for websites, kept only on your phone.</p>
+                    <ul class="ticks">
+                        <li><strong>Screen time recaps</strong> every night, every week or every month, with your busiest hour and most used apps.</li>
+                        <li><strong>Usage heatmap</strong> and per-app history that is never deleted. Back it up as tables you can open in a spreadsheet.</li>
+                        <li><strong>Bring in past screen time</strong> from Digital Wellbeing, and fill in any time Curbox missed while it was off.</li>
+                        <li><strong>Widgets</strong> for screen time, reel stats and Dot Art: a calm dot picture with today's screen time in front.</li>
+                    </ul>
+                    <a class="more" href="/screen-time-tracker-android/">The screen time tracker</a>
+                </div>
+                <div class="split__shot split__shot--top">
+                    <img src="/screens/phone-screen-time-600.webp" width="600" height="820" loading="lazy" decoding="async" alt="Curbox usage screen: 1h 45m total today with a weekly bar chart from Monday to Sunday." />
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap" id="nudges" aria-labelledby="nudges-title">
+            <div class="section-head">
+                <span class="kicker">Gentle nudges</span>
+                <h2 id="nudges-title">Small pushes that <span class="accent">add up.</span></h2>
+                <p class="lead">Not everything needs a hard block. These make your phone a little less tempting, all day.</p>
+            </div>
+            <div class="cards">
+                <a href="/grayscale-apps-android/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></svg></span>
+                    <h3>Grayscale per app</h3>
+                    <p>Turn only Instagram gray and keep your camera in color. Or gray everything except Maps.</p>
+                </a>
+                <a href="/features.html#nudges">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0"/></svg></span>
+                    <h3>Nudges</h3>
+                    <p>A friendly ping when you slip into a long scroll, lots of short videos, or opening the same apps again and again.</p>
+                </a>
+                <a href="/mindful-reminder-when-opening-apps/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+                    <h3>Mindful messages</h3>
+                    <p>A note on screen while you use an app, with live numbers or a photo that reminds you what matters.</p>
+                </a>
+                <a href="/batch-notifications-android/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6z"/></svg></span>
+                    <h3>Scheduled notifications</h3>
+                    <p>Hold notifications and get them back together at the times you pick. Calls and alarms still come through.</p>
+                </a>
+                <a href="/auto-do-not-disturb-schedule/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></span>
+                    <h3>Auto Do Not Disturb</h3>
+                    <p>Silence your phone at set times, like every weeknight from 10 PM.</p>
+                </a>
+                <a href="/break-reminder-app-android/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 11-11.4 0z"/></svg></span>
+                    <h3>Sip and Stretch</h3>
+                    <p>After long use, apps pause for a short break to drink water and move.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="block wrap" id="privacy" aria-labelledby="privacy-title">
+            <div class="promise">
+                <span class="kicker">Private by design</span>
+                <h2 id="privacy-title">An app that sees your screen <span class="accent">should be one you can read.</span></h2>
+                <p class="lead">Every Android app blocker needs deep access to work. Most are closed source, go online and need an account. Curbox does none of that.</p>
+                <div class="cards">
+                    <div>
+                        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 017 0M5 12.9a10 10 0 015.2-2.8M19 12.9a10 10 0 00-2.4-1.6M2 8.8a15 15 0 014.2-2.6M22 8.8A15 15 0 0011 5.1M12 20h.01"/></svg></span>
+                        <h3>Fully offline</h3>
+                        <p>The Android app has no internet permission at all. No servers, no account, nothing to leak.</p>
+                    </div>
+                    <div>
+                        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+                        <h3>Open source</h3>
+                        <p>Every line is public on <a href="https://github.com/curbox-app/curbox-android" target="_blank" rel="noopener">GitHub</a> under the GPL v3, so anyone can check there are no trackers.</p>
+                    </div>
+                    <div>
+                        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 11v2"/></svg></span>
+                        <h3>Light</h3>
+                        <p>About 3 MB, using roughly the memory and battery of a keyboard app. Most people finish setup in under five minutes.</p>
+                    </div>
+                </div>
+                <a class="more" href="/comparison.html">Compare Curbox with other Android blockers</a>
+            </div>
+        </section>
+
+        <section class="block wrap" id="everywhere" aria-labelledby="everywhere-title">
+            <div class="section-head">
+                <span class="kicker">Beyond your phone</span>
+                <h2 id="everywhere-title">On your computer <span class="accent">too.</span></h2>
+            </div>
+            <div class="cards">
+                <a href="/website-blocker-extension/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+                    <h3>Browser extension</h3>
+                    <p>Block websites on schedules and limits, filter Reels and Shorts feeds, and run focus mode in Chrome, Edge, Brave and Firefox.</p>
+                </a>
+                <a href="/app-blocker-api/">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 01-12 0zM12 18v4"/></svg></span>
+                    <h3>Curbox API</h3>
+                    <p>With your approval, other apps can start focus sessions, change settings, read usage stats and add their own unlock methods.</p>
+                </a>
+                <a href="/features.html#sync">
+                    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 01-15.5 6.2M3 12A9 9 0 0118.5 5.8M21 4v5h-5M3 20v-5h5"/></svg></span>
+                    <h3>Curbox Sync</h3>
+                    <p>A separate companion app that keeps focus mode and screen time in step between your phone and your browser, over your own network.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="block wrap" id="faq" aria-labelledby="faq-title">
+            <div class="faq-wrap">
+                <div class="section-head">
+                    <span class="kicker">FAQ</span>
+                    <h2 id="faq-title">Questions, <span class="accent">answered.</span></h2>
+                    <p class="lead">Still stuck? Read the <a href="/docs/">help docs</a> or ask on <a href="https://discord.com/invite/Vs9mwUtuCN" target="_blank" rel="noopener">Discord</a>.</p>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Is Curbox really free?</summary>
+                        <p>Yes. Curbox is free, with no ads, subscriptions or paid tiers. Every feature is included. It is funded by people who choose to <a href="/donate.html">donate</a>.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What can Curbox block?</summary>
+                        <p>Whole apps and websites, or only the distracting parts: Instagram Reels, YouTube Shorts, Facebook Reels, Snapchat Spotlight, single pages of a website, and feeds inside apps. You choose exactly what you want help avoiding.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What happens when I reach a limit?</summary>
+                        <p>Curbox shows a small pause card over the app instead of letting you fall straight back in. What happens next is your choice, made in advance: stay blocked, wait, or finish a challenge such as scanning a QR code, tapping an NFC tag, solving math, or asking a friend for a phrase.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does Curbox need the internet?</summary>
+                        <p>No. The Android app has no internet permission, so it cannot send anything anywhere. Your rules and usage history stay on your phone. See the <a href="/privacy.html">privacy policy</a> for the details.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I stop myself from turning it off?</summary>
+                        <p>Yes. The change delay makes looser rules wait up to a day, turning a blocker off asks for its challenge, and the free <a href="/anti-uninstall/">Commitment Lock</a> app stops Curbox from being uninstalled until you unlock it.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Will it drain my battery?</summary>
+                        <p>No. Curbox is about a 3 MB download and uses roughly the memory and battery of a keyboard app running in the background.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How is it different from Digital Wellbeing?</summary>
+                        <p>Digital Wellbeing gives you an app timer you can switch off in one tap. Curbox adds Reels and Shorts blocking, website blocking, schedules, unlock challenges, a change delay and focus tools. Read the <a href="/alternatives/digital-wellbeing/">full comparison</a>.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is Curbox available for iPhone?</summary>
+                        <p>Not yet. Curbox runs on Android 8.0 and later, plus a <a href="/download.html#browser">browser extension</a> for Chrome, Firefox and other desktop browsers.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Where should I download Curbox?</summary>
+                        <p>From Google Play, F-Droid or the official GitHub releases page for Android, and from the Chrome Web Store or Firefox Add-ons for your browser. Every official link is on the <a href="/download.html">downloads page</a>. Avoid downloads from unfamiliar websites.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is Curbox easy to set up?</summary>
+                        <p>Yes. Most people are done in under five minutes. Start with a limit on one app and stop there, or let smart groups suggest a few rules from your own usage. The <a href="/docs/getting-started/setup/">setup guide</a> walks you through the permissions.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="block wrap closer" aria-labelledby="closer-title">
+            <svg class="closer__mark" viewBox="373 173 334 734" aria-hidden="true"><path d="M406.667 745.923C406.667 915.79 673.333 915.79 673.333 745.923C673.333 576.09 406.667 508.157 406.667 321.292C406.667 168.458 673.333 168.458 673.333 321.292C673.333 508.157 406.667 576.093 406.667 745.96V745.923Z" fill="none" stroke="currentColor" stroke-width="66.6667" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2 id="closer-title">Take back <span class="accent">your time.</span></h2>
+            <p class="lead">Free on Google Play, F-Droid and GitHub. No account, no ads, nothing leaves your phone.</p>
             <div class="cta-row">
-                <a class="btn btn--primary" href="/download.html#android">Install for Android</a>
-                <a class="btn btn--ghost" href="/download.html#browser">Get the browser extension</a>
-            </div>
-        </header>
-
-        <section class="section">
-            <h2 class="section__title">A simple pause before the scroll</h2>
-            <p>
-                Curbox puts a small, useful gap between the urge to open something and
-                the moment you get pulled in. That gap gives you time to decide whether
-                you really want to keep going.
-            </p>
-            <p>
-                Pick the apps, websites, Reels, or Shorts that distract you. Choose when
-                Curbox should step in, then decide how easy or difficult it should be to
-                continue. You can stay fully blocked, wait before continuing, or complete
-                a challenge that makes you stop and think.
-            </p>
-        </section>
-
-        <section class="section" id="features">
-            <h2 class="section__title">What you can do</h2>
-            <div class="feature-grid">
-                <div>
-                    <h3>Block distracting apps and websites</h3>
-                    <p>Choose the apps and websites that take too much of your time, then decide when they should pause.</p>
-                </div>
-                <div>
-                    <h3>Stop Reels and Shorts</h3>
-                    <p>Block endless short-video feeds while keeping the useful parts of apps like Instagram and YouTube available.</p>
-                </div>
-                <div>
-                    <h3>Choose how you unlock</h3>
-                    <p>Stay fully blocked, wait for access, or earn it with a challenge. Scan a QR code or barcode, tap an NFC tag, solve adaptive math, type a sentence, or state why you want to continue. <a href="/docs/unlock-challenges/overview/">See every unlock option.</a></p>
-                </div>
-                <div>
-                    <h3>Add extra guardrails</h3>
-                    <p>Add a countdown before unlocking, limit how often you can continue, require daily focus time, or show yourself a message that brings your goal back to mind.</p>
-                </div>
-                <div>
-                    <h3>Set limits that fit your day</h3>
-                    <p>Use daily limits, schedules, cooldowns, or a cap on how many times you can continue. Make rules strict when you need them and relaxed when you do not.</p>
-                </div>
-                <div>
-                    <h3>Start a focus session</h3>
-                    <p>Temporarily pause distractions while you study, work, read, exercise, or spend time with people you care about.</p>
-                </div>
-                <div>
-                    <h3>See where your time goes</h3>
-                    <p>Check how long you spend in apps and on websites, see how many short videos you have watched, and track your attention span while scrolling them.</p>
-                </div>
-                <div>
-                    <h3>Make your phone less tempting</h3>
-                    <p>Turn distracting apps grayscale, hide the parts you do not want to see, quiet notifications, and show reminders that bring you back to your intention.</p>
-                </div>
-            </div>
-            <p style="margin-top: 1.75rem;">
-                Explore <a href="/features.html">all Curbox features</a> and find the setup that feels right for you.
-            </p>
-        </section>
-
-        <section class="section">
-            <h2 class="section__title">Your devices stay yours</h2>
-            <p>
-                Curbox is free, has no ads, and does not require an account. Your blocking rules and usage history stay on your phone.
-                Optional Sync is there if you want to sync usage and focus across your devices.
-            </p>
-        </section>
-
-        <section class="section" id="install">
-            <h2 class="section__title">Get Curbox</h2>
-            <p>Curbox is available for Android and as a browser extension. Choose any official download:</p>
-            <ul>
-                <li><a href="https://play.google.com/store/apps/details?id=neth.iecal.curbox" target="_blank" rel="noopener noreferrer">Get it on Google Play</a> to receive updates through the Play Store</li>
-                <li><a href="https://f-droid.org/en/packages/neth.iecal.curbox/" target="_blank" rel="noopener noreferrer">Install with F-Droid</a> to receive updates through the F-Droid app</li>
-                <li><a href="https://github.com/curbox-app/curbox-android/releases/latest" target="_blank" rel="noopener noreferrer">Download directly</a> from the official Curbox release page</li>
-                <li><a href="https://chromewebstore.google.com/detail/curbox/pibbkglphadkglpndilhefjkjpojmlie" target="_blank" rel="noopener noreferrer">Add to Chrome</a> from the Chrome Web Store, also for Edge, Brave, and other Chromium browsers</li>
-                <li><a href="https://addons.mozilla.org/en-US/firefox/addon/curbox/" target="_blank" rel="noopener noreferrer">Add to Firefox</a> from Firefox Add-ons</li>
-            </ul>
-            <p style="margin-top: 1.25rem;">See every option side by side on the <a href="/download.html">downloads page</a>.</p>
-            <p style="margin-top: 1.25rem;">
-                Need a hand? Follow the <a href="/docs">step-by-step guides</a> to create
-                your first limit, or learn more <a href="/about.html">about Curbox</a>.
-            </p>
-            <div class="cta-row">
-                <a class="btn btn--primary" href="/download.html#android">Install for Android</a>
-                <a class="btn btn--ghost" href="/download.html">All downloads</a>
+                <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=neth.iecal.curbox" target="_blank" rel="noopener">Google Play</a>
+                <a class="btn btn--ghost" href="https://f-droid.org/en/packages/neth.iecal.curbox/" target="_blank" rel="noopener">F-Droid</a>
+                <a class="btn btn--ghost" href="https://github.com/curbox-app/curbox-android/releases/latest" target="_blank" rel="noopener">GitHub APK</a>
             </div>
         </section>
-
-        <section class="section" id="faq">
-            <h2 class="section__title">Frequently asked questions</h2>
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary>Is Curbox free to use?</summary>
-                    <p>Yes. Curbox is free, with no ads, subscriptions, or paid tiers.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>What can Curbox block?</summary>
-                    <p>Curbox can pause whole apps and websites, or just distracting parts such as Instagram Reels and YouTube Shorts. You choose exactly what you want help avoiding.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>What happens when I reach a limit?</summary>
-                    <p>Curbox shows a pause screen instead of letting you fall straight back into the app or website. What happens next is your choice: remain blocked, wait before continuing, or complete a challenge that adds some effort.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>What unlock choices are available?</summary>
-                    <p>You can remove the unlock option completely, wait for a fixed or changing amount of time, or require some effort. Effort challenges include scanning a saved QR code or barcode, tapping an NFC tag, solving adaptive math, typing a sentence exactly, or writing down what you intend to do.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Can I make an unlock stricter?</summary>
-                    <p>Yes. Add a countdown before the unlock choice appears, limit how many times you can continue within a period, require a certain amount of focus time each day, or display a personal message that reminds you why you set the block.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Does Curbox keep my information private?</summary>
-                    <p>Your rules and usage history stay on your phone by default, and you do not need an account for the core features. If you choose to use Sync, your synced information is protected with end-to-end encryption. See the <a href="/privacy.html">privacy policy</a> for full details.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Is Curbox available for iPhone?</summary>
-                    <p>Not yet. Curbox is currently available for Android, plus a <a href="/download.html#browser">browser extension</a> for Chrome, Firefox, and other desktop browsers.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Where should I download Curbox?</summary>
-                    <p>For Android, use the official Curbox page on Google Play, F-Droid, or the official Curbox release page on GitHub. For your browser, use the Chrome Web Store or Firefox Add-ons. Every official link is on the <a href="/download.html">downloads page</a>. Avoid downloads from unfamiliar websites.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Is curbox easy to use?</summary>
-                    <p>Yes. Curbox is designed to be user-friendly, with intuitive controls and clear instructions for setting up blocks and focus sessions. You can quickly create rules and manage your usage without needing technical expertise. Setting up takes less than a few minutes.</p>
-                </details>
-            </div>
-        </section>
-
-        <footer class="home-footer">
-            <ul>
-                <li><a href="/features.html">Features</a></li>
-                <li><a href="/comparison.html">Compare</a></li>
-                <li><a href="/about.html">About</a></li>
-                <li><a href="/download.html">Download</a></li>
-                <li><a href="/docs">Help</a></li>
-                <li><a href="/guides/">Guides</a></li>
-                <li><a href="/screen-addiction/">Screen addiction</a></li>
-                <li><a href="/alternatives/">Alternatives</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="/donate.html">Donate</a></li>
-                <li><a href="/privacy.html">Privacy Policy</a></li>
-                <li><a href="/terms.html">Terms &amp; Conditions</a></li>
-                <li><a href="https://github.com/curbox-app/curbox-android" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="https://discord.com/invite/Vs9mwUtuCN" target="_blank" rel="noopener noreferrer">Discord</a></li>
-                <li><a href="https://t.me/curboxapp" target="_blank" rel="noopener noreferrer">Telegram</a></li>
-            </ul>
-            <p class="home-footer__legal">
-                Made to help you use your phone with intention. Free and open source
-                since 2024.
-            </p>
-        </footer>
     </main>
+    <!-- site:footer -->
 
-    <!-- Structured data: helps Google and AI answer engines describe Curbox. -->
+    <!-- Structured data: who makes Curbox, the app itself, and the FAQ above. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Curbox",
-      "operatingSystem": "Android, Chrome, Firefox",
-      "applicationCategory": "UtilitiesApplication",
-      "description": "Curbox helps Android users spend less time on distracting apps, websites, Reels, and Shorts. It offers flexible limits, focus sessions, usage insights, and a choice of full blocks, timed waits, or effort-based unlock challenges.",
-      "url": "https://curbox.app/",
-      "downloadUrl": "https://github.com/curbox-app/curbox-android/releases/latest",
-      "softwareLicense": "https://www.gnu.org/licenses/gpl-3.0.html",
-      "author": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/",
-        "sameAs": [
-          "https://github.com/curbox-app/curbox-android",
-          "https://chromewebstore.google.com/detail/curbox/pibbkglphadkglpndilhefjkjpojmlie",
-          "https://addons.mozilla.org/en-US/firefox/addon/curbox/",
-          "https://discord.com/invite/Vs9mwUtuCN",
-          "https://t.me/curboxapp"
-        ]
-      }
-    }
-    </script>
-
-    <!-- Structured data: mirrors the on-page FAQ for rich results and AI answer engines. -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "Is Curbox free to use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Curbox is free, with no ads, subscriptions, or paid tiers."
-          }
+          "@type": "Organization",
+          "@id": "https://curbox.app/#organization",
+          "name": "Curbox",
+          "url": "https://curbox.app/",
+          "logo": { "@type": "ImageObject", "url": "https://curbox.app/icons/android-chrome-512x512.png", "width": 512, "height": 512 },
+          "foundingDate": "2024-04",
+          "founder": { "@id": "https://curbox.app/#founder" },
+          "sameAs": [
+            "https://github.com/curbox-app",
+            "https://play.google.com/store/apps/details?id=neth.iecal.curbox",
+            "https://f-droid.org/en/packages/neth.iecal.curbox/",
+            "https://chromewebstore.google.com/detail/curbox/pibbkglphadkglpndilhefjkjpojmlie",
+            "https://addons.mozilla.org/en-US/firefox/addon/curbox/",
+            "https://instagram.com/curbox.app",
+            "https://discord.com/invite/Vs9mwUtuCN",
+            "https://t.me/curboxapp"
+          ]
         },
         {
-          "@type": "Question",
-          "name": "What can Curbox block?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Curbox can pause whole apps and websites, or just distracting parts such as Instagram Reels and YouTube Shorts. You choose exactly what you want help avoiding."
-          }
+          "@type": "Person",
+          "@id": "https://curbox.app/#founder",
+          "name": "Nethical",
+          "url": "https://github.com/nethical6",
+          "sameAs": ["https://github.com/nethical6", "https://x.com/nethical6"]
         },
         {
-          "@type": "Question",
-          "name": "What happens when I reach a limit?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Curbox shows a pause screen. What happens next is your choice: remain blocked, wait before continuing, or complete a challenge that adds some effort."
-          }
+          "@type": "WebSite",
+          "@id": "https://curbox.app/#website",
+          "url": "https://curbox.app/",
+          "name": "Curbox",
+          "description": "Free, open source app blocker and screen time tracker for Android.",
+          "publisher": { "@id": "https://curbox.app/#organization" },
+          "inLanguage": "en"
         },
         {
-          "@type": "Question",
-          "name": "What unlock choices are available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can remove the unlock option completely, wait for a fixed or changing amount of time, or require some effort. Effort challenges include scanning a saved QR code or barcode, tapping an NFC tag, solving adaptive math, typing a sentence exactly, or writing down what you intend to do."
-          }
+          "@type": "WebPage",
+          "@id": "https://curbox.app/#webpage",
+          "url": "https://curbox.app/",
+          "name": "Curbox · Free, Open Source App Blocker for Android",
+          "isPartOf": { "@id": "https://curbox.app/#website" },
+          "about": { "@id": "https://curbox.app/#app" },
+          "primaryImageOfPage": "https://curbox.app/og/default.png",
+          "inLanguage": "en"
         },
         {
-          "@type": "Question",
-          "name": "Can I make an unlock stricter?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Add a countdown before the unlock choice appears, limit how many times you can continue within a period, require a certain amount of focus time each day, or display a personal message that reminds you why you set the block."
-          }
+          "@type": "MobileApplication",
+          "@id": "https://curbox.app/#app",
+          "name": "Curbox",
+          "alternateName": "Curbox app blocker",
+          "description": "Curbox is a free, open source app blocker and screen time tracker for Android. It blocks apps, websites, Instagram Reels and YouTube Shorts, runs focus sessions, tracks screen time, and makes giving in harder with unlock challenges, a change delay and an optional Commitment Lock. It has no ads, no account and no internet permission.",
+          "url": "https://curbox.app/",
+          "operatingSystem": "Android 8.0 or later",
+          "applicationCategory": "LifestyleApplication",
+          "applicationSubCategory": "App blocker and screen time tracker",
+          "softwareVersion": "8",
+          "fileSize": "3MB",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+          "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "installUrl": "https://play.google.com/store/apps/details?id=neth.iecal.curbox",
+          "downloadUrl": "https://github.com/curbox-app/curbox-android/releases/latest",
+          "image": "https://curbox.app/icons/android-chrome-512x512.png",
+          "screenshot": [
+            "https://curbox.app/screens/pause-screen-720.webp",
+            "https://curbox.app/screens/screen-time-720.webp",
+            "https://curbox.app/screens/short-videos-720.webp",
+            "https://curbox.app/screens/apps-and-websites-720.webp",
+            "https://curbox.app/screens/unlock-tasks-720.webp",
+            "https://curbox.app/screens/change-delay-720.webp",
+            "https://curbox.app/screens/focus-mode-720.webp",
+            "https://curbox.app/screens/free-no-ads-720.webp"
+          ],
+          "featureList": [
+            "Block apps and websites fully, on a schedule, or after a daily time limit",
+            "Block Instagram Reels, YouTube Shorts, Facebook Reels and Snapchat Spotlight",
+            "Unlock challenges: QR code or barcode, NFC tag, math, typing, stating your intent, or a phrase from a friend",
+            "Settings change delay and the Commitment Lock companion app",
+            "Focus mode with Pomodoro, focus beats and focus timelapse",
+            "Screen time stats, recaps, heatmap and widgets",
+            "Grayscale per app, Auto Do Not Disturb, scheduled notifications, nudges, mindful messages, Sip and Stretch and urge surfing",
+            "Curbox API for other apps"
+          ],
+          "inLanguage": ["en", "ar", "de", "es", "it", "ja", "pt-BR", "ru", "tr", "vi", "zh-CN"],
+          "author": { "@id": "https://curbox.app/#organization" },
+          "publisher": { "@id": "https://curbox.app/#organization" },
+          "sameAs": [
+            "https://play.google.com/store/apps/details?id=neth.iecal.curbox",
+            "https://f-droid.org/en/packages/neth.iecal.curbox/",
+            "https://github.com/curbox-app/curbox-android"
+          ]
         },
         {
-          "@type": "Question",
-          "name": "Does Curbox keep my information private?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your rules and usage history stay on your phone by default, and you do not need an account for the core features. If you choose to use Sync, your synced information is protected with end-to-end encryption."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Curbox available for iPhone?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not yet. Curbox is currently available for Android, plus a browser extension for Chrome, Firefox, and other desktop browsers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where should I download Curbox?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For Android, use the official Curbox page on Google Play, F-Droid, or the official Curbox release page on GitHub. For your browser, use the Chrome Web Store or Firefox Add-ons. Every official link is listed at https://curbox.app/download.html. Avoid downloads from unfamiliar websites."
-          }
+          "@type": "FAQPage",
+          "@id": "https://curbox.app/#faq",
+          "mainEntity": [
+            { "@type": "Question", "name": "Is Curbox really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Curbox is free, with no ads, subscriptions or paid tiers. Every feature is included. It is funded by people who choose to donate." } },
+            { "@type": "Question", "name": "What can Curbox block?", "acceptedAnswer": { "@type": "Answer", "text": "Whole apps and websites, or only the distracting parts: Instagram Reels, YouTube Shorts, Facebook Reels, Snapchat Spotlight, single pages of a website, and feeds inside apps. You choose exactly what you want help avoiding." } },
+            { "@type": "Question", "name": "What happens when I reach a limit?", "acceptedAnswer": { "@type": "Answer", "text": "Curbox shows a small pause card over the app instead of letting you fall straight back in. What happens next is your choice, made in advance: stay blocked, wait, or finish a challenge such as scanning a QR code, tapping an NFC tag, solving math, or asking a friend for a phrase." } },
+            { "@type": "Question", "name": "Does Curbox need the internet?", "acceptedAnswer": { "@type": "Answer", "text": "No. The Android app has no internet permission, so it cannot send anything anywhere. Your rules and usage history stay on your phone." } },
+            { "@type": "Question", "name": "Can I stop myself from turning it off?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The change delay makes looser rules wait up to a day, turning a blocker off asks for its challenge, and the free Commitment Lock app stops Curbox from being uninstalled until you unlock it." } },
+            { "@type": "Question", "name": "Will it drain my battery?", "acceptedAnswer": { "@type": "Answer", "text": "No. Curbox is about a 3 MB download and uses roughly the memory and battery of a keyboard app running in the background." } },
+            { "@type": "Question", "name": "How is it different from Digital Wellbeing?", "acceptedAnswer": { "@type": "Answer", "text": "Digital Wellbeing gives you an app timer you can switch off in one tap. Curbox adds Reels and Shorts blocking, website blocking, schedules, unlock challenges, a change delay and focus tools." } },
+            { "@type": "Question", "name": "Is Curbox available for iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Curbox runs on Android 8.0 and later, plus a browser extension for Chrome, Firefox and other desktop browsers." } },
+            { "@type": "Question", "name": "Where should I download Curbox?", "acceptedAnswer": { "@type": "Answer", "text": "From Google Play, F-Droid or the official GitHub releases page for Android, and from the Chrome Web Store or Firefox Add-ons for your browser. Every official link is listed at https://curbox.app/download.html. Avoid downloads from unfamiliar websites." } },
+            { "@type": "Question", "name": "Is Curbox easy to set up?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most people are done in under five minutes. Start with a limit on one app and stop there, or let smart groups suggest a few rules from your own usage." } }
+          ]
         }
       ]
     }
