@@ -747,6 +747,80 @@ soon. Android 8 or newer.
 
 ---
 
+## Version 8 Features
+
+Curbox 8 (December 2026) was the biggest update so far. Each item has its own page.
+
+- **Apps and Websites**: the app blocker and the website blocker are now one
+  screen. One group can hold apps and websites with one shared limit.
+- **Smart groups**: after at least three days of usage, Curbox looks at the last
+  two weeks and suggests groups that fit the user's habits (social media, videos,
+  games, news, bedtime, calm mornings, grayscale, quiet nights, notifications in
+  batches). It runs on the phone. Nothing turns on until the user accepts.
+- **Nudges** (https://curbox.app/screen-time-nudges/): a friendly notification
+  when the user slips into autopilot (a long scroll, many short videos, or
+  reopening the same apps). Levels: Chill (about 30 minutes or 40 short videos, at
+  most 4 a day), Balanced (about 20 minutes or 25 videos, at most 6 a day), Strict
+  (about 12 minutes or 15 videos, at most 10 a day). Watches social, video, game and
+  news apps plus apps in active block groups; chat, email and typing never count;
+  quiet during calls and Do Not Disturb; sends less of a kind that never helps.
+  Optional "your why" in the user's own words, bedtime nudges, and apps to skip.
+  Actions: Close app, 5 more minutes (or 5 more videos), Help me stop (opens urge
+  surfing).
+- **Screen time recaps** (https://curbox.app/screen-time-report/): a notification
+  every night, at the end of each week, or at the end of each month, with total
+  screen time, comparison with a usual day or the previous week or month, busiest
+  hour or day, and most used apps.
+- **Ask a friend to unlock** (https://curbox.app/friend-unlock/): a friend makes a
+  4 word phrase on curbox.app/friend-unlock and chooses how much time it gives. It
+  works offline, like an authenticator app.
+- **Focus beats** (https://curbox.app/focus-music-app/): calm, wordless music the
+  phone makes while the user focuses, in 13 styles: soft beats, calm drift, brown
+  noise, upbeat, café jazz, soft piano, rain, ocean waves, night drive, guitar, deep
+  space, forest, fireplace. It never repeats, rests during Pomodoro breaks, and
+  works offline.
+- **Focus timelapse** (https://curbox.app/study-timelapse-app/): film the desk
+  (front or back camera) or the screen during a focus session and get a 5, 10, 15
+  or 30 second video at 24 frames a second, optionally with music and breaks.
+- **Focus cards**: share a session as a card (Mono, Ink, Photo or Polaroid; Story
+  9:16, Post 4:5 or Square 1:1) with focus time, streak and a desk photo. Add more
+  time to a running session.
+- **Gray or hide while you focus**: grayscale or UI hider rules that apply only
+  during a focus session.
+- **Pause blocked apps** (https://curbox.app/pause-apps-android/): blocked apps
+  turn gray on the home screen and will not open, even when Curbox is closed. Works
+  for focus mode and the app blocker. Needs Shizuku (F-Droid and GitHub builds;
+  apps unpause on restart) or the Commitment Lock app (any build; apps stay paused
+  after restart). Everything unpauses when Curbox is uninstalled. Toggle: Info tab,
+  Launcher suspension mode, Pause blocked apps.
+- **Change delay** (https://curbox.app/app-blocker-change-delay/): stricter rules
+  apply at once; looser rules wait 10 minutes, 1 hour, 4 hours, 12 hours, 1 day,
+  2 days, or until Commitment Lock is unlocked. Changing the phone clock does not
+  end a wait. A waiting change shows what it will do, like "Usage limit: 30m -> 1h".
+  Turning a blocker off asks for its challenge (lost QR code or NFC tag: wait 5
+  minutes instead).
+- **Escape key**: a locked-out user can send a code to the developer and get a
+  one-time key that only works on that phone. It ends every wait and unlocks
+  Commitment Lock.
+- **New warning screen**: a small card over the app with the user's message first.
+  Earn an unlock, then pick how long; hold + to add time, each minute heavier than
+  the last.
+- **Mindful message pictures** and the {remaining_usage} and {reels_left}
+  variables.
+- **Grayscale everywhere except selected apps** (for example keep Maps in color).
+- **Bring in past screen time** from Digital Wellbeing (beta), and fill in time
+  Curbox missed while it was off.
+- **Share a picture of your screen time**, and **clear app or website usage
+  history**. Usage history is never deleted automatically; backups can save it as
+  spreadsheet tables.
+- **Dot Art widget**: a calm dot picture with today's screen time.
+- **Themes**: Wallpaper, Paper, Ink, Sage, Sky, Lavender, Blush, Clay.
+- **Languages**: English, Arabic, Simplified Chinese, German, Italian, Japanese,
+  Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
+- **Browsers**: added Bare Browser and Aerium.
+
+---
+
 ## Sync and the Browser Extension
 
 - **Sync**: the Curbox Android app itself never connects to the internet. To sync

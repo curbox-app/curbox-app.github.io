@@ -156,7 +156,8 @@ function findBreadcrumbs(html: string): Crumb[] | null {
 function fallbackCrumbs(html: string, path: string): Crumb[] {
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '';
-  const fromTitle = decode(title.split(/\s+[·|]\s+/)[0].trim());
+  // "All Features: App Blocker..." reads better as "All Features".
+  const fromTitle = decode(title.split(/\s+[·|]\s+/)[0].split(':')[0].trim());
   const fromH1 = decode(h1.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
   const name = fromTitle && fromTitle.length <= 48 ? fromTitle : fromH1 || fromTitle;
   return [

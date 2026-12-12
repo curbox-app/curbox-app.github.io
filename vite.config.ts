@@ -60,6 +60,13 @@ const guidePages = [
   'location-based-app-blocker',
   'website-blocker-extension',
   'app-blocker-api',
+  // Version 8 features.
+  'focus-music-app',
+  'study-timelapse-app',
+  'screen-time-nudges',
+  'screen-time-report',
+  'pause-apps-android',
+  'app-blocker-change-delay',
   // Screen addiction topic cluster: a hub plus one page per question.
   'screen-addiction',
   'screen-addiction/what-is-screen-addiction',

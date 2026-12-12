@@ -48,6 +48,17 @@ Recent releases added these features. Dedicated docs pages are still being writt
 - **Backup and restore** of your Curbox configuration.
 - **Curbox API** (https://github.com/curbox-app/curbox-android/blob/main/CURBOX_API.md): with your permission, other apps can start focus sessions, change settings, and read usage stats. Access ends when the connected app is uninstalled.
 
+Version 8 (December 2026) added:
+
+- **Nudges**: a friendly ping when you slip into a long scroll, lots of short videos, or reopening the same apps. Chill, Balanced or Strict. https://curbox.app/screen-time-nudges/
+- **Screen time recaps** every night, week or month. https://curbox.app/screen-time-report/
+- **Ask a friend to unlock** with a 4 word phrase. https://curbox.app/friend-unlock/
+- **Focus beats**: 13 styles of wordless focus music made on the phone. https://curbox.app/focus-music-app/
+- **Focus timelapse** of your desk or screen, plus shareable focus cards. https://curbox.app/study-timelapse-app/
+- **Pause blocked apps**: they turn gray and will not open, even when Curbox is closed (needs Shizuku or Commitment Lock). https://curbox.app/pause-apps-android/
+- **Change delay**: looser rules wait 10 minutes to 2 days, or until Commitment Lock is unlocked. https://curbox.app/app-blocker-change-delay/
+- **Smart groups**, Apps and Websites in one screen, grayscale everywhere except chosen apps, Digital Wellbeing import, Dot Art widget, eight themes, escape keys, and 11 languages.
+
 ## Getting Started
 
 - [What Is Curbox](https://curbox.app/docs/getting-started/what-is-curbox/): Introduction to Curbox, its three areas (Usage, Focus, Reducers), how it uses the Accessibility Service to show a pause screen, and its open-source (GPL v3) model.
@@ -113,6 +124,12 @@ Recent releases added these features. Dedicated docs pages are still being writt
 - [Location-based blocking](https://curbox.app/location-based-app-blocker/): The location blocker add-on built on the Curbox API.
 - [Browser extension](https://curbox.app/website-blocker-extension/): Website blocking, feed filtering and focus mode for Chrome and Firefox.
 - [Curbox API](https://curbox.app/app-blocker-api/): Developer integration overview.
+- [Focus beats](https://curbox.app/focus-music-app/): Wordless focus music in 13 styles inside focus mode.
+- [Focus timelapse](https://curbox.app/study-timelapse-app/): Record a study timelapse of your desk or screen and share a focus card.
+- [Nudges](https://curbox.app/screen-time-nudges/): Friendly reminders when you scroll too long, with Chill, Balanced and Strict levels.
+- [Screen time recaps](https://curbox.app/screen-time-report/): Daily, weekly and monthly screen time reports, Digital Wellbeing import, smart groups.
+- [Pause blocked apps](https://curbox.app/pause-apps-android/): Suspend blocked apps so they will not open, with Shizuku or Commitment Lock.
+- [Change delay](https://curbox.app/app-blocker-change-delay/): Make looser rules wait so you cannot undo a block on impulse.
 
 ## Alternatives
 
