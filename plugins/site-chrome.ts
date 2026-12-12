@@ -83,6 +83,7 @@ const FOOTER_COLUMNS: { title: string; links: [string, string][] }[] = [
       ['GitHub', 'https://github.com/curbox-app/curbox-android'],
       ['Discord', 'https://discord.com/invite/Vs9mwUtuCN'],
       ['Telegram', 'https://t.me/curboxapp'],
+      ['Instagram', 'https://www.instagram.com/curbox.app/'],
       ['Privacy policy', '/privacy.html'],
       ['Terms', '/terms.html'],
     ],

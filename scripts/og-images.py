@@ -51,6 +51,9 @@ def pages() -> list[Path]:
         rel = p.relative_to(ROOT)
         if rel.parts[0] in SKIP_DIRS:
             continue
+        # Not indexed, never shared: the default card is enough.
+        if rel.as_posix() == '404.html':
+            continue
         found.append(p)
     return sorted(found)
 

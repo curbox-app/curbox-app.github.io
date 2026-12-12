@@ -162,6 +162,8 @@ export default defineConfig({
         deleteAccount: resolve(__dirname, 'delete-account.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         terms: resolve(__dirname, 'terms.html'),
+        // GitHub Pages serves this for any missing path.
+        notFound: resolve(__dirname, '404.html'),
         // Where a friend makes unlock phrases. The Android app links to /friend-unlock/.
         friendUnlock: resolve(__dirname, 'friend-unlock/index.html'),
         ...guideInputs,
