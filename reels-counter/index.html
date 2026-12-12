@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Reels Counter: Count How Many Reels You Watch · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Count how many Reels, Shorts and Facebook Reels you watch with a live on-screen counter, a weekly chart and attention span tracking. Free for Android.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -53,7 +49,7 @@
         font-weight: 700;
         font-size: clamp(2rem, 1.2rem + 4vw, 3.4rem);
         line-height: 1;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.01em;
         font-variant-numeric: tabular-nums;
       }
       .score span { display: block; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -67,7 +63,7 @@
       .flow__step:last-child .flow__line { display: none; }
       .flow__body { padding-bottom: 1.5rem; }
       .flow__body h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0.45rem 0 0.35rem; }
-      .flow__body p { color: #cfcfcc; }
+      .flow__body p { color: var(--fg-soft); }
       .verdict-tag { display: inline-block; margin-top: 0.5rem; padding: 0.15rem 0.55rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
       .verdict-tag--yes { background: var(--fg); color: var(--bg); }
       .verdict-tag--no { border: 1px solid var(--line); color: var(--muted); }
@@ -75,7 +71,7 @@
       .span-chart { margin-top: 1.25rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 10px; }
       .span-chart__title { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
       .span-row { display: grid; grid-template-columns: 4.5rem 1fr 3rem; gap: 0.6rem; align-items: center; margin-top: 0.45rem; font-family: var(--font-mono); font-size: 0.72rem; }
-      .span-row i { display: block; height: 10px; border-radius: 2px; background: #3a3a3a; }
+      .span-row i { display: block; height: 10px; border-radius: 2px; background: var(--line-strong); }
       .span-row i.hi { background: var(--fg); }
       .span-row span:last-child { text-align: right; color: var(--muted); }
 
@@ -84,7 +80,7 @@
       .stairs li::before { content: none !important; }
       .stairs li:nth-child(2) { margin-left: 6% !important; }
       .stairs li:nth-child(3) { margin-left: 12% !important; }
-      .stairs li:nth-child(4) { margin-left: 18% !important; background: #111; }
+      .stairs li:nth-child(4) { margin-left: 18% !important; background: var(--surface-2); }
       .stairs b { font-family: var(--font-display); font-size: 1.05rem; display: block; }
       .stairs small { display: block; margin-top: 0.3rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
 
@@ -94,7 +90,7 @@
 
       .faq__item { border-top: 1px solid var(--line); padding: 1rem 0; }
       .faq__item summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-      .faq__item p { margin-top: 0.6rem; color: #cfcfcc; }
+      .faq__item p { margin-top: 0.6rem; color: var(--fg-soft); }
 
       .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin-top: 1rem; }
       .related-grid a { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none !important; font-family: var(--font-display); font-weight: 700; }
@@ -235,12 +231,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--count">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--count">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Short-Form Video Counter</span>
@@ -383,6 +376,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

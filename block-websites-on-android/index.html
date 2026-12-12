@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>How to Block Websites on Android (Chrome too) · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Block whole sites, one section of a site, or a path on every site in Chrome, Firefox and Brave on Android. Test your keywords live.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script>
@@ -100,7 +96,7 @@
         margin-top: 2.5rem;
         border: 1px solid var(--line);
         border-radius: 16px;
-        background: #070707;
+        background: var(--surface);
         overflow: hidden;
       }
       .tester__bar {
@@ -140,7 +136,7 @@
         width: 100%;
         min-height: 9.5rem;
         resize: vertical;
-        background: #000;
+        background: var(--bg);
         color: var(--fg);
         border: 1px solid var(--line);
         border-radius: 8px;
@@ -177,7 +173,7 @@
       .cheat { background: var(--bg); padding: 1.1rem; }
       .cheat code { font-size: 0.95rem; background: none; padding: 0; }
       .cheat h3 { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 0.5rem; }
-      .cheat p { font-size: 0.88rem; margin-top: 0.5rem; color: #cfcfcc; }
+      .cheat p { font-size: 0.88rem; margin-top: 0.5rem; color: var(--fg-soft); }
 
       .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
       .chips span { border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.6rem; font-size: 0.85rem; }
@@ -185,8 +181,8 @@
       /* Mistakes: wrong vs right pairs. */
       .mistake { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
       .mistake div { padding: 0.8rem 0.9rem; border-radius: 10px; font-size: 0.9rem; }
-      .mistake .wrong { border: 1px dashed #4a4a48; color: var(--muted); }
-      .mistake .right { background: #121212; }
+      .mistake .wrong { border: 1px dashed var(--faint); color: var(--muted); }
+      .mistake .right { background: var(--surface-2); }
       .mistake b { display: block; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
       @media (max-width: 34rem) { .mistake { grid-template-columns: 1fr; } }
 
@@ -219,12 +215,9 @@
     </script>
 </head>
 <body>
-    <main class="page web-page">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page web-page">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Reference · Website blocking · Android</span>
@@ -375,6 +368,7 @@ https://en.wikipedia.org/wiki/Attention_span</textarea>
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
     <script>
       (function () {

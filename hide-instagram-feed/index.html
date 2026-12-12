@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Hide the Instagram Feed on Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Hide the Instagram home feed and Explore on Android and keep a Following-only feed, DMs and Stories. How Curbox&#x27;s UI Hider works, line by line.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -58,7 +54,7 @@
       .v-keep { background: var(--fg); color: var(--bg); }
       .v-limit { border: 1px solid var(--fg); }
       .tabmap__note { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-      .tabmap__cell--hide { background: repeating-linear-gradient(135deg, #0c0c0c 0 7px, #060606 7px 14px); }
+      .tabmap__cell--hide { background: repeating-linear-gradient(135deg, var(--surface) 0 7px, var(--surface) 7px 14px); }
 
       /* Line by line: big line numbers, code, then plain English. */
       .lbl { margin-top: 1.75rem; border-top: 1px solid var(--fg); }
@@ -72,13 +68,13 @@
       }
       .lbl__n { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1; color: #3d3d3b; }
       .lbl__code { overflow-x: auto; }
-      .lbl__code code { display: block; white-space: pre; word-break: normal; padding: 0.55rem 0.7rem; font-size: 0.78rem; line-height: 1.6; background: #0e0e0e; border: 1px solid var(--line); border-radius: 6px; }
+      .lbl__code code { display: block; white-space: pre; word-break: normal; padding: 0.55rem 0.7rem; font-size: 0.78rem; line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
       .lbl__say { font-size: 0.94rem; }
       .lbl__say em { color: var(--muted); font-style: normal; }
 
       .full-script { margin-top: 1.25rem; }
       .full-script summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-      .full-script pre { margin-top: 0.75rem; padding: 1rem; background: #0b0b0b; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; }
+      .full-script pre { margin-top: 0.75rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; }
       .full-script pre code { background: none; padding: 0; white-space: pre; word-break: normal; }
 
       /* Setup as a short ticket-like strip. */
@@ -93,7 +89,7 @@
       .combo p { font-size: 0.9rem; color: var(--muted); }
 
       .faq--ig { margin-top: 0.5rem; }
-      .faq--ig details { padding: 0.9rem 1rem; margin-top: 0.6rem; border-radius: 10px; background: #0c0c0c; }
+      .faq--ig details { padding: 0.9rem 1rem; margin-top: 0.6rem; border-radius: 10px; background: var(--surface); }
       .faq--ig summary { cursor: pointer; font-weight: 500; }
       .faq--ig p { margin-top: 0.55rem; color: var(--muted); font-size: 0.95rem; }
 
@@ -234,12 +230,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--ig">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--ig">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · UI Hider · Instagram</span>
@@ -415,5 +408,6 @@ if top != null and nav != null {
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

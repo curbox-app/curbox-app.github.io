@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Social Fever Alternative for Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Looking for a Social Fever alternative? Curbox keeps the usage tracking and adds real app limits, Reels caps and unlock challenges. Free and open source.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -55,7 +51,7 @@
       .spectrum__bar {
         height: 6px;
         border-radius: 99px;
-        background: linear-gradient(90deg, #333 0%, #777 40%, #bbb 70%, var(--fg) 100%);
+        background: linear-gradient(90deg, var(--line-strong) 0%, var(--faint) 40%, var(--fg-soft) 70%, var(--fg) 100%);
       }
       .lane { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 1.25rem; }
       .lane__name {
@@ -73,11 +69,11 @@
         border-radius: 6px;
         font-size: 0.78rem;
         line-height: 1.3;
-        background: #141414;
+        background: var(--surface-2);
         border: 1px solid var(--line);
       }
       .lane--curbox .chip { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-      .lane__empty { font-family: var(--font-mono); font-size: 0.7rem; color: #555; }
+      .lane__empty { font-family: var(--font-mono); font-size: 0.7rem; color: var(--faint); }
       .spectrum__note { margin-top: 1rem; font-size: 0.88rem; color: var(--muted); max-width: var(--measure); }
 
       .swap { margin-top: 1.5rem; border-top: 1px solid var(--line); }
@@ -102,7 +98,7 @@
         font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);
       }
 
-      .fair { margin-top: 1rem; padding: 1.25rem 1.4rem; border: 1px dashed #555; border-radius: 12px; }
+      .fair { margin-top: 1rem; padding: 1.25rem 1.4rem; border: 1px dashed var(--faint); border-radius: 12px; }
       .fair ul { margin-top: 0.5rem; }
 
       @media (max-width: 40rem) {
@@ -159,13 +155,10 @@
     </script>
 </head>
 <body>
+    <!-- site:header -->
 
-    <main class="page page--sf">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <main id="content" class="page page--sf">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Social Fever</span>
@@ -329,5 +322,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

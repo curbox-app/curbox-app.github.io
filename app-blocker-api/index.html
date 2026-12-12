@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>App Blocker API for Android Developers · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Curbox&#x27;s local Android API lets approved apps start focus sessions, toggle blockers, read screen time and add custom unlock requirements. No server needed.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -51,7 +47,7 @@
       .toc a { display: block; padding: 0.35rem 0 0.35rem 0.9rem; color: var(--muted) !important; text-decoration: none !important; }
       .toc a:hover { color: var(--fg) !important; }
 
-      .doc h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); letter-spacing: -0.02em; line-height: 1.15; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+      .doc h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); letter-spacing: -0.01em; line-height: 1.15; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
       .doc h2:first-child { margin-top: 0; }
       .doc h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 1.75rem 0 0.6rem; }
       .doc p, .doc li { max-width: 44rem; }
@@ -64,7 +60,7 @@
         padding: 1rem 1.1rem;
         border: 1px solid var(--line);
         border-radius: 10px;
-        background: #0b0b0b;
+        background: var(--surface);
         overflow-x: auto;
         font-family: var(--font-mono);
         font-size: 0.78rem;
@@ -86,7 +82,7 @@
 
       .faq__item { border-bottom: 1px solid var(--line); max-width: 44rem; }
       .faq__item summary { cursor: pointer; padding: 0.95rem 0; font-weight: 500; }
-      .faq__item p { padding-bottom: 1rem; color: #cfcfcc; }
+      .faq__item p { padding-bottom: 1rem; color: var(--fg-soft); }
       .related { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; }
 
       @media (max-width: 52rem) {
@@ -240,12 +236,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--api">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--api">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · For developers</span>
@@ -427,6 +420,7 @@ val status = withContext(Dispatchers.IO) {
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Hide YouTube Recommendations on Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Remove the YouTube home feed and recommendations on Android while search, subscriptions and the video you came for keep working. Free and open source.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -55,19 +51,19 @@
         border: 1px solid var(--line);
         border-radius: 26px;
         padding: 0.9rem 0.8rem 0.6rem;
-        background: #070707;
+        background: var(--surface);
       }
       .mock__bar {
         display: flex; align-items: center; gap: 0.5rem;
         padding: 0.35rem 0.4rem 0.7rem;
         font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
       }
-      .mock__search { flex: 1; height: 1.4rem; border-radius: 999px; background: #161616; border: 1px solid var(--line); }
+      .mock__search { flex: 1; height: 1.4rem; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line); }
       .zone { position: relative; border-radius: 10px; margin-bottom: 0.6rem; }
-      .zone--hidden { background: repeating-linear-gradient(135deg, #111 0 8px, #0a0a0a 8px 16px); border: 1px dashed #3a3a3a; }
+      .zone--hidden { background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, var(--surface) 8px 16px); border: 1px dashed var(--line-strong); }
       .zone--kept { border: 1px solid var(--fg); }
-      .tile { height: 4.6rem; border-radius: 8px; background: #1b1b1b; margin: 0.5rem; }
-      .tile + .line { height: 0.45rem; width: 70%; background: #222; border-radius: 4px; margin: 0 0.5rem 0.6rem; }
+      .tile { height: 4.6rem; border-radius: 8px; background: var(--surface-3); margin: 0.5rem; }
+      .tile + .line { height: 0.45rem; width: 70%; background: var(--surface-3); border-radius: 4px; margin: 0 0.5rem 0.6rem; }
       .zone--hidden .tile, .zone--hidden .line { opacity: 0.18; }
       .mock__nav { display: flex; justify-content: space-around; padding: 0.5rem 0 0.2rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted); }
       .pin {
@@ -77,7 +73,7 @@
         background: var(--fg); color: var(--bg);
         font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
       }
-      .zone--hidden .pin { background: #000; color: var(--fg); border: 1px solid var(--fg); }
+      .zone--hidden .pin { background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
 
       .callouts { list-style: none; counter-reset: c; }
       .callouts li { position: relative; padding: 0 0 1.25rem 2.5rem; counter-increment: c; }
@@ -107,7 +103,7 @@
 
       /* Annotated script: code on the left, notes on the right. */
       .annot { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 1.5rem; }
-      .annot pre { margin: 0; padding: 1.1rem 1.2rem; background: #0b0b0b; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7; }
+      .annot pre { margin: 0; padding: 1.1rem 1.2rem; background: var(--surface); overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7; }
       .annot pre code { background: none; padding: 0; font-size: inherit; word-break: normal; white-space: pre; }
       .annot ol { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.4rem; font-size: 0.9rem; color: var(--muted); border-left: 1px solid var(--line); }
       .annot li + li { margin-top: 0.6rem; }
@@ -256,12 +252,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--yt">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--yt">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · UI Hider · YouTube</span>
@@ -411,5 +404,6 @@ if feed != null {
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

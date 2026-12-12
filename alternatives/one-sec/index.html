@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>one sec Alternative for Android, Free on Every App · Curbox</title>
     <meta name="description" content="one sec&#x27;s free tier covers one app. Curbox adds a pause, countdown, typed intent, and urge surfing to every app on Android, free and open source.">
     <link rel="canonical" href="https://curbox.app/alternatives/one-sec/">
@@ -25,12 +25,8 @@
     <meta name="twitter:description" content="one sec&#x27;s free tier covers one app. Curbox adds a pause, countdown, typed intent, and urge surfing to every app on Android, free and open source.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script type="application/ld+json">
@@ -180,9 +176,9 @@
       .phone {
         position: relative;
         height: 19rem;
-        border: 2px solid #2a2a2a;
+        border: 2px solid var(--line-strong);
         border-radius: 1.6rem;
-        background: #070707;
+        background: var(--surface);
         padding: 1.6rem 0.9rem 1rem;
         display: flex;
         flex-direction: column;
@@ -201,9 +197,9 @@
         height: 0.3rem;
         margin-left: -1.5rem;
         border-radius: 99px;
-        background: #222;
+        background: var(--surface-3);
       }
-      .phone--bright { background: #1b1b1b; }
+      .phone--bright { background: var(--surface-3); }
       .phone .big {
         font-family: var(--font-display);
         font-weight: 800;
@@ -222,7 +218,7 @@
       .field {
         width: 100%;
         padding: 0.45rem;
-        border: 1px solid #333;
+        border: 1px solid var(--line-strong);
         border-radius: 6px;
         font-family: var(--font-mono);
         font-size: 0.62rem;
@@ -237,12 +233,12 @@
         font-size: 0.6rem;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        border: 1px solid #333;
+        border: 1px solid var(--line-strong);
       }
       .b--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
       .b--ghost { color: var(--muted); }
       .feed { width: 100%; display: grid; gap: 0.35rem; }
-      .feed span { height: 3.2rem; border-radius: 6px; background: #161616; }
+      .feed span { height: 3.2rem; border-radius: 6px; background: var(--surface-3); }
       .frame figcaption {
         margin-top: 0.6rem;
         font-size: 0.82rem;
@@ -350,12 +346,9 @@
     </style>
 </head>
 <body>
-    <main class="page page--os">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--os">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · one sec</span>
@@ -585,5 +578,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

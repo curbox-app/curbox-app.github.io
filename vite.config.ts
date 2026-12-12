@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { siteChrome } from './plugins/site-chrome';
 
 // Search-intent guides and competitor alternative pages. Each lives in its
 // own directory as index.html so it is served at a clean /<slug>/ URL.
@@ -126,6 +127,8 @@ export default defineConfig({
   // on every build, silently dropping the AI-crawler rules and the /docs/
   // sitemap entry.
   base: '/',
+  // Injects the shared header, breadcrumbs and footer into every page.
+  plugins: [siteChrome()],
   server: {
     host: true, // expose on the LAN so you can open it on a real phone
     port: 5173,

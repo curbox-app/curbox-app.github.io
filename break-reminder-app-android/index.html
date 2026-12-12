@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Break Reminder App for Android That You Can&#x27;t Ignore</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Most break reminders are notifications you swipe away. Curbox pauses your apps for a few minutes so you actually drink water and stretch. Free, Android.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -41,8 +37,8 @@
       .vs__card { padding: 1.25rem; border-radius: 14px; border: 1px solid var(--line); }
       .vs__card--on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
       .vs__tag { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65; }
-      .vs__note { margin-top: 0.9rem; padding: 0.7rem 0.8rem; border-radius: 10px; font-size: 0.85rem; line-height: 1.4; background: #1b1b1b; }
-      .vs__card--on .vs__note { background: #000; color: var(--fg); text-align: center; padding: 1.4rem 0.8rem; }
+      .vs__note { margin-top: 0.9rem; padding: 0.7rem 0.8rem; border-radius: 10px; font-size: 0.85rem; line-height: 1.4; background: var(--surface-3); }
+      .vs__card--on .vs__note { background: var(--bg); color: var(--fg); text-align: center; padding: 1.4rem 0.8rem; }
       .vs__note small { display: block; margin-top: 0.4rem; opacity: 0.6; font-family: var(--font-mono); font-size: 0.68rem; }
       .vs__card p.vs__out { margin-top: 0.9rem; font-size: 0.92rem; }
       .vs__card--on a { color: var(--bg) !important; }
@@ -50,8 +46,8 @@
       .track { margin-top: 1.5rem; }
       .track__row { display: flex; height: 2.6rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
       .seg { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.66rem; white-space: nowrap; overflow: hidden; }
-      .seg--use { background: #2a2a2a; }
-      .seg--away { background: repeating-linear-gradient(45deg, #0b0b0b 0 6px, #161616 6px 12px); color: var(--muted); }
+      .seg--use { background: var(--line-strong); }
+      .seg--away { background: repeating-linear-gradient(45deg, var(--surface) 0 6px, var(--surface-3) 6px 12px); color: var(--muted); }
       .seg--break { background: var(--fg); color: var(--bg); font-weight: 700; }
       .track__meter { position: relative; height: 1.4rem; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); }
       .track__meter span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
@@ -65,7 +61,7 @@
       .spec__row { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: 1rem 1.1rem; }
       .spec__row + .spec__row { border-top: 1px solid var(--line); }
       .spec__k { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-      .spec__v { font-size: 0.94rem; color: #cfcfcc; }
+      .spec__v { font-size: 0.94rem; color: var(--fg-soft); }
 
       .kinds { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.9rem; }
       .kinds th, .kinds td { padding: 0.8rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -74,7 +70,7 @@
 
       .faq__item { border-top: 1px solid var(--line); padding: 1rem 0; }
       .faq__item summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-      .faq__item p { margin-top: 0.6rem; color: #cfcfcc; }
+      .faq__item p { margin-top: 0.6rem; color: var(--fg-soft); }
 
       .rel-line { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
       .rel-line a { padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; font-size: 0.9rem; text-decoration: none !important; }
@@ -217,12 +213,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--break">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--break">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Sip &amp; Stretch</span>
@@ -356,6 +349,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

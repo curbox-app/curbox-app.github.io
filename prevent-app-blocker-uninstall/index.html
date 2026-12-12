@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>App Blocker That Can&#x27;t Be Uninstalled on Impulse · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Stop yourself uninstalling your app blocker in a weak moment. How Curbox&#x27;s anti-uninstall works on Android, its limits, and how to turn it off.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -54,10 +50,10 @@
 
       /* Concentric layers: each layer is a box nested inside the previous one. */
       .layers { margin-top: 1.75rem; }
-      .layer { border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.1rem 1.1rem; background: #050505; }
-      .layer .layer { margin-top: 1rem; background: #0a0a0a; }
+      .layer { border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.1rem 1.1rem; background: var(--surface); }
+      .layer .layer { margin-top: 1rem; background: var(--surface); }
       .layer .layer .layer { background: #0f0f0f; }
-      .layer .layer .layer .layer { background: #141414; border-color: #3a3a3a; }
+      .layer .layer .layer .layer { background: var(--surface-2); border-color: var(--line-strong); }
       .layer__head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
       .layer__n { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .layer__name { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; line-height: 1.2; }
@@ -238,12 +234,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--lock">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--lock">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Anti-uninstall · Android</span>
@@ -356,5 +349,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

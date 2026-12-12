@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>How to Block Instagram Reels on Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Instagram has no off switch for Reels. Block them after a time or video limit on Android, without losing DMs or Stories.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script>
@@ -108,10 +104,10 @@
       .phone {
         width: min(12.5rem, 44vw);
         aspect-ratio: 9 / 19;
-        border: 2px solid #3a3a38;
+        border: 2px solid var(--line-strong);
         border-radius: 1.8rem;
         padding: 0.55rem;
-        background: #050505;
+        background: var(--surface);
         position: relative;
         flex-shrink: 0;
       }
@@ -123,7 +119,7 @@
         width: 2.6rem;
         height: 0.45rem;
         border-radius: 999px;
-        background: #222;
+        background: var(--surface-3);
         transform: translateX(-50%);
         z-index: 2;
       }
@@ -136,9 +132,9 @@
       /* Left phone: a reel with the live counter. */
       .screen--reel {
         background:
-          radial-gradient(circle at 30% 30%, #4a4a48 0, transparent 45%),
+          radial-gradient(circle at 30% 30%, var(--faint) 0, transparent 45%),
           radial-gradient(circle at 70% 75%, #2b2b29 0, transparent 50%),
-          #121212;
+          var(--surface-2);
       }
       .counter {
         position: absolute;
@@ -173,7 +169,7 @@
       .reel-caption span:last-child { width: 60%; }
       /* Right phone: the pause screen. */
       .screen--pause {
-        background: #000;
+        background: var(--bg);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -230,7 +226,7 @@
 
       /* Mode chooser. */
       .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-      .mode { padding: 1.4rem; border-radius: 16px; background: #0d0d0d; }
+      .mode { padding: 1.4rem; border-radius: 16px; background: var(--surface); }
       .mode h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.25rem; }
       .mode .best { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.75rem; }
       .mode p { font-size: 0.95rem; }
@@ -285,7 +281,7 @@
 
       .qa { margin-top: 1rem; }
       .qa h3 { font-family: var(--font-display); font-size: 1.08rem; margin-top: 1.5rem; }
-      .qa p { margin-top: 0.4rem; color: #d6d6d3; }
+      .qa p { margin-top: 0.4rem; color: var(--fg-soft); }
 
       .related ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.5rem; }
       a.btn {
@@ -308,12 +304,9 @@
     </script>
 </head>
 <body>
-    <main class="page reels-page">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page reels-page">
+        <!-- site:breadcrumbs -->
 
         <div class="hero">
             <header>
@@ -470,5 +463,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

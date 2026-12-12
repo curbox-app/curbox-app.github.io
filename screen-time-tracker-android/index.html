@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Screen Time Tracker for Android, No Ads · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Track screen time on Android per app and per website, see a weekly chart and heatmap, and export CSV. Free, open source, no ads, and no internet access.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -53,16 +49,16 @@
         border: 1px solid var(--line);
         border-radius: 28px;
         padding: 1.25rem 1rem 1.5rem;
-        background: #070707;
+        background: var(--surface);
         font-size: 0.8rem;
       }
-      .mock__bar { width: 32%; height: 4px; margin: 0 auto 1.1rem; border-radius: 4px; background: #222; }
+      .mock__bar { width: 32%; height: 4px; margin: 0 auto 1.1rem; border-radius: 4px; background: var(--surface-3); }
       .mock__tabs { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 1rem; }
       .mock__tabs b { color: var(--fg); }
       .mock__total { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; color: var(--muted); }
       .mock__big { font-family: var(--font-display); font-weight: 800; font-size: 2.3rem; line-height: 1; margin: 0.2rem 0 1rem; }
       .bars { display: flex; align-items: flex-end; gap: 6px; height: 72px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-      .bars span { flex: 1; background: #2a2a2a; border-radius: 3px 3px 0 0; }
+      .bars span { flex: 1; background: var(--line-strong); border-radius: 3px 3px 0 0; }
       .bars span.on { background: var(--fg); }
       .days { display: flex; gap: 6px; margin-top: 4px; font-family: var(--font-mono); font-size: 0.55rem; color: var(--muted); }
       .days span { flex: 1; text-align: center; }
@@ -83,7 +79,7 @@
       .legend-list > li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
       .legend-list > li:first-child { border-top: 0; padding-top: 0; }
       .legend-list h3 { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; margin-bottom: 0.4rem; }
-      .legend-list p { color: #cfcfcc; }
+      .legend-list p { color: var(--fg-soft); }
       .legend-list .how { display: block; margin-top: 0.45rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 
       .page--track .section { max-width: var(--measure); }
@@ -112,7 +108,7 @@
       .faq__item summary::-webkit-details-marker { display: none; }
       .faq__item summary::after { content: '+'; float: right; font-family: var(--font-mono); color: var(--muted); }
       .faq__item[open] summary::after { content: '−'; }
-      .faq__item p { margin-top: 0.6rem; color: #cfcfcc; }
+      .faq__item p { margin-top: 0.6rem; color: var(--fg-soft); }
 
       .related { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin-top: 0.5rem; }
       .related li { padding: 0 !important; margin: 0 !important; }
@@ -255,12 +251,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--track">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--track">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Usage tracking</span>
@@ -416,6 +409,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

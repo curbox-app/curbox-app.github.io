@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Donate · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Keep Curbox open and independent. Donate via Patreon, GitHub Sponsors, PayPal, UPI, or crypto.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
     <link rel="stylesheet" href="/src/donate.css">
 
@@ -47,11 +43,9 @@
     </script>
 </head>
 <body>
-    <main class="donate">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/">← Home</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="donate">
+        <!-- site:breadcrumbs -->
 
         <header>
             <!-- The figure-8 loop from the home page, split in two: broken. -->
@@ -129,5 +123,6 @@
         <!-- Autonomy. Saying giving is optional is honest, and it disarms. -->
         <p class="coda">Can't spare it right now? That's genuinely fine. Use Curbox, hand it to one person who needs it, and <a href="https://github.com/curbox-app/curbox-android" target="_blank" rel="noopener noreferrer">star it on GitHub</a>. That keeps it alive too.</p>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

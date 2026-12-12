@@ -8,9 +8,9 @@
       its fonts, and blocks every request it could send data with. That is also why this page,
       unlike the rest of the site, has no analytics. Keep it that way.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
     <meta name="referrer" content="no-referrer">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Friend unlock: make an unlock phrase · Curbox</title>
     <meta
       name="description"
@@ -35,12 +35,8 @@
     <meta name="twitter:description" content="A friend uses Curbox and wants you to decide when they get into their blocked apps. Make them a 4 word unlock phrase.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -52,7 +48,6 @@
 
       /* A tool first, so the header is shorter than on reading pages. */
       .page--friend { padding-top: clamp(2rem, 6vh, 4rem); }
-      .page--friend .page__nav { margin-bottom: clamp(2.5rem, 8vh, 4rem); }
       .page--friend .page__title { font-size: clamp(2.6rem, 1.6rem + 5vw, 4.25rem); }
       .page--friend .lead { max-width: 33rem; }
 
@@ -115,7 +110,7 @@
         font-weight: 700;
         font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
         line-height: 1.1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
         overflow-wrap: anywhere;
         outline: none;
       }
@@ -132,7 +127,7 @@
         padding: 0.85rem 1rem;
         border: 1px solid var(--line);
         border-radius: 12px;
-        background: #0b0b0b;
+        background: var(--surface);
         color: var(--fg);
         font: 400 1rem/1.4 var(--font-body); /* 16px, so phones do not zoom in */
         transition: border-color 0.2s ease;
@@ -286,7 +281,7 @@
         font-weight: 800;
         font-size: clamp(1.75rem, 1.1rem + 3.6vw, 2.75rem);
         line-height: 1.1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
       }
       .ticket__info { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(0, 0, 0, 0.3); font-size: 0.93rem; }
       .ticket .btn { border-color: rgba(0, 0, 0, 0.22); color: var(--bg); }
@@ -330,7 +325,7 @@
         font-weight: 800;
         font-size: clamp(2rem, 1.3rem + 3.2vw, 3.1rem);
         line-height: 1.02;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.01em;
         margin-bottom: 1.25rem;
       }
       .pitch__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.6rem 2rem; margin-top: 2.25rem; }
@@ -430,12 +425,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--friend">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="#curbox">What is Curbox?</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--friend">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Friend unlock</span>
@@ -651,6 +643,7 @@
 
         <p class="foot"><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>
     </main>
+    <!-- site:footer -->
     <script type="module" src="/friend-unlock/page.js"></script>
 </body>
 </html>

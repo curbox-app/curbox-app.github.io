@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Grayscale for Specific Apps on Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Turn Instagram, YouTube or TikTok black and white while the rest of your phone stays in color. Built-in Android options compared, plus per-app setup.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script>
@@ -123,11 +119,11 @@
       .page--gray { max-width: 46rem; }
       .hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 2.5rem 0 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
       .hero-split div { padding: 1.25rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; min-height: 6rem; display: flex; align-items: flex-end; }
-      .hero-split .c { background: linear-gradient(135deg, #ff5f6d, #ffc371 45%, #43e97b 75%, #38bdf8); color: #000; }
-      .hero-split .g { background: linear-gradient(135deg, #ff5f6d, #ffc371 45%, #43e97b 75%, #38bdf8); filter: grayscale(1); color: #000; }
+      .hero-split .c { background: linear-gradient(135deg, #ff5f6d, #ffc371 45%, #43e97b 75%, #38bdf8); color: var(--accent-ink); }
+      .hero-split .g { background: linear-gradient(135deg, #ff5f6d, #ffc371 45%, #43e97b 75%, #38bdf8); filter: grayscale(1); color: var(--accent-ink); }
 
       /* Interactive demo: a mock home screen. */
-      .demo { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: #0a0a0a; }
+      .demo { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
       .demo__bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
       .demo__bar input { position: absolute; opacity: 0; pointer-events: none; }
       .demo__bar label { cursor: pointer; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 0.75rem; }
@@ -135,7 +131,7 @@
       #m-all:checked ~ .demo__bar label[for="m-all"],
       #m-some:checked ~ .demo__bar label[for="m-some"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
       .demo > input { position: absolute; opacity: 0; pointer-events: none; }
-      .phone { max-width: 20rem; margin: 0 auto; padding: 1.25rem 1rem 1.5rem; border: 2px solid #2a2a2a; border-radius: 28px; background: #000; transition: filter 0.4s ease; }
+      .phone { max-width: 20rem; margin: 0 auto; padding: 1.25rem 1rem 1.5rem; border: 2px solid var(--line-strong); border-radius: 28px; background: var(--bg); transition: filter 0.4s ease; }
       .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem 0.6rem; }
       .tile { text-align: center; font-size: 0.62rem; color: var(--muted); transition: filter 0.4s ease; }
       .tile i { display: block; aspect-ratio: 1; border-radius: 22%; margin-bottom: 0.3rem; }
@@ -147,7 +143,7 @@
       .t6 i { background: #fbbc04; }
       .t7 i { background: #1877f2; }
       .t8 i { background: #9b59b6; }
-      .tile.dist::after { content: 'limited'; display: block; font-family: var(--font-mono); font-size: 0.5rem; color: #666; }
+      .tile.dist::after { content: 'limited'; display: block; font-family: var(--font-mono); font-size: 0.5rem; color: var(--faint); }
       #m-all:checked ~ .phone { filter: grayscale(1); }
       #m-some:checked ~ .phone .tile.dist { filter: grayscale(1); }
       .demo__caption { margin-top: 1rem; text-align: center; font-size: 0.88rem; color: var(--muted); }
@@ -174,7 +170,7 @@
       .steps p + p { margin-top: 0.5rem; }
       .phase { margin-top: 2.25rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
       .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-      .tips p { padding: 1rem; background: #0d0d0d; border-radius: 8px; font-size: 0.92rem; color: var(--muted); }
+      .tips p { padding: 1rem; background: var(--surface); border-radius: 8px; font-size: 0.92rem; color: var(--muted); }
       .tips b { color: var(--fg); display: block; margin-bottom: 0.2rem; }
       .faq { margin-top: 3.5rem; }
 
@@ -196,12 +192,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--gray">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--gray">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Tutorial · About 10 minutes</span>
@@ -387,5 +380,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Opal Alternative for Android: Free and Open Source</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Looking for an Opal alternative on Android? Rebuild your Opal rules, Hard Mode and Allow Only setup in Curbox, a free, open source app blocker.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -79,7 +75,7 @@
       .cost__row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; align-items: center; margin-top: 1.1rem; }
       .cost__label { font-size: 0.9rem; line-height: 1.3; }
       .cost__label small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.68rem; }
-      .cost__track { position: relative; height: 1.9rem; background: #0b0b0b; border-radius: 6px; overflow: hidden; }
+      .cost__track { position: relative; height: 1.9rem; background: var(--surface); border-radius: 6px; overflow: hidden; }
       .cost__bar { position: absolute; inset: 0 auto 0 0; background: var(--fg); border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; }
       .cost__bar span { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--bg); white-space: nowrap; }
       .cost__bar--zero { background: transparent; border: 1px dashed var(--muted); width: 0.4rem; }
@@ -88,7 +84,7 @@
 
       .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
       .rule { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-      .rule__top { padding: 1rem 1.1rem; background: #0e0e0e; border-bottom: 1px solid var(--line); }
+      .rule__top { padding: 1rem 1.1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
       .rule__tag { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .rule__name { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin-top: 0.2rem; }
       .rule__body { padding: 1rem 1.1rem 1.2rem; font-size: 0.93rem; }
@@ -100,7 +96,7 @@
       .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.25rem; }
       .split h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.5rem; }
       .split p { font-size: 0.95rem; }
-      .stay { margin-top: 1.25rem; padding: 1.25rem 1.3rem; border-left: 3px solid var(--fg); background: #0b0b0b; max-width: var(--measure); }
+      .stay { margin-top: 1.25rem; padding: 1.25rem 1.3rem; border-left: 3px solid var(--fg); background: var(--surface); max-width: var(--measure); }
       .stay ul { margin-top: 0.4rem; }
 
       @media (max-width: 40rem) {
@@ -242,12 +238,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--opal">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--opal">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Opal</span>
@@ -444,5 +437,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

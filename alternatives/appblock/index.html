@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>AppBlock Alternative Without Free-Plan Limits · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="An AppBlock alternative for Android with no schedule caps or premium wall. A checklist to move Quick Block, schedules and Strict Mode to Curbox.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -54,7 +50,7 @@
         font-family: var(--font-display);
         font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
         line-height: 1;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.01em;
       }
       .ab-fact span { display: block; margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
 
@@ -97,7 +93,7 @@
         font-weight: 800;
         font-size: 3rem;
         line-height: 1;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.01em;
         text-align: center;
         color: var(--fg);
       }
@@ -314,12 +310,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--ab">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--ab">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · AppBlock</span>
@@ -531,5 +524,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Stay Focused Alternative: Open Source, Offline · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Looking for a Stay Focused alternative on Android? See how each Stay Focused setup maps to Curbox, an open-source blocker with no ads and no internet access.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -75,7 +71,7 @@
         gap: 1rem;
         align-items: baseline;
         padding: 1.1rem 1.35rem;
-        background: #0d0d0d;
+        background: var(--surface);
         border-bottom: 1px solid var(--line);
       }
       .scenario__num {
@@ -138,7 +134,7 @@
         margin-top: 1.25rem;
         padding: 1.35rem 1.5rem;
         border-left: 3px solid var(--fg);
-        background: #0b0b0b;
+        background: var(--surface);
         max-width: var(--measure);
       }
 
@@ -291,12 +287,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--sf">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--sf">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Stay Focused</span>
@@ -565,5 +558,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

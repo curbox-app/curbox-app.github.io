@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Open Source App Blockers for Android (2026) · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Seven real open-source app blockers for Android with licenses, internet access and what each does best, plus how to verify an app is truly open source.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script>
@@ -134,9 +130,9 @@
       .picker td:last-child a { font-family: var(--font-display); font-weight: 700; }
 
       .specimens { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-      .specimen { position: relative; padding: 1.4rem 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(180deg, #0c0c0c, #000); display: flex; flex-direction: column; }
+      .specimen { position: relative; padding: 1.4rem 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(180deg, var(--surface), var(--bg)); display: flex; flex-direction: column; }
       .specimen__no { position: absolute; top: 1rem; right: 1.1rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
-      .specimen h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; }
+      .specimen h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.01em; }
       .specimen .pkg { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); word-break: break-all; }
       .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.85rem 0; }
       .tag { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.45rem; border-radius: 3px; background: rgba(255,255,255,0.08); }
@@ -155,12 +151,12 @@
 
       .ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
       .ledger > div { padding: 1.25rem; border-radius: 10px; }
-      .ledger .yes { background: #f5f5f3; color: #000; }
+      .ledger .yes { background: var(--fg); color: var(--accent-ink); }
       .ledger .no { border: 1px solid var(--line); }
       .ledger h3 { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
       .ledger ul { list-style: none; }
       .ledger li { padding: 0.45rem 0; border-top: 1px solid rgba(128,128,128,0.25); font-size: 0.95rem; }
-      .ledger .yes a { color: #000 !important; }
+      .ledger .yes a { color: var(--accent-ink) !important; }
       @media (max-width: 44rem) { .ledger { grid-template-columns: 1fr; } }
       .sources { font-size: 0.85rem; color: var(--muted); }
       .sources li { margin-top: 0.4rem; }
@@ -184,12 +180,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--field">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--field">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Field guide · FOSS blockers</span>
@@ -387,5 +380,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

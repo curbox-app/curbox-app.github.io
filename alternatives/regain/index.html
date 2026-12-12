@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Regain App Alternative: Free Study Blocker · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Looking for a Regain app alternative? Compare Strict Mode, Study Mode and Pomodoro with Curbox, a free open source blocker with no subscription or account.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -42,13 +38,13 @@
       .page--rg .section > p, .page--rg .narrow { max-width: var(--measure); }
 
       .receipts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; align-items: start; }
-      .receipt { position: relative; padding: 1.3rem 1.2rem 1.6rem; background: #f2f1ec; color: #111; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; border-radius: 4px 4px 0 0; }
-      .receipt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: linear-gradient(-45deg, transparent 6px, #f2f1ec 0) 0 0 / 12px 12px, linear-gradient(45deg, transparent 6px, #f2f1ec 0) 0 0 / 12px 12px; }
+      .receipt { position: relative; padding: 1.3rem 1.2rem 1.6rem; background: var(--fg); color: var(--surface-2); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; border-radius: 4px 4px 0 0; }
+      .receipt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: linear-gradient(-45deg, transparent 6px, var(--fg) 0) 0 0 / 12px 12px, linear-gradient(45deg, transparent 6px, var(--fg) 0) 0 0 / 12px 12px; }
       .receipt h3 { font-family: var(--font-display); font-size: 1.15rem; text-align: center; margin-bottom: 0.2rem; }
-      .receipt .r-sub { text-align: center; color: #666; margin-bottom: 0.9rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
-      .receipt .line { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.22rem 0; border-bottom: 1px dotted #bbb; }
+      .receipt .r-sub { text-align: center; color: var(--faint); margin-bottom: 0.9rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .receipt .line { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.22rem 0; border-bottom: 1px dotted var(--fg-soft); }
       .receipt .line span:last-child { text-align: right; white-space: nowrap; }
-      .receipt .total { display: flex; justify-content: space-between; margin-top: 0.8rem; padding-top: 0.5rem; border-top: 2px solid #111; font-weight: 700; font-size: 0.85rem; }
+      .receipt .total { display: flex; justify-content: space-between; margin-top: 0.8rem; padding-top: 0.5rem; border-top: 2px solid var(--surface-2); font-weight: 700; font-size: 0.85rem; }
       .receipt--curbox { background: var(--fg); }
       .receipt--curbox::after { background: linear-gradient(-45deg, transparent 6px, var(--fg) 0) 0 0 / 12px 12px, linear-gradient(45deg, transparent 6px, var(--fg) 0) 0 0 / 12px 12px; }
       .receipt-note { margin-top: 1.6rem; font-size: 0.85rem; color: var(--muted); max-width: var(--measure); }
@@ -107,12 +103,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--rg">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--rg">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Regain</span>
@@ -285,6 +278,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Freedom App Alternative for Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="A Freedom app alternative for Android: what Freedom does well across devices, what Curbox does differently on the phone, and how to move your setup over.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -84,7 +80,7 @@
 
       .philo { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
       .philo > div { padding: 1.4rem 1.3rem; }
-      .philo > div + div { border-left: 1px solid var(--line); background: #0b0b0b; }
+      .philo > div + div { border-left: 1px solid var(--line); background: var(--surface); }
       .philo h3 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; margin-bottom: 0.25rem; }
       .philo .who { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; display: block; }
       .philo p { font-size: 0.94rem; }
@@ -238,12 +234,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--freedom">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--freedom">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Freedom</span>
@@ -429,5 +422,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

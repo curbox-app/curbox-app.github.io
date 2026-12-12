@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Unpluq Alternative: Tag Unlock, No Subscription · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Want an Unpluq alternative? Curbox lets any writable NFC tag or an existing barcode act as the key to your blocked apps, with no account or subscription.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -43,7 +39,7 @@
 
       .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.75rem; }
       .key { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-      .key__art { height: 9rem; display: grid; place-items: center; background: #0d0d0d; border-bottom: 1px solid var(--line); }
+      .key__art { height: 9rem; display: grid; place-items: center; background: var(--surface); border-bottom: 1px solid var(--line); }
       .key__body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
       .key__label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .key h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.15; }
@@ -51,9 +47,9 @@
       .key dt { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
       .key dd { font-size: 0.9rem; }
 
-      .fob { width: 4.6rem; height: 6.2rem; border-radius: 1.6rem; background: #1c1c1c; border: 2px solid #3a3a3a; position: relative; }
-      .fob::before { content: ''; position: absolute; top: 0.55rem; left: 50%; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-radius: 50%; border: 2px solid #555; }
-      .fob::after { content: ''; position: absolute; inset: 2rem 1.1rem 1.1rem; border-radius: 0.8rem; border: 1px dashed #555; }
+      .fob { width: 4.6rem; height: 6.2rem; border-radius: 1.6rem; background: var(--surface-3); border: 2px solid var(--line-strong); position: relative; }
+      .fob::before { content: ''; position: absolute; top: 0.55rem; left: 50%; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-radius: 50%; border: 2px solid var(--faint); }
+      .fob::after { content: ''; position: absolute; inset: 2rem 1.1rem 1.1rem; border-radius: 0.8rem; border: 1px dashed var(--faint); }
       .sticker { width: 5.2rem; height: 5.2rem; border-radius: 50%; background: #eee; display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(255,255,255,0.05), 0 0 0 16px rgba(255,255,255,0.03); }
       .sticker span { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid #999; }
       .barcode { display: flex; gap: 3px; height: 4.2rem; align-items: stretch; }
@@ -66,7 +62,7 @@
       .compare tbody th { font-family: var(--font-display); font-weight: 700; width: 28%; }
 
       .walk { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-      .walk div { padding: 1rem; border-radius: 12px; background: #0e0e0e; border: 1px solid var(--line); }
+      .walk div { padding: 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
       .walk b { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.35rem; }
       .walk p { font-size: 0.9rem; }
 
@@ -122,13 +118,10 @@
     </script>
 </head>
 <body>
+    <!-- site:header -->
 
-    <main class="page page--uq">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <main id="content" class="page page--uq">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Unpluq</span>
@@ -302,5 +295,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

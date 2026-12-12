@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>How to Batch Notifications on Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Android has no built-in notification digest. Compare DND, snoozing, cooldown and channels, then set up scheduled delivery a few times a day for free.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script>
@@ -125,7 +121,7 @@
       .narrow { max-width: var(--measure); }
 
       /* 24-hour timeline. Positions are % of the day. */
-      .day { margin-top: 3rem; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 14px; background: #070707; }
+      .day { margin-top: 3rem; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
       .day__legend { display: flex; flex-wrap: wrap; gap: 1.25rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 1.25rem; }
       .day__legend span::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: -0.05rem; background: var(--fg); }
       .day__legend .l-held::before { background: transparent; border: 1px dashed var(--muted); }
@@ -136,7 +132,7 @@
       .track { position: relative; height: 4.25rem; margin: 0.6rem 0 1.5rem; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 24 - 1px), rgba(255,255,255,0.05) calc(100% / 24 - 1px), rgba(255,255,255,0.05) calc(100% / 24)); }
       .n { position: absolute; bottom: 0.4rem; width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--fg); }
       .n::after { content: ''; position: absolute; left: 50%; bottom: 0.55rem; width: 1px; height: 1.6rem; background: rgba(255,255,255,0.25); }
-      .n--held { background: transparent; border: 1px dashed #666; }
+      .n--held { background: transparent; border: 1px dashed var(--faint); }
       .n--held::after { display: none; }
       .n--call { width: 0.8rem; height: 0.8rem; margin-left: -0.4rem; background: transparent; border: 2px solid var(--fg); }
       .drop { position: absolute; bottom: 0; width: 2px; height: 100%; margin-left: -1px; background: var(--fg); }
@@ -144,7 +140,7 @@
       .axis { position: relative; height: 1.2rem; font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); }
       .axis span { position: absolute; transform: translateX(-50%); }
       .day__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
-      .day__stats div { padding: 0.8rem; border-radius: 8px; background: #111; }
+      .day__stats div { padding: 0.8rem; border-radius: 8px; background: var(--surface-2); }
       .day__stats b { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1; }
       .day__stats span { font-size: 0.78rem; color: var(--muted); }
       @media (max-width: 34rem) { .drop b { font-size: 0.56rem; } .drop:nth-of-type(1) b { left: auto; right: 0.35rem; } .axis span:nth-child(even) { display: none; } }
@@ -155,7 +151,7 @@
       .opts tbody th { font-family: var(--font-display); white-space: nowrap; }
       .opts td.v { font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
       .opts .path { display: block; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
-      .opts tr.us th, .opts tr.us td { background: #121212; }
+      .opts tr.us th, .opts tr.us td { background: var(--surface-2); }
       @media (max-width: 40rem) {
         .opts thead { display: none; }
         .opts, .opts tbody, .opts tr, .opts th, .opts td { display: block; width: 100%; }
@@ -175,7 +171,7 @@
       @media (max-width: 44rem) { .setup { grid-template-columns: 1fr; } }
 
       .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-      .recipe { padding: 1.1rem; border-radius: 10px; background: #0d0d0d; }
+      .recipe { padding: 1.1rem; border-radius: 10px; background: var(--surface); }
       .recipe h3 { font-family: var(--font-display); font-size: 1.05rem; }
       .recipe .times { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.6rem 0; }
       .recipe .times span { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.15rem 0.45rem; border: 1px solid var(--line); border-radius: 3px; }
@@ -200,12 +196,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--notif">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--notif">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Guide · Notifications</span>
@@ -401,5 +394,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

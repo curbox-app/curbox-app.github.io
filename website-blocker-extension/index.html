@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Website Blocker Extension for Chrome &amp; Firefox · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Curbox is a free, open source website blocker extension for Chrome, Firefox, Brave and Edge. Block sites or just YouTube Shorts, set limits, and focus.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -44,23 +40,23 @@
       /* Browser window mock. */
       .browser {
         margin-top: 2.5rem;
-        border: 1px solid #2a2a2a;
+        border: 1px solid var(--line-strong);
         border-radius: 12px;
         overflow: hidden;
-        background: #0c0c0c;
+        background: var(--surface);
       }
-      .browser__chrome { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; background: #161616; border-bottom: 1px solid #2a2a2a; }
+      .browser__chrome { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; background: var(--surface-3); border-bottom: 1px solid var(--line-strong); }
       .browser__dots { display: flex; gap: 0.35rem; }
-      .browser__dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #3a3a3a; }
-      .browser__url { flex: 1; min-width: 0; padding: 0.35rem 0.75rem; border-radius: 999px; background: #000; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .browser__dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--line-strong); }
+      .browser__url { flex: 1; min-width: 0; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--bg); font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .browser__url b { color: var(--fg); font-weight: 400; }
       .browser__body { display: grid; place-items: center; padding: 3rem 1.25rem; text-align: center; }
-      .browser__body h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 2vw, 2rem); letter-spacing: -0.02em; }
+      .browser__body h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 2vw, 2rem); letter-spacing: -0.01em; }
       .browser__body p { margin-top: 0.6rem; max-width: 26rem; font-size: 0.92rem; color: var(--muted); }
       .browser__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
       .browser__btns span { padding: 0.55rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; }
       .browser__btns span.solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-      .browser__cap { padding: 0.6rem 0.9rem; border-top: 1px solid #2a2a2a; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); text-align: right; }
+      .browser__cap { padding: 0.6rem 0.9rem; border-top: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); text-align: right; }
 
       /* Install chooser. */
       .install { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
@@ -72,7 +68,7 @@
         text-decoration: none !important;
         transition: border-color 0.2s ease, background 0.2s ease;
       }
-      .install a.store:hover { border-color: var(--fg); background: #0b0b0b; }
+      .install a.store:hover { border-color: var(--fg); background: var(--surface); }
       .store__name { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; }
       .store__for { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
       .store__go { display: block; margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -93,8 +89,8 @@
         max-width: 30rem;
         margin-top: 1.25rem;
         padding: 1.25rem 1.25rem 1rem;
-        background: #f5f5f3;
-        color: #111;
+        background: var(--fg);
+        color: var(--surface-2);
         font-family: var(--font-mono);
         font-size: 0.78rem;
         line-height: 1.5;
@@ -106,10 +102,10 @@
       .receipt h3 { text-align: center; font-size: 0.8rem; letter-spacing: 0.14em; margin-bottom: 0.8rem; }
       .receipt .line { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0; border-top: 1px dashed #b5b5b2; }
       .receipt .line b { font-weight: 700; word-break: break-word; }
-      .receipt .total { margin-top: 0.4rem; padding-top: 0.6rem; border-top: 2px solid #111; text-align: center; font-weight: 700; }
+      .receipt .total { margin-top: 0.4rem; padding-top: 0.6rem; border-top: 2px solid var(--surface-2); text-align: center; font-weight: 700; }
 
       .faq__dl dt { margin-top: 1.3rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-      .faq__dl dd { margin-top: 0.35rem; color: #cfcfcc; }
+      .faq__dl dd { margin-top: 0.35rem; color: var(--fg-soft); }
       .src { margin-top: 1rem; font-size: 0.82rem; color: var(--muted); }
       .related { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; }
 
@@ -266,12 +262,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--ext">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--ext">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Browser extension</span>
@@ -404,6 +397,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

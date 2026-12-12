@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>How to Set Up Curbox Commitment Lock (Tamper Protection) · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="The free anti-uninstall app behind Curbox tamper protection. Once locked, Curbox can't be uninstalled or switched off until you unlock it.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -70,7 +66,7 @@
       /* Locked versus still possible, side by side. */
       .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; margin-top: 1.25rem; }
       .split__col { border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
-      .split__col--on { background: rgba(255, 255, 255, 0.04); border-color: #3a3a3a; }
+      .split__col--on { background: rgba(255, 255, 255, 0.04); border-color: var(--line-strong); }
       .split__head { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .page--cl .split ul { margin-top: 0.35rem; }
       .page--cl .split li { font-size: 0.95rem; margin-top: 0.5rem; }
@@ -100,7 +96,7 @@
 
       /* The adb command, with a copy button. */
       .cmd { position: relative; margin-top: 0.6rem; }
-      .cmd pre { margin: 0; padding: 0.85rem 0.9rem 2.6rem; border-radius: 10px; background: #0d0d0d; border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55; color: var(--fg); white-space: pre-wrap; word-break: break-all; }
+      .cmd pre { margin: 0; padding: 0.85rem 0.9rem 2.6rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55; color: var(--fg); white-space: pre-wrap; word-break: break-all; }
       .cmd button { position: absolute; right: 0.5rem; bottom: 0.5rem; font: 700 0.66rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
       .cmd button:hover { border-color: var(--fg); }
 
@@ -258,12 +254,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--cl">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="#download">Get it</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--cl">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Commitment Lock · Tamper protection · Android</span>
@@ -517,6 +510,7 @@
             <p class="dl-cta__note">It needs Curbox. <a href="/download.html">Download Curbox</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
     <script>
       document.querySelectorAll('[data-copy]').forEach(function (button) {

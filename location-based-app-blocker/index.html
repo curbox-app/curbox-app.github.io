@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Location-Based App Blocker for Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Block apps based on location on Android: only unlock Instagram at home, or never at the library. How Curbox&#x27;s open source Location Blocker add-on works.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -62,7 +58,7 @@
         margin-top: 1.25rem;
         padding: 1rem 1.1rem;
         border-radius: 10px;
-        background: #0a0a0a;
+        background: var(--surface);
         border: 1px solid var(--line);
         font-family: var(--font-mono);
         font-size: 0.78rem;
@@ -72,7 +68,7 @@
       .log div { white-space: pre-wrap; }
       .log .t { color: var(--muted); }
       .log .ok { color: var(--fg); font-weight: 700; }
-      .log .no { color: #9a9a97; text-decoration: line-through; }
+      .log .no { color: var(--muted); text-decoration: line-through; }
 
       .pairs { margin-top: 1.25rem; }
       .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 0.75rem; }
@@ -91,7 +87,7 @@
       .faq__item summary::-webkit-details-marker { display: none; }
       .faq__item summary::after { content: '+'; float: right; font-family: var(--font-mono); color: var(--muted); }
       .faq__item[open] summary::after { content: '-'; }
-      .faq__item p { padding-bottom: 1rem; color: #cfcfcc; }
+      .faq__item p { padding-bottom: 1rem; color: var(--fg-soft); }
       .src { margin-top: 1rem; font-size: 0.82rem; color: var(--muted); }
       .related { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; }
 
@@ -244,12 +240,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--loc">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--loc">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Location add-on</span>
@@ -366,6 +359,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

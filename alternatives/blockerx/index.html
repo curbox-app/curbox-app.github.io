@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>BlockerX Alternative: An Honest Fit Guide · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Thinking about a BlockerX alternative? See what Curbox can and cannot block, how the privacy differs, and a setup that holds up when urges hit on Android.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -57,7 +53,7 @@
         color: var(--muted);
         margin-bottom: 0.5rem;
       }
-      .scope__is { background: #0d0d0d; }
+      .scope__is { background: var(--surface); }
       .scope ul { margin-top: 0 !important; }
       .scope li { font-size: 0.93rem; }
 
@@ -87,7 +83,7 @@
         padding: 0.2rem 0.5rem; border-radius: 4px; align-self: start; margin-top: 0.15rem; white-space: nowrap;
       }
       .fit__a .y { background: var(--fg); color: var(--bg); }
-      .fit__a .n { border: 1px solid #555; color: var(--muted); }
+      .fit__a .n { border: 1px solid var(--faint); color: var(--muted); }
 
       .flow { margin-top: 1.25rem; display: grid; gap: 1rem; }
       .flow__row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: start; }
@@ -112,7 +108,7 @@
         display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg);
       }
 
-      .care { margin-top: 1rem; padding: 1.1rem 1.3rem; border-left: 3px solid var(--fg); background: #0b0b0b; }
+      .care { margin-top: 1rem; padding: 1.1rem 1.3rem; border-left: 3px solid var(--fg); background: var(--surface); }
 
       @media (max-width: 40rem) {
         .scope { grid-template-columns: 1fr; }
@@ -157,13 +153,10 @@
     </script>
 </head>
 <body>
+    <!-- site:header -->
 
-    <main class="page page--bx">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <main id="content" class="page page--bx">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · BlockerX</span>
@@ -349,5 +342,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

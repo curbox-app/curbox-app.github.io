@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>App Blocker with QR Code Unlock for Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Scan a QR code or barcode to unlock blocked apps on Android. Put the code in another room so every unlock takes a walk. Free and open source.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -41,7 +37,7 @@
       .qr-hero { display: grid; grid-template-columns: 1fr 13rem; gap: 2.5rem; align-items: end; }
       .qr-glyph {
         aspect-ratio: 1; border: 1px solid var(--line); border-radius: 14px; padding: 1rem;
-        display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: #0b0b0b;
+        display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: var(--surface);
       }
       .qr-glyph i { background: var(--fg); border-radius: 2px; }
       .qr-glyph i.o { background: transparent; }
@@ -56,9 +52,9 @@
       .room h3 { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .room p { font-size: 0.88rem; margin-top: 0.5rem; }
       .room .score { position: absolute; right: 0.8rem; top: 0.8rem; font-family: var(--font-mono); font-size: 0.7rem; }
-      .room--you { background: #141414; }
+      .room--you { background: var(--surface-2); }
       .room--you h3 { color: var(--fg); }
-      .room--good { background: repeating-linear-gradient(135deg, #0b0b0b 0 10px, #101010 10px 20px); }
+      .room--good { background: repeating-linear-gradient(135deg, var(--surface) 0 10px, #101010 10px 20px); }
       .room--wide { grid-column: span 2; }
       .plan-key { margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 
@@ -230,12 +226,9 @@
     </script>
 </head>
 <body>
-    <main class="page">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page">
+        <!-- site:breadcrumbs -->
 
         <header class="qr-hero">
             <div>
@@ -374,5 +367,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

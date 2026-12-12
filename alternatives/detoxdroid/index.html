@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>DetoxDroid Alternative: Open Source vs Open Source · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Comparing DetoxDroid alternatives? DetoxDroid and Curbox are both GPL v3 and offline. See what each does best, where they overlap, and which fits you.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -42,9 +38,9 @@
 
       /* Manifest cards: two terminal-like panels. */
       .manifests { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
-      .mf { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-family: var(--font-mono); font-size: 0.8rem; background: #060606; }
+      .mf { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-family: var(--font-mono); font-size: 0.8rem; background: var(--surface); }
       .mf__bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.7rem; }
-      .mf__bar i { width: 8px; height: 8px; border-radius: 50%; background: #2a2a2a; display: inline-block; }
+      .mf__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: inline-block; }
       .mf__bar b { margin-left: 0.4rem; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .mf dl { padding: 0.9rem 1rem; display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.45rem 0.8rem; }
       .mf dt { color: var(--muted); }
@@ -54,7 +50,7 @@
       .venn { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 0; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
       .venn > div { padding: 1.2rem 1.1rem; }
       .venn > div + div { border-left: 1px solid var(--line); }
-      .venn .both { background: #121212; }
+      .venn .both { background: var(--surface-2); }
       .venn h3 { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
       .venn ul { list-style: none; }
       .venn li { padding: 0.4rem 0; border-bottom: 1px dashed var(--line); font-size: 0.92rem; }
@@ -64,7 +60,7 @@
       .credit p + p { margin-top: 0.75rem; }
 
       .gray-steps { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-      .gray-steps > div { padding: 1rem; border-radius: 10px; background: #0b0b0b; }
+      .gray-steps > div { padding: 1rem; border-radius: 10px; background: var(--surface); }
       .gray-steps h3 { font-family: var(--font-display); font-size: 1.02rem; margin-bottom: 0.4rem; }
       .gray-steps p, .gray-steps li { font-size: 0.92rem; color: var(--muted); }
       .gray-steps ul { list-style: none; }
@@ -115,12 +111,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--oss">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--oss">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · DetoxDroid</span>
@@ -312,5 +305,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

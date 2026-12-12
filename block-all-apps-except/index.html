@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Block All Apps Except a Few on Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Block every app on your Android phone except the few you choose. How allowlist mode works in Curbox Focus Mode, what to keep allowed, and setups to copy.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -47,19 +43,19 @@
       .mode h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.2rem; }
       .mode__sub { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
       .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.35rem; margin: 1rem 0 0.9rem; }
-      .dots i { aspect-ratio: 1; border-radius: 4px; border: 1px solid #3a3a3a; }
-      .dots i.b { background: repeating-linear-gradient(135deg, #2a2a2a 0 3px, #111 3px 6px); border-color: #2a2a2a; }
+      .dots i { aspect-ratio: 1; border-radius: 4px; border: 1px solid var(--line-strong); }
+      .dots i.b { background: repeating-linear-gradient(135deg, var(--line-strong) 0 3px, var(--surface-2) 3px 6px); border-color: var(--line-strong); }
       .dots i.ok { background: var(--fg); border-color: var(--fg); }
       .dots i.new { border-style: dashed; }
       .mode p { font-size: 0.92rem; color: var(--muted); }
       .key { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
       .key span::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.35rem; border-radius: 2px; vertical-align: -1px; }
       .key .k-ok::before { background: var(--fg); }
-      .key .k-b::before { background: repeating-linear-gradient(135deg, #2a2a2a 0 3px, #111 3px 6px); }
+      .key .k-b::before { background: repeating-linear-gradient(135deg, var(--line-strong) 0 3px, var(--surface-2) 3px 6px); }
       .key .k-new::before { border: 1px dashed var(--muted); }
 
       /* Interactive allowlist builder (pure CSS checkboxes). */
-      .builder { counter-reset: allowed; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; background: #060606; }
+      .builder { counter-reset: allowed; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; background: var(--surface); }
       .builder__top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
       .grid-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: 0.6rem; }
       .grid-apps input { position: absolute; opacity: 0; pointer-events: none; }
@@ -67,8 +63,8 @@
         position: relative; display: flex; flex-direction: column; gap: 0.3rem;
         padding: 0.7rem 0.6rem; min-height: 4.6rem;
         border: 1px solid #262626; border-radius: 10px; cursor: pointer;
-        background: repeating-linear-gradient(135deg, #121212 0 6px, #0a0a0a 6px 12px);
-        color: #6c6c6a; font-size: 0.85rem; line-height: 1.2;
+        background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px);
+        color: var(--faint); font-size: 0.85rem; line-height: 1.2;
         transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       }
       .grid-apps label small { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -94,7 +90,7 @@
       .scen td { color: var(--muted); }
 
       .builtin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-      .builtin div { padding: 1rem; border-radius: 10px; background: #0d0d0d; }
+      .builtin div { padding: 1rem; border-radius: 10px; background: var(--surface); }
       .builtin h3 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 0.15rem; }
       .builtin .verdict-line { display: block; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
       .builtin p { font-size: 0.9rem; color: var(--muted); }
@@ -111,7 +107,7 @@
         .scen, .scen tbody, .scen tr, .scen th, .scen td { display: block; width: 100%; }
         .scen tr { border-bottom: 1px solid var(--line); padding: 0.6rem 0; }
         .scen th, .scen td { border: 0; padding: 0.2rem 0; }
-        .scen td::before { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6c6c6a; }
+        .scen td::before { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
         .scen td:nth-of-type(1)::before { content: 'Keep allowed'; }
         .scen td:nth-of-type(2)::before { content: 'Session settings'; }
       }
@@ -239,12 +235,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--allow">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--allow">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Focus Mode · Allowlist</span>
@@ -387,5 +380,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

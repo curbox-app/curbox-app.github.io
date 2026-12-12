@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Forest App Alternative for Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Want a Forest app alternative? See where Forest&#x27;s tree timer shines, where Curbox goes further on Android, and how to rebuild a Forest-style session.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -87,7 +83,7 @@
       .motive__vs { align-self: center; font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; }
       .tree { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
-      .recipe { margin-top: 1.5rem; padding: 1.4rem 1.3rem; border-radius: 14px; background: #0d0d0d; border: 1px solid var(--line); }
+      .recipe { margin-top: 1.5rem; padding: 1.4rem 1.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
       .recipe__title { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; }
       .recipe__meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.06em; }
       .recipe ol { margin: 1rem 0 0 1.2rem; }
@@ -234,12 +230,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--forest">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--forest">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · Forest</span>
@@ -386,5 +379,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

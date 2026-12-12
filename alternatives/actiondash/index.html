@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>ActionDash Alternative for Android · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Want an ActionDash alternative? Compare the dashboard metric by metric, see what Curbox adds beyond tracking, and what you give up, like unlock counts.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -42,7 +38,7 @@
       .page--ad .section > p, .page--ad .section > ol, .page--ad .narrow { max-width: var(--measure); }
 
       .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 0.9rem; margin-top: 1.5rem; }
-      .tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #070707; }
+      .tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
       .tile__head { padding: 0.9rem 1rem 0.7rem; }
       .tile__metric { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .tile__big { display: block; margin-top: 0.35rem; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
@@ -55,7 +51,7 @@
 
       .split { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
       .split > div { padding: 1.4rem; }
-      .split > div + div { border-left: 1px solid var(--line); background: #0d0d0d; }
+      .split > div + div { border-left: 1px solid var(--line); background: var(--surface); }
       .split h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.2rem; }
       .split .sub { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
       .beat { display: flex; gap: 0.8rem; padding: 0.55rem 0; font-size: 0.93rem; }
@@ -115,12 +111,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--ad">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--ad">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · ActionDash</span>
@@ -267,6 +260,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

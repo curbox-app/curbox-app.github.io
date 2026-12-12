@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>YourHour Alternative: From Tracking to Limits · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Need a YourHour alternative? See where each app sits on the awareness ladder, how the timers compare, and how to turn reminders into real limits.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -59,7 +55,7 @@
       .ladder-key { margin-top: 1rem; font-size: 0.82rem; color: var(--muted); }
 
       .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
-      .duo > div { padding: 1.2rem; border-radius: 12px; background: #0c0c0c; }
+      .duo > div { padding: 1.2rem; border-radius: 12px; background: var(--surface); }
       .duo h3 { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
       .bubble { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 0.75rem; }
       .duo p { font-size: 0.92rem; }
@@ -116,12 +112,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--yh">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--yh">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · YourHour</span>
@@ -256,6 +249,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

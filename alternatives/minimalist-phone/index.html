@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Minimalist Phone Alternative: Launcher vs Blocker · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Looking for a Minimalist Phone alternative? How a launcher and an app blocker differ, when to use both, and how Curbox fits with a free minimal launcher.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
@@ -50,7 +46,7 @@
         align-items: center;
         padding: 1.1rem 1.2rem;
         border: 1px solid var(--line);
-        background: linear-gradient(180deg, #0d0d0d, #060606);
+        background: linear-gradient(180deg, var(--surface), var(--surface));
         margin-top: -1px;
       }
       .slab:first-child { border-radius: 14px 14px 0 0; }
@@ -65,7 +61,7 @@
       }
       .mark--on { background: var(--fg); color: var(--bg); }
       .mark--part { border: 1px solid var(--fg); color: var(--fg); }
-      .mark--off { border: 1px dashed var(--line); color: #5f5f5c; }
+      .mark--off { border: 1px dashed var(--line); color: var(--faint); }
       .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted); }
       .legend span { display: inline-flex; gap: 0.4rem; align-items: center; }
 
@@ -75,12 +71,12 @@
 
       /* Two-tool setup as a split "home screen" mock. */
       .duo { display: grid; grid-template-columns: 15rem 1fr; gap: 2rem; align-items: start; margin-top: 1.5rem; }
-      .mini-phone { border: 1px solid var(--line); border-radius: 26px; padding: 1.5rem 1.2rem 2rem; background: #050505; font-family: var(--font-display); }
+      .mini-phone { border: 1px solid var(--line); border-radius: 26px; padding: 1.5rem 1.2rem 2rem; background: var(--surface); font-family: var(--font-display); }
       .mini-phone__time { font-size: 2.4rem; font-weight: 800; line-height: 1; }
       .mini-phone__date { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 1.5rem; }
       .mini-phone ul { list-style: none; }
       .mini-phone li { font-size: 1.15rem; padding: 0.3rem 0; }
-      .mini-phone li.dim { color: #5f5f5c; font-size: 0.8rem; font-family: var(--font-mono); padding-top: 1rem; }
+      .mini-phone li.dim { color: var(--faint); font-size: 0.8rem; font-family: var(--font-mono); padding-top: 1rem; }
       .duo ol { padding-left: 1.2rem; }
       .duo ol li { margin-top: 0.7rem; }
       .duo ol li::marker { font-family: var(--font-mono); color: var(--muted); }
@@ -135,12 +131,9 @@
     </script>
 </head>
 <body>
-    <main class="page page--layers">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/alternatives/">← All alternatives</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page page--layers">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Alternatives · minimalist phone</span>
@@ -312,5 +305,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

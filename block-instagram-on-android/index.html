@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>How to Block Instagram on Android (6 Ways) · Curbox</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="Block all of Instagram, only at night, after a daily limit, or just Reels and the feed. Pick the recipe that matches what you want to stop.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script>
@@ -120,12 +116,12 @@
         border-radius: 14px;
         text-decoration: none !important;
         color: var(--fg);
-        background: #070707;
+        background: var(--surface);
         transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
       }
       a.pick:hover, a.pick:focus-visible {
         border-color: var(--fg);
-        background: #111;
+        background: var(--surface-2);
         transform: translateY(-2px);
       }
       .pick__num {
@@ -161,14 +157,14 @@
         font-weight: 800;
         font-size: 2.6rem;
         line-height: 1;
-        color: #3a3a38;
+        color: var(--line-strong);
       }
       .recipe h2 {
         font-family: var(--font-display);
         font-weight: 700;
         font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
         line-height: 1.1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
         flex: 1 1 14rem;
       }
       .recipe__meta {
@@ -222,7 +218,7 @@
         margin-top: 1.25rem;
         padding: 0.9rem 1rem;
         border-left: 3px solid var(--fg);
-        background: #0c0c0c;
+        background: var(--surface);
         font-size: 0.93rem;
       }
       .note strong { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -287,7 +283,7 @@
       .faq summary::-webkit-details-marker { display: none; }
       .faq summary::after { content: '+'; float: right; font-family: var(--font-mono); color: var(--muted); }
       .faq details[open] summary::after { content: '−'; }
-      .faq details p { margin-top: 0.6rem; color: #d6d6d3; }
+      .faq details p { margin-top: 0.6rem; color: var(--fg-soft); }
 
       .related { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
       .related a {
@@ -318,12 +314,9 @@
     </script>
 </head>
 <body>
-    <main class="page ig-page">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page ig-page">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Guide · Android · Instagram</span>
@@ -542,5 +535,6 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>An App Blocker for ADHD Brains: Structure Without Shame</title>
     <meta
       name="description"
@@ -28,12 +28,8 @@
     <meta name="twitter:description" content="How Curbox gives ADHD brains outside structure on Android: time cues, pauses before impulses, gentle transitions and stats without lectures. Free, no ads.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <script type="application/ld+json">
@@ -147,7 +143,7 @@
         font-weight: 800;
         font-size: 1.45rem;
         line-height: 1.05;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
       }
       .map__moment em {
         display: block;
@@ -186,7 +182,7 @@
         font-weight: 800;
         font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
         line-height: 1.05;
-        letter-spacing: -0.025em;
+        letter-spacing: -0.01em;
         margin-bottom: 1rem;
       }
       .one-rule ol { padding-left: 1.2rem; }
@@ -239,12 +235,9 @@
     </script>
 </head>
 <body>
-    <main class="page">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/guides/">← All guides</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Guide · ADHD and screen time</span>
@@ -410,6 +403,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
 </body>
 </html>

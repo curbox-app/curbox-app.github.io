@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0a0e0d">
     <title>Solve Math to Unlock Apps: Android App Blocker · Curbox</title>
     <meta
       name="description"
@@ -28,25 +28,21 @@
     <meta name="twitter:description" content="Make yourself solve math problems before a blocked app opens. Pick how many answers and a level from 1 to 10; wrong answers add a wait. Try a sample here.">
     <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
 
     <style>
 
-      .demo { margin-top: 2rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #070707; }
+      .demo { margin-top: 2rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
       .demo__bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
       .demo__body { padding: 1.5rem 1.25rem; }
       .demo__level { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; }
-      .demo__level input[type=range] { flex: 1; min-width: 10rem; accent-color: #f5f5f3; }
+      .demo__level input[type=range] { flex: 1; min-width: 10rem; accent-color: var(--fg); }
       .demo__level output { font-weight: 700; min-width: 4.5rem; }
-      .demo__q { margin: 1.5rem 0 1rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 2.5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+      .demo__q { margin: 1.5rem 0 1rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 2.5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
       .demo__row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-      .demo__row input { flex: 1; min-width: 8rem; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--line); background: #000; color: var(--fg); font-family: var(--font-mono); font-size: 1rem; }
+      .demo__row input { flex: 1; min-width: 8rem; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-family: var(--font-mono); font-size: 1rem; }
       .demo__row button { padding: 0.75rem 1.1rem; border-radius: 10px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
       .demo__row button.ghost { background: transparent; color: var(--fg); }
       .demo__row button:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -59,7 +55,7 @@
       .ladder { list-style: none; margin-top: 1.25rem; display: grid; gap: 4px; }
       .ladder li { display: grid; grid-template-columns: 3rem 1fr; align-items: center; gap: 0.75rem; }
       .ladder .lv { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-align: right; }
-      .ladder .bar { padding: 0.55rem 0.8rem; background: #111; border-radius: 6px; font-size: 0.9rem; position: relative; overflow: hidden; }
+      .ladder .bar { padding: 0.55rem 0.8rem; background: var(--surface-2); border-radius: 6px; font-size: 0.9rem; position: relative; overflow: hidden; }
       .ladder .bar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: rgba(255,255,255,0.08); }
       .ladder .bar span { position: relative; }
 
@@ -211,12 +207,9 @@
     </script>
 </head>
 <body>
-    <main class="page">
-        <nav class="page__nav">
-            <a class="page__wordmark" href="/">Curbox</a>
-            <a class="page__back" href="/features.html">← All features</a>
-            <a class="page__dl" href="/download.html">Download</a>
-        </nav>
+    <!-- site:header -->
+    <main id="content" class="page">
+        <!-- site:breadcrumbs -->
 
         <header>
             <span class="kicker">Feature · Adaptive math unlock</span>
@@ -350,6 +343,7 @@
             <p class="dl-cta__note">Not sure which one? <a href="/download.html">Compare the builds</a>.</p>
         </aside>
     </main>
+    <!-- site:footer -->
 
     <script>
     (function () {
