@@ -10,6 +10,7 @@
       content="Remove the YouTube home feed and recommendations on Android while search, subscriptions and the video you came for keep working. Free and open source."
     >
     <link rel="canonical" href="https://curbox.app/hide-youtube-recommendations/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -19,14 +20,19 @@
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Curbox">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Hide YouTube recommendations on Android">
     <meta property="og:description" content="Remove the YouTube home feed and recommendations on Android while search, subscriptions and the video you came for keep working. Free and open source.">
     <meta property="og:url" content="https://curbox.app/hide-youtube-recommendations/">
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta property="og:image" content="https://curbox.app/og/hide-youtube-recommendations.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hide YouTube recommendations on Android: Curbox, the free open source app blocker for Android">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hide YouTube recommendations on Android">
     <meta name="twitter:description" content="Remove the YouTube home feed and recommendations on Android while search, subscriptions and the video you came for keep working. Free and open source.">
-    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:image" content="https://curbox.app/og/hide-youtube-recommendations.jpg">
+    <meta name="twitter:image:alt" content="Hide YouTube recommendations on Android: Curbox, the free open source app blocker for Android">
 
     <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -131,115 +137,116 @@
     </style>
 
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "How to hide YouTube recommendations on Android",
-      "description": "Remove the YouTube home feed and recommendations on Android while search, subscriptions and the video you came for keep working. Free and open source.",
-      "url": "https://curbox.app/hide-youtube-recommendations/",
-      "mainEntityOfPage": "https://curbox.app/hide-youtube-recommendations/",
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
-      "image": "https://curbox.app/icons/android-chrome-512x512.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://curbox.app/icons/android-chrome-512x512.png"
-        }
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to hide YouTube recommendations on Android",
+            "description": "Remove the YouTube home feed and recommendations on Android while search, subscriptions and the video you came for keep working. Free and open source.",
+            "url": "https://curbox.app/hide-youtube-recommendations/",
+            "mainEntityOfPage": "https://curbox.app/hide-youtube-recommendations/",
+            "datePublished": "2026-11-22",
+            "dateModified": "2026-11-22",
+            "image": "https://curbox.app/icons/android-chrome-512x512.png",
+            "author": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://curbox.app/icons/android-chrome-512x512.png"
+              }
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can you turn off YouTube recommendations in the YouTube app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not fully. YouTube lets you pause or clear your watch history, which can leave the home feed mostly empty, and you can tell it you are not interested in individual videos. There is no switch that removes recommendations from the home screen and the side of the player. Hiding them on Android takes an outside tool that can draw over the app, like Curbox's UI Hider."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will hiding the YouTube home feed break search or subscriptions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The \"hide the feed so only search results are visible\" rule covers the recommendation feed and leaves the search bar working. With \"hide everything except the video\", recommendations, comments and the description are removed from the watch screen, and the video itself plays as normal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the UI Hider in the Google Play version of Curbox?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The UI Hider is part of the F-Droid variant of Curbox. The Playstore variant does not include it. Both variants can still limit YouTube Shorts and set time limits on the YouTube app. Every official download is listed on the downloads page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this work on YouTube in a browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The UI Hider works inside Android apps. In a supported browser on Android you can use Curbox's keyword blocker to block sections such as youtube.com/shorts, but there is no documented keyword for only the home feed. On a computer, the Curbox browser extension filters feeds such as Shorts with keyword and pattern matching."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why did the hidden feed come back after a YouTube update?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UI Hider rules find parts of the screen by their view ids and labels. When YouTube changes those in an update, a rule can stop matching until it is updated. The feature is marked experimental for this reason. If you write your own script, re-check the ids after an update."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://curbox.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Features",
+                "item": "https://curbox.app/features.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Hide YouTube recommendations",
+                "item": "https://curbox.app/hide-youtube-recommendations/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Curbox",
+            "operatingSystem": "Android",
+            "applicationCategory": "LifestyleApplication",
+            "url": "https://curbox.app/download.html",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can you turn off YouTube recommendations in the YouTube app?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not fully. YouTube lets you pause or clear your watch history, which can leave the home feed mostly empty, and you can tell it you are not interested in individual videos. There is no switch that removes recommendations from the home screen and the side of the player. Hiding them on Android takes an outside tool that can draw over the app, like Curbox's UI Hider."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will hiding the YouTube home feed break search or subscriptions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. The \"hide the feed so only search results are visible\" rule covers the recommendation feed and leaves the search bar working. With \"hide everything except the video\", recommendations, comments and the description are removed from the watch screen, and the video itself plays as normal."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the UI Hider in the Google Play version of Curbox?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. The UI Hider is part of the F-Droid variant of Curbox. The Playstore variant does not include it. Both variants can still limit YouTube Shorts and set time limits on the YouTube app. Every official download is listed on the downloads page."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does this work on YouTube in a browser?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The UI Hider works inside Android apps. In a supported browser on Android you can use Curbox's keyword blocker to block sections such as youtube.com/shorts, but there is no documented keyword for only the home feed. On a computer, the Curbox browser extension filters feeds such as Shorts with keyword and pattern matching."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why did the hidden feed come back after a YouTube update?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "UI Hider rules find parts of the screen by their view ids and labels. When YouTube changes those in an update, a rule can stop matching until it is updated. The feature is marked experimental for this reason. If you write your own script, re-check the ids after an update."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://curbox.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Features",
-          "item": "https://curbox.app/features.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Hide YouTube recommendations",
-          "item": "https://curbox.app/hide-youtube-recommendations/"
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Curbox",
-      "operatingSystem": "Android",
-      "applicationCategory": "LifestyleApplication",
-      "url": "https://curbox.app/download.html",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  ]
-}
     </script>
 
     <script>

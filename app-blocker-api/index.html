@@ -10,6 +10,7 @@
       content="Curbox&#x27;s local Android API lets approved apps start focus sessions, toggle blockers, read screen time and add custom unlock requirements. No server needed."
     >
     <link rel="canonical" href="https://curbox.app/app-blocker-api/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -19,14 +20,19 @@
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Curbox">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Curbox: an open app blocker API for Android">
     <meta property="og:description" content="Curbox&#x27;s local Android API lets approved apps start focus sessions, toggle blockers, read screen time and add custom unlock requirements. No server needed.">
     <meta property="og:url" content="https://curbox.app/app-blocker-api/">
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta property="og:image" content="https://curbox.app/og/app-blocker-api.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Curbox: an open app blocker API for Android: Curbox, the free open source app blocker for Android">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Curbox: an open app blocker API for Android">
     <meta name="twitter:description" content="Curbox&#x27;s local Android API lets approved apps start focus sessions, toggle blockers, read screen time and add custom unlock requirements. No server needed.">
-    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:image" content="https://curbox.app/og/app-blocker-api.jpg">
+    <meta name="twitter:image:alt" content="Curbox: an open app blocker API for Android: Curbox, the free open source app blocker for Android">
 
     <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -95,135 +101,136 @@
     </style>
 
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "TechArticle",
-      "headline": "An app blocker API for Android developers",
-      "description": "Curbox's local Android API lets approved apps start focus sessions, toggle blockers, read screen time and add custom unlock requirements. No server needed.",
-      "url": "https://curbox.app/app-blocker-api/",
-      "mainEntityOfPage": "https://curbox.app/app-blocker-api/",
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
-      "author": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://curbox.app/icons/android-chrome-512x512.png"
-        }
-      },
-      "image": "https://curbox.app/icons/android-chrome-512x512.png",
-      "about": {
-        "@type": "SoftwareApplication",
-        "name": "Curbox",
-        "operatingSystem": "Android",
-        "applicationCategory": "LifestyleApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "url": "https://curbox.app/download.html"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "An app blocker API for Android developers",
+            "description": "Curbox's local Android API lets approved apps start focus sessions, toggle blockers, read screen time and add custom unlock requirements. No server needed.",
+            "url": "https://curbox.app/app-blocker-api/",
+            "mainEntityOfPage": "https://curbox.app/app-blocker-api/",
+            "datePublished": "2026-11-22",
+            "dateModified": "2026-11-22",
+            "author": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://curbox.app/icons/android-chrome-512x512.png"
+              }
+            },
+            "image": "https://curbox.app/icons/android-chrome-512x512.png",
+            "about": {
+              "@type": "SoftwareApplication",
+              "name": "Curbox",
+              "operatingSystem": "Android",
+              "applicationCategory": "LifestyleApplication",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              "url": "https://curbox.app/download.html"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is there an app blocker API for Android?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Curbox exposes one. It is a local Android Binder service with an AIDL interface, currently at API version 7. An app the user approves can start and stop focus sessions, turn blocker groups on and off, read screen time and usage history, and register its own unlock requirements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the Curbox API a web or HTTP API?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. There is no HTTP server, web API, API key, OAuth flow or remote endpoint. Your code must run as an Android app on the same phone. A browser, server or desktop app needs an Android companion app to use it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does a user grant my app access?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your Activity launches Curbox's REQUEST_PERMISSION activity for result, and the user approves your app there. Access is tied to your package and signing certificates. The user can revoke it under Reducers, Curbox API, Connected apps, and uninstalling your app ends the grant."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can my app read screen time data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, once approved. You can query today's screen time in minutes and today's reel count, and list daily usage history for up to 28 days, including the top apps with launches and the top website domains for each day."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is this different from Android's UsageStatsManager?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UsageStatsManager gives your app raw usage data after the user grants usage access in Settings, and you build everything else yourself. The Curbox API gives you an existing blocker to drive: focus sessions, blocker toggles, per-domain browser usage and reel counts, plus hooks into Curbox's pause screen."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can my app create or edit blocking rules?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only partly. From version 7 you can create, edit and delete focus groups, including their apps and websites. App blocker groups, schedules, limits and warning settings cannot be created or edited through the API; you can only turn existing groups on or off."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://curbox.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Features",
+                "item": "https://curbox.app/features.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "App blocker API",
+                "item": "https://curbox.app/app-blocker-api/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Curbox",
+            "operatingSystem": "Android",
+            "applicationCategory": "LifestyleApplication",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "url": "https://curbox.app/download.html"
+          }
+        ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is there an app blocker API for Android?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Curbox exposes one. It is a local Android Binder service with an AIDL interface, currently at API version 7. An app the user approves can start and stop focus sessions, turn blocker groups on and off, read screen time and usage history, and register its own unlock requirements."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the Curbox API a web or HTTP API?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. There is no HTTP server, web API, API key, OAuth flow or remote endpoint. Your code must run as an Android app on the same phone. A browser, server or desktop app needs an Android companion app to use it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does a user grant my app access?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your Activity launches Curbox's REQUEST_PERMISSION activity for result, and the user approves your app there. Access is tied to your package and signing certificates. The user can revoke it under Reducers, Curbox API, Connected apps, and uninstalling your app ends the grant."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can my app read screen time data?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, once approved. You can query today's screen time in minutes and today's reel count, and list daily usage history for up to 28 days, including the top apps with launches and the top website domains for each day."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is this different from Android's UsageStatsManager?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "UsageStatsManager gives your app raw usage data after the user grants usage access in Settings, and you build everything else yourself. The Curbox API gives you an existing blocker to drive: focus sessions, blocker toggles, per-domain browser usage and reel counts, plus hooks into Curbox's pause screen."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can my app create or edit blocking rules?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only partly. From version 7 you can create, edit and delete focus groups, including their apps and websites. App blocker groups, schedules, limits and warning settings cannot be created or edited through the API; you can only turn existing groups on or off."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://curbox.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Features",
-          "item": "https://curbox.app/features.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "App blocker API",
-          "item": "https://curbox.app/app-blocker-api/"
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Curbox",
-      "operatingSystem": "Android",
-      "applicationCategory": "LifestyleApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "url": "https://curbox.app/download.html"
-    }
-  ]
-}
     </script>
 
     <script>

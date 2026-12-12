@@ -10,6 +10,7 @@
       content="Stop yourself uninstalling your app blocker in a weak moment. How Curbox&#x27;s anti-uninstall works on Android, its limits, and how to turn it off."
     >
     <link rel="canonical" href="https://curbox.app/prevent-app-blocker-uninstall/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -19,14 +20,19 @@
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Curbox">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="An app blocker that can&#x27;t be uninstalled on impulse">
     <meta property="og:description" content="Stop yourself uninstalling your app blocker in a weak moment. How Curbox&#x27;s anti-uninstall works on Android, its limits, and how to turn it off.">
     <meta property="og:url" content="https://curbox.app/prevent-app-blocker-uninstall/">
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta property="og:image" content="https://curbox.app/og/prevent-app-blocker-uninstall.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="An app blocker that can&#x27;t be uninstalled on impulse: Curbox, the free open source app blocker for Android">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="An app blocker that can&#x27;t be uninstalled on impulse">
     <meta name="twitter:description" content="Stop yourself uninstalling your app blocker in a weak moment. How Curbox&#x27;s anti-uninstall works on Android, its limits, and how to turn it off.">
-    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:image" content="https://curbox.app/og/prevent-app-blocker-uninstall.jpg">
+    <meta name="twitter:image:alt" content="An app blocker that can&#x27;t be uninstalled on impulse: Curbox, the free open source app blocker for Android">
 
     <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -105,123 +111,124 @@
     </style>
 
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "How to prevent uninstalling your app blocker on Android",
-      "description": "Stop yourself uninstalling your app blocker in a weak moment. How Curbox's anti-uninstall works on Android, its limits, and how to turn it off.",
-      "url": "https://curbox.app/prevent-app-blocker-uninstall/",
-      "mainEntityOfPage": "https://curbox.app/prevent-app-blocker-uninstall/",
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-12-11",
-      "image": "https://curbox.app/icons/android-chrome-512x512.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://curbox.app/icons/android-chrome-512x512.png"
-        }
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to prevent uninstalling your app blocker on Android",
+            "description": "Stop yourself uninstalling your app blocker in a weak moment. How Curbox's anti-uninstall works on Android, its limits, and how to turn it off.",
+            "url": "https://curbox.app/prevent-app-blocker-uninstall/",
+            "mainEntityOfPage": "https://curbox.app/prevent-app-blocker-uninstall/",
+            "datePublished": "2026-11-22",
+            "dateModified": "2026-12-11",
+            "image": "https://curbox.app/icons/android-chrome-512x512.png",
+            "author": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://curbox.app/icons/android-chrome-512x512.png"
+              }
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is there an app blocker that can't be uninstalled?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not in an absolute sense, and you would not want one. A full reset from recovery mode always remains. What an app blocker can do is make uninstalling slow and deliberate. With Curbox, the free Commitment Lock app uses Android's device owner role, so while it is locked, Curbox can't be uninstalled, force stopped or switched off until you unlock it with a wait or a password."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I uninstall Curbox if anti-uninstall is on?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Unlock Commitment Lock with your wait or password, tap Remove this app in Commitment Lock and confirm, then uninstall both apps normally. Safe mode won't help while it is locked, because Commitment Lock blocks it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Commitment Lock lock or wipe my phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It uses the device owner role only to keep Curbox installed and running, and to block safe mode and erasing from Settings while locked. It does not lock your screen, wipe anything, or collect any data. Like Curbox, it has no internet permission."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which version of Curbox has anti-uninstall protection?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every variant. Commitment Lock works with Curbox from Google Play, F-Droid and GitHub releases. Download it from GitHub releases for now; F-Droid and Google Play are coming soon. Every variant can also add Curbox itself to an app blocking group and use Never Unlock and Proceed Limits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I stop myself changing my Curbox settings too?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Curbox can add itself to an App Pause group, so opening Curbox to loosen a rule hits the same pause screen as any other blocked app. Combine it with Never Unlock or a demanding unlock challenge for the hours you want to protect."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to turn anti-uninstall on again after restoring a backup?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Restoring a Curbox backup replaces your settings and rules, and you will need to turn the commitment lock on again afterwards."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://curbox.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Features",
+                "item": "https://curbox.app/features.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Prevent app blocker uninstall",
+                "item": "https://curbox.app/prevent-app-blocker-uninstall/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Curbox",
+            "operatingSystem": "Android",
+            "applicationCategory": "LifestyleApplication",
+            "url": "https://curbox.app/download.html",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is there an app blocker that can't be uninstalled?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not in an absolute sense, and you would not want one. A full reset from recovery mode always remains. What an app blocker can do is make uninstalling slow and deliberate. With Curbox, the free Commitment Lock app uses Android's device owner role, so while it is locked, Curbox can't be uninstalled, force stopped or switched off until you unlock it with a wait or a password."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I uninstall Curbox if anti-uninstall is on?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Unlock Commitment Lock with your wait or password, tap Remove this app in Commitment Lock and confirm, then uninstall both apps normally. Safe mode won't help while it is locked, because Commitment Lock blocks it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can Commitment Lock lock or wipe my phone?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. It uses the device owner role only to keep Curbox installed and running, and to block safe mode and erasing from Settings while locked. It does not lock your screen, wipe anything, or collect any data. Like Curbox, it has no internet permission."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which version of Curbox has anti-uninstall protection?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every variant. Commitment Lock works with Curbox from Google Play, F-Droid and GitHub releases. Download it from GitHub releases for now; F-Droid and Google Play are coming soon. Every variant can also add Curbox itself to an app blocking group and use Never Unlock and Proceed Limits."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I stop myself changing my Curbox settings too?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Curbox can add itself to an App Pause group, so opening Curbox to loosen a rule hits the same pause screen as any other blocked app. Combine it with Never Unlock or a demanding unlock challenge for the hours you want to protect."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need to turn anti-uninstall on again after restoring a backup?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Restoring a Curbox backup replaces your settings and rules, and you will need to turn the commitment lock on again afterwards."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://curbox.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Features",
-          "item": "https://curbox.app/features.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Prevent app blocker uninstall",
-          "item": "https://curbox.app/prevent-app-blocker-uninstall/"
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Curbox",
-      "operatingSystem": "Android",
-      "applicationCategory": "LifestyleApplication",
-      "url": "https://curbox.app/download.html",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  ]
-}
     </script>
 
     <script>

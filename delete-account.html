@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0e0d">
-    <title>Delete Account · Curbox</title>
-    <meta name="description" content="Request deletion of your Curbox account and associated data.">
+    <title>Delete Your Curbox Data · Curbox</title>
+    <meta name="description" content="Curbox keeps your data on your phone, with no account. Delete your usage history, focus cards and everything else yourself, or ask us to remove an old sync account.">
     <link rel="canonical" href="https://curbox.app/delete-account.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -16,102 +17,18 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Curbox">
-    <meta property="og:title" content="Delete Account · Curbox">
-    <meta property="og:description" content="Request deletion of your Curbox account and associated data.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Delete your Curbox data">
+    <meta property="og:description" content="Curbox keeps your data on your phone. Here is how to delete it, and how to remove an old sync account.">
     <meta property="og:url" content="https://curbox.app/delete-account.html">
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta property="og:image" content="https://curbox.app/og/delete-account.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Delete your Curbox data: Curbox, the free open source app blocker for Android">
 
     <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/content.css">
-
-    <style>
-      .delete-form {
-        margin-top: 2.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-        max-width: 26rem;
-      }
-
-      .field {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-
-      .field label {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .field input {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        color: var(--fg);
-        font-family: var(--font-body);
-        font-size: 1rem;
-        padding: 0.65rem 0.875rem;
-        outline: none;
-        transition: border-color 0.2s ease;
-        width: 100%;
-      }
-
-      .field input:focus {
-        border-color: rgba(255, 255, 255, 0.35);
-      }
-
-      .field input::placeholder {
-        color: rgba(255, 255, 255, 0.22);
-      }
-
-      .delete-btn {
-        margin-top: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        background: var(--fg);
-        color: var(--accent-ink);
-        border: none;
-        border-radius: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        cursor: pointer;
-        align-self: flex-start;
-        transition: opacity 0.2s ease;
-      }
-
-      .delete-btn:hover {
-        opacity: 0.85;
-      }
-
-      .confirmation {
-        display: none;
-        margin-top: 2.5rem;
-        padding: 1.5rem;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        max-width: 26rem;
-      }
-
-      .confirmation p {
-        line-height: 1.6;
-        color: var(--fg);
-      }
-
-      .confirmation p + p {
-        margin-top: 0.75rem;
-        color: var(--muted);
-        font-size: 0.9em;
-      }
-    </style>
     <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Sn Cn init Hn Un Gn Yi zn Kn qn capture Vn kn calculateEventProperties es register register_once register_for_session unregister unregister_for_session os Bn ss getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync ls identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset us shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rs Xn createPersonProfile is_capturing clear_opt_in_out_capturing Jn debug tr At getPageViewId captureTraceFeedback captureTraceMetric Ln".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
       posthog.init('phc_CoWQ2X7F68VxjSBEPr888kvU23pydNvcaMt7aLFz5uub', {
@@ -127,71 +44,38 @@
         <!-- site:breadcrumbs -->
 
         <header>
-            <span class="kicker">Account · Data deletion</span>
-            <h1 class="page__title">Delete My Account</h1>
-            <p class="lead">Enter your email and password to submit a deletion request. We'll verify your identity and remove your account and all associated data.</p>
+            <span class="kicker">Your data · Deletion</span>
+            <h1 class="page__title">Delete your Curbox data</h1>
+            <p class="lead">Curbox today has no accounts. The Android app has no internet permission, so everything it knows lives on your own phone, and you can delete it yourself in a few taps.</p>
         </header>
 
         <section class="section">
-            <h2 class="section__title">Submit a deletion request</h2>
-            <p>Once verified, your account and sync data will be permanently deleted. This cannot be undone.</p>
-
-            <form class="delete-form" id="deleteForm" novalidate>
-                <div class="field">
-                    <label for="email">Email address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="you@example.com"
-                        autocomplete="email"
-                        required
-                    >
-                </div>
-                <div class="field">
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Your account password"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
-                <button type="submit" class="delete-btn">Request deletion</button>
-            </form>
-
-            <div class="confirmation" id="confirmation">
-                <p>If you entered your correct email and password, we'll delete your account in <strong>5 working days</strong>.</p>
-                <p>You'll receive a confirmation email once the deletion is complete. If you don't hear from us within 5 working days, please contact us at <a href="mailto:support@curbox.app">support@curbox.app</a>.</p>
-            </div>
+            <h2 class="section__title">Had a sync account in an older version?</h2>
+            <p>Current versions of Curbox never ask you to sign up and never send your usage, rules or settings anywhere. An earlier version offered an optional sign-in for cross-device sync. If you made an account back then and want it deleted, email <a href="mailto:questphone.app@proton.me">questphone.app@proton.me</a> from the address you signed up with, and we will delete the account and its synced data within 5 working days. We will never ask for your password.</p>
         </section>
 
         <section class="section">
-            <h2 class="section__title">What gets deleted</h2>
+            <h2 class="section__title">Delete data on your phone</h2>
             <ul>
-                <li>Your account credentials and profile</li>
-                <li>All synced usage data and settings</li>
-                <li>Any stored session or focus history tied to your account</li>
+                <li><strong>Usage history:</strong> clear your app or website history from the usage screen in Curbox.</li>
+                <li><strong>Focus cards and timelapses:</strong> delete saved cards from Focus stats, under Saved cards.</li>
+                <li><strong>Mindful message pictures:</strong> remove them from the mindful message settings.</li>
+                <li><strong>Apps you connected through the Curbox API:</strong> revoke their access on the Curbox API screen.</li>
+                <li><strong>Everything:</strong> uninstall Curbox. Android removes all of its data with it. If you set up <a href="/anti-uninstall/">Commitment Lock</a>, unlock it and tap "Remove this app" first.</li>
             </ul>
-            <p style="margin-top: 1.25rem;">Data stored locally on your device is not affected. You can clear it from within the app at any time.</p>
+            <p>Backups you saved yourself, or that your phone made through its own backup service, are outside Curbox. Delete those files where you stored them.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Delete data in your browser</h2>
+            <p>The browser extension keeps its data inside your browser. If you used Sync, unpair it in the extension first, then remove the extension. Removing it deletes everything it stored. Anything Sync already copied to your phone is removed when you uninstall Curbox Sync there.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Still have a question?</h2>
+            <p>Read the <a href="/privacy.html">privacy policy</a> for exactly what each app stores, or email <a href="mailto:questphone.app@proton.me">questphone.app@proton.me</a>. You can also ask on <a href="https://discord.com/invite/Vs9mwUtuCN" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/curboxapp" target="_blank" rel="noopener">Telegram</a>.</p>
         </section>
     </main>
     <!-- site:footer -->
-
-    <script>
-      document.getElementById('deleteForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-
-        if (!email || !password) return;
-
-        this.style.display = 'none';
-        document.getElementById('confirmation').style.display = 'block';
-      });
-    </script>
 </body>
 </html>

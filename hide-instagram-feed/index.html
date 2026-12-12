@@ -10,6 +10,7 @@
       content="Hide the Instagram home feed and Explore on Android and keep a Following-only feed, DMs and Stories. How Curbox&#x27;s UI Hider works, line by line."
     >
     <link rel="canonical" href="https://curbox.app/hide-instagram-feed/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -19,14 +20,19 @@
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Curbox">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Hide the Instagram feed on Android">
     <meta property="og:description" content="Hide the Instagram home feed and Explore on Android and keep a Following-only feed, DMs and Stories. How Curbox&#x27;s UI Hider works, line by line.">
     <meta property="og:url" content="https://curbox.app/hide-instagram-feed/">
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta property="og:image" content="https://curbox.app/og/hide-instagram-feed.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hide the Instagram feed on Android: Curbox, the free open source app blocker for Android">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hide the Instagram feed on Android">
     <meta name="twitter:description" content="Hide the Instagram home feed and Explore on Android and keep a Following-only feed, DMs and Stories. How Curbox&#x27;s UI Hider works, line by line.">
-    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:image" content="https://curbox.app/og/hide-instagram-feed.jpg">
+    <meta name="twitter:image:alt" content="Hide the Instagram feed on Android: Curbox, the free open source app blocker for Android">
 
     <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -109,115 +115,116 @@
     </style>
 
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "How to hide the Instagram feed on Android and keep Following only",
-      "description": "Hide the Instagram home feed and Explore on Android and keep a Following-only feed, DMs and Stories. How Curbox's UI Hider works, line by line.",
-      "url": "https://curbox.app/hide-instagram-feed/",
-      "mainEntityOfPage": "https://curbox.app/hide-instagram-feed/",
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
-      "image": "https://curbox.app/icons/android-chrome-512x512.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Curbox",
-        "url": "https://curbox.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://curbox.app/icons/android-chrome-512x512.png"
-        }
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to hide the Instagram feed on Android and keep Following only",
+            "description": "Hide the Instagram home feed and Explore on Android and keep a Following-only feed, DMs and Stories. How Curbox's UI Hider works, line by line.",
+            "url": "https://curbox.app/hide-instagram-feed/",
+            "mainEntityOfPage": "https://curbox.app/hide-instagram-feed/",
+            "datePublished": "2026-11-22",
+            "dateModified": "2026-11-22",
+            "image": "https://curbox.app/icons/android-chrome-512x512.png",
+            "author": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Curbox",
+              "url": "https://curbox.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://curbox.app/icons/android-chrome-512x512.png"
+              }
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I make Instagram show only posts from people I follow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Instagram has a Following view, reached by tapping the Instagram logo text at the top of the home screen, but the app opens on the suggested home feed every time. Curbox's built-in Instagram rule hides the home feed except the Following tab, so the feed you land in is only accounts you chose."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you hide the Explore page on Instagram?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not from Instagram's own settings. Curbox ships a separate built-in rule that hides the Explore tab, and you can turn it on with or without the home feed rule."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will I still be able to send messages and see Stories?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The rules hide specific parts of the screen. Direct messages keep working, and you can still reach Following from the cursive Instagram text at the top."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does hiding the feed also block Reels?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not by itself. Reels have their own tab and show up in DMs. To limit them, use Curbox's Short-Form Video reducer, which stops Reels after a set number of videos or minutes a day. See the guide to blocking Instagram Reels."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the UI Hider available in every version of Curbox?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The UI Hider is part of the F-Droid variant of Curbox. The Playstore variant does not include it. Both variants include Reels limits, app time limits and unlock challenges. Official downloads are on the downloads page."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://curbox.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Features",
+                "item": "https://curbox.app/features.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Hide the Instagram feed",
+                "item": "https://curbox.app/hide-instagram-feed/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Curbox",
+            "operatingSystem": "Android",
+            "applicationCategory": "LifestyleApplication",
+            "url": "https://curbox.app/download.html",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I make Instagram show only posts from people I follow?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Instagram has a Following view, reached by tapping the Instagram logo text at the top of the home screen, but the app opens on the suggested home feed every time. Curbox's built-in Instagram rule hides the home feed except the Following tab, so the feed you land in is only accounts you chose."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you hide the Explore page on Instagram?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not from Instagram's own settings. Curbox ships a separate built-in rule that hides the Explore tab, and you can turn it on with or without the home feed rule."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will I still be able to send messages and see Stories?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The rules hide specific parts of the screen. Direct messages keep working, and you can still reach Following from the cursive Instagram text at the top."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does hiding the feed also block Reels?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not by itself. Reels have their own tab and show up in DMs. To limit them, use Curbox's Short-Form Video reducer, which stops Reels after a set number of videos or minutes a day. See the guide to blocking Instagram Reels."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the UI Hider available in every version of Curbox?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The UI Hider is part of the F-Droid variant of Curbox. The Playstore variant does not include it. Both variants include Reels limits, app time limits and unlock challenges. Official downloads are on the downloads page."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://curbox.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Features",
-          "item": "https://curbox.app/features.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Hide the Instagram feed",
-          "item": "https://curbox.app/hide-instagram-feed/"
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Curbox",
-      "operatingSystem": "Android",
-      "applicationCategory": "LifestyleApplication",
-      "url": "https://curbox.app/download.html",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  ]
-}
     </script>
 
     <script>

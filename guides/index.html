@@ -10,6 +10,7 @@
       content="Practical guides for blocking Instagram, Reels, YouTube Shorts and websites on Android, cutting doomscrolling, and picking an app blocker you can trust."
     >
     <link rel="canonical" href="https://curbox.app/guides/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -19,14 +20,19 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Curbox">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Screen time guides for Android">
     <meta property="og:description" content="Step-by-step guides for blocking distracting apps, feeds and websites on Android, and for building calmer phone habits.">
     <meta property="og:url" content="https://curbox.app/guides/">
-    <meta property="og:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta property="og:image" content="https://curbox.app/og/guides.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Screen time guides for Android: Curbox, the free open source app blocker for Android">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Screen time guides for Android">
     <meta name="twitter:description" content="Step-by-step guides for blocking distracting apps, feeds and websites on Android, and for building calmer phone habits.">
-    <meta name="twitter:image" content="https://curbox.app/icons/android-chrome-512x512.png">
+    <meta name="twitter:image" content="https://curbox.app/og/guides.jpg">
+    <meta name="twitter:image:alt" content="Screen time guides for Android: Curbox, the free open source app blocker for Android">
 
     <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,27 +118,82 @@
     </style>
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Screen time guides for Android",
-      "url": "https://curbox.app/guides/",
-      "description": "Practical guides for blocking distracting apps, feeds and websites on Android, and for building calmer phone habits.",
-      "publisher": { "@type": "Organization", "name": "Curbox", "url": "https://curbox.app/" },
-      "hasPart": [
-        { "@type": "Article", "name": "How to block Instagram on Android", "url": "https://curbox.app/block-instagram-on-android/" },
-        { "@type": "Article", "name": "How to block Instagram Reels", "url": "https://curbox.app/block-instagram-reels/" },
-        { "@type": "Article", "name": "How to block YouTube Shorts", "url": "https://curbox.app/block-youtube-shorts/" },
-        { "@type": "Article", "name": "How to block websites on Android", "url": "https://curbox.app/block-websites-on-android/" },
-        { "@type": "Article", "name": "How to stop doomscrolling", "url": "https://curbox.app/stop-doomscrolling/" },
-        { "@type": "Article", "name": "App blocker for studying", "url": "https://curbox.app/app-blocker-for-studying/" },
-        { "@type": "Article", "name": "App blocker for ADHD", "url": "https://curbox.app/app-blocker-for-adhd/" },
-        { "@type": "Article", "name": "Grayscale specific apps on Android", "url": "https://curbox.app/grayscale-apps-android/" },
-        { "@type": "Article", "name": "Batch notifications on Android", "url": "https://curbox.app/batch-notifications-android/" },
-        { "@type": "Article", "name": "Screen time app without ads", "url": "https://curbox.app/screen-time-app-without-ads/" },
-        { "@type": "Article", "name": "Open source app blockers for Android", "url": "https://curbox.app/open-source-app-blocker/" }
-      ]
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Screen time guides for Android",
+        "url": "https://curbox.app/guides/",
+        "description": "Practical guides for blocking distracting apps, feeds and websites on Android, and for building calmer phone habits.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Curbox",
+          "url": "https://curbox.app/"
+        },
+        "hasPart": [
+          {
+            "@type": "Article",
+            "name": "How to block Instagram on Android",
+            "url": "https://curbox.app/block-instagram-on-android/"
+          },
+          {
+            "@type": "Article",
+            "name": "How to block Instagram Reels",
+            "url": "https://curbox.app/block-instagram-reels/"
+          },
+          {
+            "@type": "Article",
+            "name": "How to block YouTube Shorts",
+            "url": "https://curbox.app/block-youtube-shorts/"
+          },
+          {
+            "@type": "Article",
+            "name": "How to block websites on Android",
+            "url": "https://curbox.app/block-websites-on-android/"
+          },
+          {
+            "@type": "Article",
+            "name": "How to stop doomscrolling",
+            "url": "https://curbox.app/stop-doomscrolling/"
+          },
+          {
+            "@type": "Article",
+            "name": "App blocker for studying",
+            "url": "https://curbox.app/app-blocker-for-studying/"
+          },
+          {
+            "@type": "Article",
+            "name": "App blocker for ADHD",
+            "url": "https://curbox.app/app-blocker-for-adhd/"
+          },
+          {
+            "@type": "Article",
+            "name": "Grayscale specific apps on Android",
+            "url": "https://curbox.app/grayscale-apps-android/"
+          },
+          {
+            "@type": "Article",
+            "name": "Batch notifications on Android",
+            "url": "https://curbox.app/batch-notifications-android/"
+          },
+          {
+            "@type": "Article",
+            "name": "Screen time app without ads",
+            "url": "https://curbox.app/screen-time-app-without-ads/"
+          },
+          {
+            "@type": "Article",
+            "name": "Open source app blockers for Android",
+            "url": "https://curbox.app/open-source-app-blocker/"
+          }
+        ],
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://curbox.app/og/guides.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "inLanguage": "en"
+      }
     </script>
 
     <script>
