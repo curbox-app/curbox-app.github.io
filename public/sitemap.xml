@@ -181,6 +181,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://curbox.app/getescapekey/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://curbox.app/block-all-apps-except/</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.7</priority>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      This page sends one thing: the request below, to the Curbox developer through Discord.
+      The policy lets it load only its own files and fonts, and talk only to discord.com.
+      That is also why it has no analytics. Keep it that way.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://discord.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0a0e0d">
+    <title>Ask for an escape key · Curbox</title>
+    <meta
+      name="description"
+      content="Locked out by your own Curbox settings or Commitment Lock? Send the code your phone shows and a real reason. We read every request and answer within 0 to 7 days."
+    >
+    <link rel="canonical" href="https://curbox.app/getescapekey/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Curbox">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Ask for a Curbox escape key">
+    <meta property="og:description" content="Locked out by your own Curbox settings? Send the code your phone shows and a real reason. Expect an answer within 0 to 7 days.">
+    <meta property="og:url" content="https://curbox.app/getescapekey/">
+    <meta property="og:image" content="https://curbox.app/og/getescapekey.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ask for a Curbox escape key: Curbox, the free open source app blocker for Android">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ask for a Curbox escape key">
+    <meta name="twitter:description" content="Locked out by your own Curbox settings? Send the code your phone shows and a real reason. Expect an answer within 0 to 7 days.">
+    <meta name="twitter:image" content="https://curbox.app/og/getescapekey.jpg">
+    <meta name="twitter:image:alt" content="Ask for a Curbox escape key: Curbox, the free open source app blocker for Android">
+
+    <link rel="preload" href="/fonts/coolvetica.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/content.css">
+    <style>
+      [hidden] { display: none !important; }
+
+      .page--key { padding-top: clamp(2rem, 6vh, 4rem); }
+      .page--key .lead { max-width: 36rem; }
+      .ui { font-family: var(--font-mono); font-size: 0.85em; color: var(--fg); white-space: nowrap; }
+      .page--key code { font-family: var(--font-mono); font-size: 0.9em; color: var(--fg); }
+
+      /* What to know first, set apart from the reading text. */
+      .hatch { margin-top: 2rem; padding: 1.5rem; border-radius: 14px; background: var(--fg); color: var(--bg); }
+      .hatch h2 { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem); line-height: 1.15; margin-bottom: 0.9rem; }
+      .hatch ul { list-style: none; }
+      .hatch li { position: relative; padding-left: 1.4rem; }
+      .hatch li + li { margin-top: 0.6rem; }
+      .hatch li::before { content: '!'; position: absolute; left: 0; font-family: var(--font-mono); font-weight: 700; }
+      .hatch strong { font-weight: 700; color: inherit; }
+      .page--key .hatch a { color: var(--bg); text-decoration-color: var(--bg); }
+
+      /* A key will, a key won't. */
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+      .split__col { border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; min-width: 0; }
+      .split__col--yes { background: var(--accent-soft); border-color: var(--accent-line); }
+      .split__col h3 { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.2; margin-bottom: 0.6rem; }
+      .page--key .split__col ul { margin: 0; }
+      .page--key .split__col li { font-size: 0.95rem; }
+      .page--key .split__col li + li { margin-top: 0.5rem; }
+
+      /* ---------- The form ---------- */
+      .panel {
+        margin-top: 1.5rem;
+        padding: clamp(1.25rem, 5vw, 2rem);
+        border: 1px solid var(--line-strong);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .field { display: block; margin-top: 1.5rem; }
+      .field:first-child { margin-top: 0; }
+      .field__label, .panel legend {
+        display: block;
+        margin-bottom: 0.5rem;
+        padding: 0;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .field__help { display: block; margin-top: 0.45rem; font-size: 0.87rem; color: var(--muted); }
+      .field__row { display: flex; justify-content: space-between; gap: 1rem; }
+      .count { flex: none; font-family: var(--font-mono); font-size: 0.78rem; }
+      .count--ok { color: var(--accent); }
+      .panel input[type="email"], .panel input[type="text"], .panel textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--fg);
+        font: 400 1rem/1.45 var(--font-body); /* 16px, so phones do not zoom in */
+        transition: border-color 0.2s ease;
+      }
+      .panel input:focus, .panel textarea:focus { outline: none; border-color: var(--accent); }
+      .panel input[aria-invalid="true"], .panel textarea[aria-invalid="true"] { border-color: #ff9b8e; }
+      #code { font-family: var(--font-mono); font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .panel textarea { min-height: 9rem; resize: vertical; }
+      .panel fieldset { min-width: 0; margin: 1.5rem 0 0; padding: 0; border: 0; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .chips label { position: relative; cursor: pointer; }
+      .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+      .chips span {
+        display: block;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        font-size: 0.93rem;
+        transition: border-color 0.2s ease;
+      }
+      .chips label:hover span { border-color: var(--muted); }
+      .chips input:checked + span { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+      .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+      .check { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1.5rem; font-size: 0.95rem; cursor: pointer; }
+      .check input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--accent); }
+
+      /* Hidden from people; a bot that fills every box fills this one too. */
+      .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+      .error { margin-top: 0.5rem; color: #ff9b8e; font-size: 0.9rem; }
+      #formError { margin-top: 1.25rem; }
+      .panel .btn { width: 100%; margin-top: 1.5rem; }
+      .panel .btn:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: none; }
+
+      .sent { border-color: var(--accent-line); background: var(--accent-soft); }
+      .sent h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); line-height: 1.1; outline: none; }
+      .sent p { margin-top: 0.75rem; }
+      .sent ol { margin-top: 0.75rem; }
+
+      @media (max-width: 40rem) {
+        .split { grid-template-columns: 1fr; }
+      }
+    </style>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Ask for a Curbox escape key",
+      "url": "https://curbox.app/getescapekey/",
+      "description": "Locked out by your own Curbox settings or Commitment Lock? Send the code your phone shows and a real reason. We read every request and answer within 0 to 7 days.",
+      "isPartOf": { "@type": "WebSite", "name": "Curbox", "url": "https://curbox.app/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does it take to get an escape key?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Expect an answer within 0 to 7 days. Every request is read by a person, so it is not instant. Sending the same request again does not make it faster." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I always get a key?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Without a valid reason you won't be given a key. A valid reason explains what happened and why your wait or password can't get you out." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an escape key turn off my blocks?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It ends every wait in Curbox and unlocks Commitment Lock, but your blocks keep working. You can change them right away if you want to." }
+        },
+        {
+          "@type": "Question",
+          "name": "The app says the key does not fit this phone.",
+          "acceptedAnswer": { "@type": "Answer", "text": "Check that you pasted the whole key, with nothing missing at either end. A key only fits the code it was made for, so it also fails if the code on your phone has changed since you asked." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://curbox.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Escape key", "item": "https://curbox.app/getescapekey/" }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <!-- site:header -->
+    <main id="content" class="page page--key">
+        <!-- site:breadcrumbs -->
+
+        <header>
+            <span class="kicker">Locked out · Escape key</span>
+            <h1 class="page__title">Ask for an escape key</h1>
+            <p class="lead">Stuck behind your own Curbox settings, and no way out is left? Send the code your phone shows and tell us what happened. A person reads every request, and you can expect an answer within 0 to 7 days.</p>
+        </header>
+
+        <aside class="hatch" aria-labelledby="first-title">
+            <h2 id="first-title">Read this before you ask</h2>
+            <ul>
+                <li><strong>No valid reason, no key.</strong> If your reason is missing, a few words, or just says you want a blocked app back, you won't be given a key.</li>
+                <li><strong>Expect an answer within 0 to 7 days.</strong> Sending the same request again doesn't make it faster.</li>
+                <li><strong>Try your own way out first.</strong> If your wait will end, or you still know your password, use that. Keys are for when nothing else works.</li>
+                <li><strong>A key doesn't turn off your blocks.</strong> It ends every wait and unlocks <a href="/anti-uninstall/">Commitment Lock</a>. Your blocks stay on, and you can change them right away.</li>
+            </ul>
+        </aside>
+
+        <section class="section">
+            <h2 class="section__title">What an escape key does</h2>
+            <p>Curbox lets you lock yourself in on purpose: the <a href="/app-blocker-change-delay/">settings change delay</a> makes looser changes wait, "After I unlock" holds them until you unlock Commitment Lock, and Commitment Lock itself stops Curbox from being removed. That is the point, until something goes wrong.</p>
+            <p>An escape key is the way out for that case. One key starts every waiting change at once, turns off the delay and "After I unlock", and unlocks Commitment Lock. It works only on the phone it was made for, only once, and it runs out after a while.</p>
+        </section>
+
+        <section class="section" id="code-help">
+            <h2 class="section__title">Find the code on your screen</h2>
+            <ol class="steps">
+                <li>Open Curbox and go to <span class="ui">Tamper protection</span>. If Curbox won't open, open the Commitment Lock app instead.</li>
+                <li>Tap <span class="ui">Locked out? Use an escape key</span>.</li>
+                <li>You'll see a code of 10 letters and numbers, like <code>7K3QD-M9XTA</code>. Tap <span class="ui">Copy</span>, then paste it in the form below.</li>
+            </ol>
+            <p>The code stays the same until you use a key, so it is fine to close that screen while you wait. If the app tells you to update Commitment Lock first, do that before you ask: an old version can't take a key, and it would stay locked.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">What counts as a valid reason</h2>
+            <p>There's no form letter that works. Tell us, in your own words, what happened and why waiting or your password can't get you out.</p>
+            <div class="split">
+                <div class="split__col split__col--yes">
+                    <h3>Likely to get a key</h3>
+                    <ul>
+                        <li>You need a blocked app for work, school, health, money or family, and it can't wait until your lock ends.</li>
+                        <li>You set it up wrong, like a wait far longer than you meant, or a block on an app you need every day.</li>
+                        <li>You lost your password, your QR code or your NFC tag, and there's no other way in.</li>
+                        <li>Something in Curbox or Commitment Lock is broken and keeps you stuck.</li>
+                    </ul>
+                </div>
+                <div class="split__col">
+                    <h3>Won't get a key</h3>
+                    <ul>
+                        <li>You want the app you blocked back, for example "I want Instagram back" or "I'm bored".</li>
+                        <li>A blank reason, a few words, or text that doesn't explain anything.</li>
+                        <li>Your wait ends soon, or you still know your password.</li>
+                        <li>You want to stop using Curbox but don't say why. Wanting to quit is fine; tell us what changed.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ask">
+            <h2 class="section__title">Send your request</h2>
+            <p>Nothing is sent until you press the button. All three parts are needed: where to reach you, the code, and your reason.</p>
+
+            <noscript><p class="error">This form needs JavaScript to send your request. You can also tap <span class="ui">Ask for a key</span> in the app, which opens an email instead.</p></noscript>
+
+            <form id="keyForm" class="panel" novalidate>
+                <label class="field">
+                    <span class="field__label">Your email</span>
+                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="you@example.com" required aria-describedby="emailHelp emailError">
+                    <span id="emailHelp" class="field__help">Your key, or our answer, is sent here. Check it twice: if it is wrong, we can't reach you.</span>
+                    <span id="emailError" class="error" role="alert" hidden></span>
+                </label>
+
+                <label class="field">
+                    <span class="field__label">The code on your screen</span>
+                    <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="7K3QD-M9XTA" required aria-describedby="codeHelp codeError">
+                    <span id="codeHelp" class="field__help">10 letters and numbers, from <span class="ui">Locked out? Use an escape key</span>. <a href="#code-help">Where do I find it?</a></span>
+                    <span id="codeError" class="error" role="alert" hidden></span>
+                </label>
+
+                <fieldset aria-describedby="reasonError">
+                    <legend>Why do you need a key?</legend>
+                    <div class="chips" id="reasons">
+                        <label><input type="radio" name="reason" value="urgent" required><span>I need a blocked app right now</span></label>
+                        <label><input type="radio" name="reason" value="mistake"><span>I set it up wrong</span></label>
+                        <label><input type="radio" name="reason" value="password"><span>I forgot my password</span></label>
+                        <label><input type="radio" name="reason" value="broken"><span>Something is not working</span></label>
+                        <label><input type="radio" name="reason" value="stop"><span>I want to stop using Curbox</span></label>
+                        <label><input type="radio" name="reason" value="other"><span>Something else</span></label>
+                    </div>
+                    <span id="reasonError" class="error" role="alert" hidden></span>
+                </fieldset>
+
+                <label class="field">
+                    <span class="field__row">
+                        <span id="detailsLabel" class="field__label">Tell us what happened</span>
+                        <span id="detailsCount" class="count" aria-live="polite"></span>
+                    </span>
+                    <textarea id="details" name="details" maxlength="1000" required aria-describedby="detailsHelp detailsError"></textarea>
+                    <span id="detailsHelp" class="field__help">Be specific. Say what happened, and why your wait or password can't get you out. At least a couple of sentences.</span>
+                    <span id="detailsError" class="error" role="alert" hidden></span>
+                </label>
+
+                <div class="trap" aria-hidden="true">
+                    <label>Leave this empty <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                </div>
+
+                <label class="check">
+                    <input id="agree" type="checkbox" required aria-describedby="agreeError">
+                    <span>I understand that I won't be given a key without a valid reason, and that an answer can take up to 7 days.</span>
+                </label>
+                <span id="agreeError" class="error" role="alert" hidden></span>
+
+                <p id="formError" class="error" role="alert" hidden></p>
+                <button id="send" type="submit" class="btn btn--primary">Send request</button>
+            </form>
+
+            <div id="sent" class="panel sent" hidden>
+                <h3 id="sentTitle" tabindex="-1">Request sent</h3>
+                <p>We'll answer at <strong id="sentEmail"></strong> within 0 to 7 days. Keep an eye on your spam folder too.</p>
+                <p>When your key arrives:</p>
+                <ol class="steps">
+                    <li>Open the same <span class="ui">Locked out? Use an escape key</span> screen.</li>
+                    <li>Paste the whole key where it says <span class="ui">Paste the escape key</span>.</li>
+                    <li>Tap <span class="ui">Use key</span>.</li>
+                </ol>
+                <p>A key fits only the code you sent. If the code on your phone has changed since then, the key won't fit, so send a new request with the new code.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">What happens to what you send</h2>
+            <p>Your email, your code and your reason go to the Curbox developer through Discord. They are used only to answer this request. The code is random: it says nothing about you or your phone, and it is only good for making your key.</p>
+            <p>This page has no analytics, and its security policy lets it talk only to Discord. The Curbox app itself still has no internet permission. You can also tap <span class="ui">Ask for a key</span> in the app, which opens an email with the same details. Use one or the other, not both.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section__title">Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item"><summary>How long does it take?</summary><p>Expect an answer within 0 to 7 days. Every request is read by a person, so it is not instant. Sending the same request again doesn't make it faster.</p></details>
+                <details class="faq-item"><summary>Will I always get a key?</summary><p>No. Without a valid reason you won't be given a key. Escape keys are a courtesy, as the <a href="/terms.html">terms</a> say, not something you are owed.</p></details>
+                <details class="faq-item"><summary>Does a key turn off my blocks?</summary><p>No. It ends every wait in Curbox and unlocks Commitment Lock, but your blocks keep working. You can change them right away if you want to.</p></details>
+                <details class="faq-item"><summary>The app says the key doesn't fit this phone.</summary><p>Check that you pasted the whole key, with nothing missing at either end. A key only fits the code it was made for, so it also fails if the code on your phone has changed since you asked.</p></details>
+                <details class="faq-item"><summary>The app says the key ran out.</summary><p>Keys stop working after a while. Send a new request with the code your phone shows now.</p></details>
+            </div>
+        </section>
+    </main>
+    <!-- site:footer -->
+    <script type="module" src="/getescapekey/page.js"></script>
+</body>
+</html>

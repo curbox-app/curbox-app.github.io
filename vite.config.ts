@@ -166,6 +166,8 @@ export default defineConfig({
         notFound: resolve(__dirname, '404.html'),
         // Where a friend makes unlock phrases. The Android app links to /friend-unlock/.
         friendUnlock: resolve(__dirname, 'friend-unlock/index.html'),
+        // Where a locked-out user asks the developer for an escape key. Posts to Discord.
+        getEscapeKey: resolve(__dirname, 'getescapekey/index.html'),
         ...guideInputs,
       },
     },
