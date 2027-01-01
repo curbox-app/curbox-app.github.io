@@ -144,11 +144,11 @@
         </header>
 
         <!--
-          REPLACE the UPI id below (two places: the visible value and the
-          data-upi attribute, which also feeds the upi:// deep link).
+          The UPI id lives in this one element: data-upi feeds the copy button
+          and the upi:// deep link, so keep it the same as the visible text.
         -->
         <div class="upi__id">
-            <span class="upi__id-value" id="upiId" data-upi="nethical@upi">bradityaay@fam</span>
+            <span class="upi__id-value" id="upiId" data-upi="me.nulsid@oksbi">me.nulsid@oksbi</span>
             <button class="upi__copy" id="copyBtn" type="button">Copy</button>
         </div>
 
@@ -161,12 +161,13 @@
     <script>
       (() => {
         const idEl = document.getElementById('upiId');
+        const upiId = idEl.dataset.upi;
 
         // Build the standard UPI deep link. Most Android UPI apps honour this.
         const payLink = document.getElementById('payLink');
         payLink.href =
           'upi://pay?pa=' +
-          "bradityaay@fam" +
+          upiId +
           '&pn=' +
           encodeURIComponent('Curbox') +
           '&cu=INR';
@@ -175,7 +176,7 @@
         const btn = document.getElementById('copyBtn');
         btn.addEventListener('click', async () => {
           try {
-            await navigator.clipboard.writeText("bradityaay@fam");
+            await navigator.clipboard.writeText(upiId);
             const original = btn.textContent;
             btn.textContent = 'Copied';
             setTimeout(() => { btn.textContent = original; }, 1500);
