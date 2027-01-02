@@ -150,13 +150,16 @@ advanced permissions.)
 3. **App Blocker (Accessibility API)** - the main permission. A single
    Accessibility Service lets Curbox see which app is on screen so it can block
    it, and also measures your screen time and counts the short-form videos you
-   scroll.
+   scroll. (With **Use Phone Usage Records** on, app time is counted from
+   Android's own usage records instead; see Usage Stats.)
 
 Some features ask for an extra permission only when you turn them on:
 - **Do Not Disturb access** - for Auto DND and the Focus Mode DND option.
 - **Notification access** - for Scheduled Notifications, so Curbox can hold
   notifications until your delivery times.
 - **Shizuku** - required for the Grayscale Filter.
+- **Usage access** - to bring in past screen time from Digital Wellbeing, fill in
+  time Curbox missed, or count app time with Use Phone Usage Records.
 
 Note: if you sideload the raw `.apk` instead of installing from F-Droid, Android's
 "restricted settings" protection may prevent you from granting DND and
@@ -230,7 +233,8 @@ your current day streak, with a weekly bar chart. A dropdown filters by group.
 **Reducers** tab. They divide into two groups.
 
 **Focus Boundaries** - actively block or limit access:
-- **Apps (App Pause)** - pauses specific apps after a usage limit or on a schedule.
+- **Apps and Websites (App Pause)** - blocks groups of apps and websites during
+  active hours, after a usage limit, or both.
 - **Short-Form Video Content** - stops Reels/Shorts after a time limit or video
   count.
 - **Keywords And Websites** - blocks websites containing keywords you choose,
@@ -249,80 +253,113 @@ your current day streak, with a weekly bar chart. A dropdown filters by group.
 - **Short-Form Video Counter** - shows a live count of short videos watched today.
 - **Grayscale Filter** - turns the screen gray in chosen apps.
 
-Recommended starting point: enable **Apps** and set a limit on the app you use
-most; once that feels easy, add one more reducer at a time. Small, consistent
+Also on the Reducers tab: the **Unlock** button (bottom right) to unlock a blocked
+app or website for a while, **Reducer logs** (Intent log, Blocked attempts,
+Advanced analytics) and **Advanced** (Curbox API, Tamper protection, Keep Curbox
+running).
+
+Recommended starting point: open **Apps and Websites** and set a limit on the app
+you use most; once that feels easy, add one more reducer at a time. Small, consistent
 changes stick better than changing everything at once.
 
 ---
 
-## Reducer: App Pause
+## Reducer: Apps and Websites (App Pause, the app blocker)
 
-**App Pause** sets limits on any app. When you reach a limit, Curbox shows a pause
-screen, and what happens there is controlled by Unlock Challenges.
+**Apps and Websites** (Reducers tab) blocks apps and websites. Older pages call it
+App Pause. You put apps and websites in a **group** and give the group its rules:
 
-### Blocking modes
+- **Active hours** - when the group works: All day, Daily (the same times every
+  day) or Custom (different times on each day). A time range can go past midnight
+  in the app, for example 10 PM to 7 AM, and Add Time Range adds a second range.
+- **Usage limit** - how many minutes you get during the active hours. Without a
+  usage limit, the apps are blocked for all of the active hours. The limit can be
+  the same every day or different per weekday; 0 blocks the whole time. Time in
+  every app and website of the group counts toward one shared limit. The count
+  resets at midnight.
+- **Warning screen** - what you must do to get into a blocked app (see Unlock
+  Challenges below).
 
-- **Usage Based** - tracks how long you use the app each day and blocks when you
-  hit your daily limit. The usage counter resets at midnight.
-- **Time Based** - allows the app only within a specific time window (e.g. 10 PM
-  to 7 AM); outside that window it is blocked.
-- **On Each Open** - blocks the app every time you open it, regardless of time or
-  usage. This mode triggers the warning screen on every launch.
+| Active hours | Usage limit | What happens |
+| --- | --- | --- |
+| All day | 30 minutes | 30 minutes a day, then blocked until midnight. |
+| 10 PM to 7 AM | none | Blocked from 10 PM to 7 AM. |
+| 9 AM to 5 PM | 15 minutes | 15 minutes between 9 AM and 5 PM; not blocked outside those hours. |
 
 ### Creating a group
 
-Reducers → **Apps** → tap the **+** button (bottom-right) → enter a **Name** →
-**Select Apps** → choose a **blocking mode** → **Configure Allowed Schedule** (set
-which hours/days the limit is active) → optionally **Configure Warning Screen**
-(see Unlock Challenges) → **Done**. The group is active immediately.
+Reducers → **Apps and Websites** → the **+** button (bottom right) → name the
+group → **Select Apps** → optionally **Add websites and keywords** → **Active
+Hours** → usage limit → **Configure Warning Screen** → **Done**. The group is on
+at once.
 
-Schedule caveat: a single time-based schedule cannot cross midnight. For an
-overnight block such as 11 PM–2 AM, create two blocks: 11 PM–12 AM and 12 AM–2 AM.
+The Select Apps menu has **Auto Select** by kind of app (for example Auto Select
+Social), **Add a custom android package**, **Show all apps** and **Import from
+Group**. **Add new apps automatically** also adds apps you install later. Smart
+groups (Usage tab) can suggest whole groups from your habits.
 
 ### Managing groups
 
-The App Pause screen lists groups as cards showing the group name, number of apps,
-and mode, each with a toggle to pause/resume the group without deleting it.
+The list shows each group with a switch and the time left today. A group with a
+waiting change shows it next to the group ("Still on. Turns off in ...", with
+**Keep on** to cancel it).
 
-A group can be set to **automatically add apps you install later**, so new
-distracting apps are covered without editing the group. You can also add Curbox
-itself to an app blocking group.
+- **Turn a group off**: if it is blocking now, Curbox shows its warning screen
+  first. Then pick how long it stays off: 5 minutes, 15 minutes, 1 hour, until you
+  turn it back on, or a custom number of minutes. With the change delay on, the
+  group stays on until the wait ends.
+- **Edit or delete**: tap the group; **Delete Group** removes it.
+- **Menu** (top right): Block unsupported browser (blocks browsers Curbox cannot
+  read, so website blocks cannot be skipped), Share groups and Open a shared file
+  (.cbox files, see Sharing Rules below), Help.
 
-### Combining App Blocker rules (advanced)
+### An app in more than one group
 
-Much of Curbox's power comes from **stacking multiple groups on the same app**.
-Curbox evaluates every applicable rule each time you open the app. Read Unlock
-Challenges before relying on combinations.
+One app can be in several groups, for example a 30 minute daily limit and a
+bedtime block. The app is blocked when any of its groups blocks it.
 
-What works and what does not:
-- You **can** put the same app in two groups if they use **different** rule types.
-  Valid combinations: one Timed + one Usage; one Timed + one On Open.
-- You **cannot** stack two Usage groups on the same app, or two Timed groups -
-  only the last-configured one will count.
+When several groups block the app at the same time, Curbox shows **one** warning
+screen: the one of the group that is hardest to get past (a group that can never
+be unlocked first, then groups with an unlock limit, then groups with a real
+task). Getting past it also unlocks the groups that only ask for a wait or a
+typed reason; each of those unlocks for its own time or less. A group with a
+different task, an unlock limit or Focus first shows its own warning screen next.
+If any group uses Never let me in, the app stays blocked.
 
-Worked example - "Only between 6 PM and 9 PM, and only for 1 hour":
-1. Create a **Timed** group (e.g. "Instagram Evening Only") allowing Instagram only
-   from 6:00 PM to 9:00 PM. This alone makes Instagram unavailable before 6 PM and
-   after 9 PM.
-2. Create a **Usage** group (e.g. "Instagram Time Cap") with a 60-minute daily
-   limit on Instagram.
-   With both active: opening Instagram at 2 PM is blocked by the Timed rule.
-   Opening it at 7 PM is allowed; after 60 minutes total of use inside the window,
-   the Usage rule blocks it even though the Timed window is still open. At midnight
-   the usage counter resets.
+Worked example - "Instagram only between 6 PM and 9 PM, and only for 1 hour":
+1. Group "Evening only": Instagram, active hours 12:00 AM to 6:00 PM and 9:00 PM
+   to 12:00 AM, no usage limit. Instagram is blocked outside 6 to 9 PM.
+2. Group "One hour": Instagram, all day, 60 minute usage limit.
+   At 2 PM the first group blocks it. At 7 PM it opens; after 60 minutes in total
+   the second group blocks it even though the evening window is still open.
 
 Other patterns:
-- "Social apps blocked on weekdays, limited on weekends": a Timed group allowing
-  several apps only Sat/Sun, plus per-app Usage groups (e.g. Instagram 45 min,
-  TikTok 20 min) and an On Open group on one app to fully block it even on
-  weekends (On Open overrides the others). Apps in different groups are tracked
-  independently.
-- "Different limits on different days": in a Usage group, turn off the uniform
-  setting and assign a different minute limit per weekday (e.g. weekdays 15 min,
-  weekends 60 min; or Sunday set to 0 = fully blocked).
-- "Block outside work hours and limit during them too": a Timed group restricting
-  the app to 9 AM–5 PM plus a 30-minute Usage cap means the app is only available
-  in that window and only for 30 minutes within it.
+- "Blocked on weekdays, 45 minutes on weekends": one group, all day, usage limit
+  per weekday set to 0 on Monday to Friday and 45 on Saturday and Sunday.
+- "Blocked at night, limited in the day": a 10 PM to 7 AM group with no usage
+  limit plus an all day group with a 30 minute limit.
+- "Only during work hours, and only 30 minutes then": a group with active hours
+  outside 9 AM to 5 PM and no limit, plus an all day group with a 30 minute limit.
+
+### Unlock an app from Curbox
+
+The **Unlock** button (Reducers tab, bottom right) opens **Unlock for a while**: a
+searchable list of every blocked app and website, each with the groups that block
+it now. Tap one to see its usual warning screen (one after another when several
+groups block it) and unlock it for a while. **Unlocked now** lists what is
+unlocked with the time left (tap an app to open it), and **Lock** ends an unlock
+early. A group set to Never let me in shows "It can't be unlocked"; a group that
+shows its warning on every open says to open the app instead.
+
+The same list opens from the **Unlock apps** home screen shortcut (touch and hold
+the Curbox icon) and the **Unlock apps** quick settings tile. A **Start focus**
+shortcut repeats the last focus session.
+
+### Pause blocked apps
+
+With **Pause blocked apps** on (Info → Launcher suspension mode; needs Shizuku or
+the Commitment Lock app), blocked apps also turn gray on the home screen and will
+not open, even when Curbox is closed. See https://curbox.app/pause-apps-android/.
 
 ---
 
@@ -593,58 +630,104 @@ grayscale → **Done**. The filter applies to those apps immediately.
 
 ## Unlock Challenges (Warning Screen)
 
-When a block triggers, a pause screen appears. The **Warning Screen** settings
-control what happens there: whether you can get past it, how hard that is, and how
-long it takes. Configure it per App Pause or Short-Form Video group via **Configure
-Warning Screen**.
+When you open a blocked app, Curbox shows the **warning screen**: a small card
+over the app with your own message first. It is a moment to stop and think. By
+default it shows only while a group blocks the app; with **Show every time I open
+these apps** it shows on every open, even before the limit.
 
-When the screen appears: it is shown when you try to access an app outside its
-allowed schedule. (For example, if an app is Time Based and allowed 2 PM–6 PM, the
-screen does not appear during 2 PM–6 PM but does at any other time.) In "On Each
-Open" mode it appears every time you open the app.
+Each group has its own warning screen: Reducers → Apps and Websites → a group →
+**Configure Warning Screen**. Short-Form Video and focus sessions have one too.
 
-### Challenge types (the Unlock Challenge dropdown)
+### What the card shows
 
-- **Never Unlock** - a total lockdown; the pause screen offers no way past. Use it
-  to make an app completely off-limits.
-- **Require effort to unlock** (recommended for most people) - adds a task you must
-  complete before the proceed button appears. Effort types:
-  - **QR or Barcode Scan** - scan a specific code you set up in advance; placing it
-    in another room makes proceeding genuinely inconvenient. You don't need to
-    print a new code - you can register an existing product-box QR/barcode. A QR
-    can also grant scrolling time, either a preset amount (e.g. 10 minutes) or an
-    amount you choose at scan time.
-  - **Type a Sentence** - type a specific sentence exactly; the deliberate typing
-    creates a pause.
-  - **State Your Intent** - type what you plan to do in the app; your reason is
-    saved so you can review it later.
-  - **NFC Tag** - tap a registered physical NFC tag against the phone to unlock.
-    Like a QR code, a tag left in another room adds real friction.
-  - **Adaptive Math** - solve a set number of math questions. You choose how many
-    correct answers are required and a starting level: level 1 is simple
-    arithmetic, level 10 combines decimals, fractions, roots, powers, and order of
-    operations. A wrong answer adds a wait before you can try again.
-- **Wait to unlock** - no task, but you must wait before the proceed button
-  appears. Timing options: **Fixed time** (always the same) or **Dynamic time**
-  (varies, so you can't predict it).
+1. Your message (one of your messages at random).
+2. A short countdown bar with the seconds left before you can go on (the
+   breathing animation of older versions is gone).
+3. **Cancel** (close the app) and **Proceed** (go in, or start the first task).
+   **I'm struggling** opens Urge Surfing.
+4. If the time is not fixed: "How many minutes do you need?" Hold + to add time;
+   each minute is heavier than the last, and heavier still after several unlocks
+   in a row. At most 100 minutes.
 
-### The delay timer
+### How do you get back in?
 
-Any challenge type can add a countdown before the challenge even appears. During
-the countdown the screen brightens and the phone vibrates - a physical reminder
-that a choice is coming. Even a 10-second delay often interrupts autopilot.
+- **Make me do a task first** (recommended): one task, or a stack of tasks.
+- **Let me in without a task**: tap Proceed after the wait.
+- **Never let me in**: the app stays blocked, with no way around it.
 
-### Advanced controls
+### Tasks
 
-- **Proceed Limits** - cap how many times you may proceed through a block within a
-  time window; once you hit the cap, the proceed button disappears until the
-  window resets.
-- **Custom Message** - show a message when you open a blocked entity. Combined with
-  the delay timer it forces a moment of thought (e.g. "Are you truly giving up your
-  dreams to scroll 5 minutes?"). The warning screen can also show a random message
-  from your list.
-- **Link to Focus Mode** - tie unlocks to your focus habits, for example no unlocks
-  until you have focused for an hour that day.
+| Task | What you must do |
+| --- | --- |
+| **Scan a code** | Scan a QR code or barcode you saved, such as the one on a cereal box. Curbox can make a QR code to print. Keep it in another room. Any saved code works. |
+| **Type a sentence** | Copy a long sentence exactly. |
+| **Say why you are opening it** | Write a reason of at least a set number of letters. Reasons are saved in the Intent log. |
+| **Tap an NFC tag** | Hold the phone to an NFC sticker you wrote or added. Any saved tag works. |
+| **Solve math problems** | Give a set number of right answers, starting at level 1 (simple adding) to 10 (fractions, powers, roots). A wrong answer adds a wait. |
+| **Ask a friend** | Type the 4 word phrase a friend made on https://curbox.app/friend-unlock/. The friend picks how much time you get. |
+| **Finish a goal in another app** | Another app checks a goal first, through the Curbox API. For example, being at a place, doing pushups, or reviewing Anki cards. |
+
+### Stacks: more than one task
+
+A warning screen can ask for several tasks in a row. After the first task, tap
+**Add another task** and pick the next; up to 10 tasks. The section is then called
+**What you have to do** and says "You must finish all of these, from top to
+bottom."
+
+- Each task is a numbered card. Tap a card to open its setup; a closed card sums
+  it up in a line, or says **Not set up yet** (for example, no code saved yet).
+- **Move up** moves a task earlier; **Remove task** takes it out.
+- The same task can be in a stack more than once, and each copy keeps its own
+  setup: its own sentence, reason length, math level, codes, tags or friend.
+- On the card the person sees one task at a time with "Step 1 of 3" and so on.
+- Progress is kept. Leaving the card, tapping outside it, or going to another
+  room to fetch a code does not lose finished steps. They are kept for that
+  warning for 1 hour after the card was last open, and an unlock uses them up.
+- Time in a stack: the unlock time starts after the last task. A QR code or NFC
+  tag in a stack only proves the task was done; its own time is ignored and the
+  warning screen's time counts. With **Ask a friend** in the stack, the friend
+  picks the time; with several friends, the shortest time wins.
+
+Example stack: solve 3 math problems, then scan the barcode in the kitchen, then
+write why you are opening the app, for 10 minutes.
+
+### How much time do you get?
+
+- **Give me a set amount of time**: always the same ("Time you get"). The app
+  locks again when the time is up.
+- **Ask me each time**: pick the minutes on the card after the tasks.
+- When a code or tag is the only task, each saved code or tag can carry its own
+  time, or ask.
+- **Wait before you can go in**: seconds of waiting before Proceed (the countdown
+  bar).
+
+### Extra rules
+
+- **Limit how often I can unlock**: for example 3 unlocks every 1 hour. Once used
+  up, the warning says when you can try again.
+- **Focus first**: unlocks only after you finish a set amount of focus time today
+  with a chosen focus group.
+
+### More options
+
+- **Your own message**: separate several messages with commas; type `\,` for a
+  comma inside a message.
+- **Vibrate and turn the screen to full brightness**: harder to ignore.
+- **Show every time I open these apps**: also outside the active hours, not only
+  when the group blocks.
+
+### Lost your code or tag
+
+When turning a block off (not when opening an app), **I lost my unlock key** →
+**Start waiting** → after 5 minutes, Proceed turns the block off without the code,
+tag, friend or other app. With a settings change delay, the block stays on until
+that wait ends too.
+
+### Logs
+
+- **Intent log** (Reducers → Reducer logs): every reason you typed.
+- **Blocked attempts** (Reducers → Reducer logs): each time Curbox stopped an app,
+  why (a group, focus mode, a website or short videos), and the most blocked apps.
 
 ### Urge Surfing
 
@@ -679,6 +762,14 @@ Additional tools (three-dot menu, top right):
   Total Summary (one total row per app), or Both.
 - **Pin Widget** - add a home-screen widget: the **Screentime Widget** (total
   screen time today) or the **Reels Widget** (short-form videos watched today).
+
+How app time is counted (Info → Usage tracking): by default Curbox counts the
+app that is on the screen, through its accessibility service. **Use Phone Usage
+Records** counts it from the records Android keeps instead, like Digital
+Wellbeing does. It needs usage access (without it, Curbox keeps counting by the
+screen) and works only while App Usage Tracking is on. Turning it on waits for the
+settings change delay; turning it off applies at once. Turning tracking off stops
+time limits for those apps or websites.
 
 Tip: simply placing the Screentime Widget on your home screen - awareness without
 any blocking - is often enough to nudge better habits.
@@ -1155,6 +1246,28 @@ Curbox 8 (December 2026) was the biggest update so far. Each item has its own pa
 
 ---
 
+## Newer changes (after version 8)
+
+- **Unlock stacks**: a warning screen can ask for up to 10 tasks in a row, done
+  top to bottom, and the same task can repeat with its own setup. Finished steps
+  are kept for an hour. See Unlock Challenges → Stacks.
+- **Unlock button, shortcut and tile**: unlock a blocked app or website for a
+  while from the Reducers tab, the Unlock apps home screen shortcut, or the Unlock
+  apps quick settings tile. See Apps and Websites → Unlock an app from Curbox.
+- **One warning for overlapping groups**: when several groups block one app,
+  Curbox shows the hardest warning, and passing it also unlocks the simpler
+  groups. See Apps and Websites → An app in more than one group.
+- **Blocked attempts log** in Reducer logs.
+- **Use Phone Usage Records**: count app time from Android's usage records
+  instead of the accessibility service. See Usage Stats.
+- **Share rules and Ask AI** with .cbox files. See Sharing Rules and Ask AI.
+- **Calmer warning card**: no breathing animation, just your message and a
+  countdown bar.
+- **Short video counting** also in Bilibili Story and Xiaohongshu.
+- **French** added to the app languages.
+
+---
+
 ## Sync and the Browser Extension
 
 - **Sync**: the Curbox Android app itself never connects to the internet. To sync
@@ -1202,7 +1315,17 @@ connected app is uninstalled.
 - **Does Curbox need the internet?** No. The Android app works fully offline.
   Multi-device sync is optional and handled by the separate Curbox Sync app.
 - **What is the difference between Focus Mode and App Pause?** Focus Mode is a
-  quick, manual timed block; App Pause runs automated daily schedules and limits.
+  quick, manual timed block; App Pause (Apps and Websites) runs automated daily
+  schedules and limits.
+- **Can the warning screen ask for more than one task?** Yes. Make me do a task
+  first → pick a task → Add another task, up to 10, done top to bottom. The same
+  task can repeat with its own setup, and finished steps are kept for an hour.
+- **Can I put one app in several groups?** Yes. The app is blocked when any group
+  blocks it, and Curbox shows the warning of the hardest group. Passing it also
+  unlocks groups that only ask for a wait or a reason.
+- **How do I use a blocked app for a few minutes on purpose?** Reducers → Unlock
+  (or the Unlock apps shortcut or quick settings tile), pick the app, and get past
+  its usual warning screen.
 - **Which apps' short-form video can it block/count?** Instagram Reels, YouTube
   Shorts, Facebook Reels (plus community mods), combined across apps.
 - **Which browsers does keyword/website blocking work in?** Chrome, Brave, Firefox,
@@ -1232,7 +1355,7 @@ connected app is uninstalled.
 - Set Up Curbox: https://curbox.app/docs/getting-started/setup/
 - Focus Mode: https://curbox.app/docs/focus/focus-mode/
 - Reducers Overview: https://curbox.app/docs/reducers/overview/
-- App Pause: https://curbox.app/docs/reducers/app-pause/
+- Block apps (Apps and Websites, App Pause): https://curbox.app/docs/reducers/app-pause/
 - Short-Form Video Content: https://curbox.app/docs/reducers/short-form-video/
 - Keywords and Websites: https://curbox.app/docs/reducers/keyword-blocker/
 - UI Hider: https://curbox.app/docs/reducers/hide-ui-elements/
