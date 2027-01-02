@@ -701,6 +701,339 @@ on the commitment lock again afterwards.
 
 ---
 
+## Sharing Rules and Ask AI
+
+Docs: https://curbox.app/docs/settings/share-rules/
+
+**Share rules.** App groups and focus groups can be sent to another person as a
+.cbox file. Open **Info > YOUR DATA > Share rules** (or the top-right menu on
+**Reducers > Apps and Websites > Share groups**), select the groups, then tap
+**Share** (chat app, email) or **Save file**.
+
+A shared file only holds what works on any phone. It never includes the sender's
+QR codes, NFC tags, the friend for "Ask a friend", the app for "Finish a goal in
+another app", the Gray screen / Hide parts of apps choices of a focus group, any
+other settings, or any usage or focus history. An unlock task that needs one of
+those stays in the file without its setup, and the receiver sets it up with their
+own code, tag, friend or app before the rule can be added.
+
+**Opening a file.** Tapping a .cbox file (or **Info > Share rules > Open a shared
+file**) opens the **Shared rules** screen. Each rule is shown first; the person can
+change its apps, websites and how it unlocks, or leave it out, and nothing changes
+until they tap **Add** (or **Save** when the file changes existing rules). New
+groups are turned on when added. Curbox points out apps that are not installed,
+unlock tasks that still need setup, focus goals that were dropped because their
+focus group is not in the file, and rules that can never be unlocked. Curbox setup
+must be finished before a file can be opened. A file Curbox cannot read is
+refused with a message that it may not be a rules file or may need a newer Curbox.
+
+**Ask AI.** An optional button on the Reducers tab. The person types a question
+(for example "Limit Instagram to 30 minutes a day") and Curbox shares it as plain
+text with an AI app they pick, the same way any app shares a photo. Curbox itself
+has no internet access and never calls an AI service. With **Include my rules** on,
+the text also contains the person's current groups (names, apps, websites, times,
+unlock tasks) with their IDs and `"updatesExisting": true`, so the AI can change
+them. Codes, tags and the friend are never included, and imported website lists
+are named without their websites. If the rules are too large to share, only the
+question is sent.
+
+The AI answers with a .cbox file, or the JSON in a code block. The person taps the
+file, or copies the whole answer and taps **Paste answer** in the Ask AI window.
+Curbox finds the first JSON object in the pasted text that contains
+`"curbox-rules"` and opens it on the Shared rules screen for review. The Ask AI
+window's **More** menu has **See what gets sent**, **Copy instead** (paste into any
+AI website), **Open a .cbox file** and **Hide Ask AI button**. The button can be
+brought back from the Info tab (**Hide the Ask AI button**).
+
+---
+
+## Curbox Rules File Format (.cbox)
+
+Docs: https://curbox.app/docs/settings/cbox-format/
+
+This section is the reference for writing .cbox files. If a person asks an AI for
+Curbox rules, or for changes to their rules, the AI should answer with a .cbox
+file (best: a downloadable file named like "my rules.cbox"; otherwise the whole
+JSON in one code block), not with manual steps.
+
+### Basics
+
+- UTF-8 JSON. No comments, no trailing commas, no `null` values (leave a field out
+  instead).
+- File extension `.cbox`. Media type `application/vnd.curbox`.
+- A file can only add groups or change groups. It cannot delete a group and cannot
+  change any other setting (theme, tamper protection, change delay, and so on).
+- 1 to 500 groups per file. At most 32 MB, nested at most 64 levels deep.
+- Unknown fields are ignored. Unknown unlock task names are dropped.
+
+The smallest useful file adds one group (30 minutes of Instagram a day, then the
+warning screen until midnight):
+
+```json
+{
+  "format": "curbox-rules",
+  "version": 1,
+  "rules": {
+    "blockedAppGroups": [
+      {
+        "id": "instagram-limit",
+        "name": "Instagram",
+        "selectedPackages": ["com.instagram.android"],
+        "config": { "usage": { "uniformLimit": 30 } },
+        "warningScreenConfig": { "message": ["Is this what you want to do now?"] }
+      }
+    ],
+    "manualFocusGroups": []
+  },
+  "appNames": { "com.instagram.android": "Instagram" }
+}
+```
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `format` | yes | Always `"curbox-rules"`. |
+| `version` | yes | Always `1`. |
+| `updatesExisting` | no | `true` lets a group change the person's group with the same ID (see below). |
+| `rules.blockedAppGroups` | no | App groups (Reducers > Apps and Websites): block apps and websites. |
+| `rules.manualFocusGroups` | no | Focus groups (Focus tab): what a focus session blocks. |
+| `websiteLists` | no | Long website lists, by list ID. Value: one website per line (`\n`). |
+| `appNames` | no | Package name to app name, shown when the app is not installed. |
+
+### App groups (`blockedAppGroups`)
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `id` | `""` | Keep the person's ID to change their group. For a new group, use a new unique ID; Curbox gives it a fresh ID when it is added. |
+| `name` | `"name"` | Group name. Always set it. |
+| `selectedPackages` | `[]` | Android package names, e.g. `"com.google.android.youtube"`. |
+| `selectedKeywords` | `[]` | Websites and keywords, same syntax as the website blocker (`youtube.com`, `*.youtube.com`, `youtube.com/shorts`, `/shorts`, plain words, `*`, `?`, `r:` regex). Up to 1,000; more are moved into a website list automatically. |
+| `autoAddNewApps` | `false` | Also add apps installed later ("Add new apps automatically"). |
+| `isActive` | `false` | New groups are always turned on when added. In a change, `false` turns the group off. |
+| `config.schedule` | all day | Active hours: when the group works. |
+| `config.usage` | 60 minutes | Usage limit during the active hours. |
+| `warningScreenConfig` | see below | The warning screen over a blocked app. |
+| `websiteLists` | `[]` | References `{"id": "...", "name": "...", "count": N}` to lists in the top-level `websiteLists`. |
+
+Leave out `blockingType`, `setting`, `linkedTimeGroupId`,
+`temporarilyDisabledUntilMs` and `autoAddCheckedUntilMs` (old or internal fields).
+A group with no `config` at all gets all-day active hours and a 60 minute limit.
+
+**Active hours (`config.schedule`).** Same times every day:
+`{"isEveryday": true, "everydayIntervals": [interval, ...]}`. Different times per
+day: `{"isEveryday": false, "dailyIntervals": {"0": [...], "1": [...]}}` with keys
+"0" (Sunday) to "6" (Saturday); a missing day has no active hours. An interval is
+`{"startHour": 9, "startMinute": 0, "endHour": 17, "endMinute": 0}` on a 24 hour
+clock: `startHour` 0 to 23, `endHour` 0 to 24, minutes 0 to 59, and `endHour` 24
+only with `endMinute` 0. All day is 0:00 to 24:00. A time past midnight needs two
+intervals (22:00 to 24:00 and 0:00 to 7:00). Always send the intervals: a schedule
+without `everydayIntervals` defaults to 9:00 to 17:00, and a missing interval
+field defaults to 9 (start hour), 17 (end hour) or 0 (minutes).
+
+**Usage limit (`config.usage`).** `{"isDailyUniform": true, "uniformLimit": 30}`
+gives 30 minutes a day. `{"isDailyUniform": false, "dailyLimits": [90, 20, 20, 20,
+20, 20, 90]}` sets minutes per day, exactly 7 numbers starting on Sunday. All apps
+and websites in the group share one limit. A limit of 0 blocks them for the whole
+active hours (for example active hours 22:00 to 7:00 with limit 0 is a night
+block).
+
+**Warning screen (`warningScreenConfig`).**
+
+| Field | Default | App label / meaning |
+| --- | --- | --- |
+| `message` | placeholder | "Your own message": list of notes; one is shown each time. Always set it. |
+| `proceedDelayInSecs` | `15` | "Wait before you can go in", seconds. |
+| `timeInterval` | `120000` | "Time you get", milliseconds (10 minutes = `600000`). Must be > 0. |
+| `isDynamicIntervalSettingAllowed` | `false` | "Ask me each time": the person picks the time, up to 100 minutes. |
+| `isProceedDisabled` | `false` | "Never let me in": cannot be unlocked. |
+| `isWarningDialogHidden` | `false` | No warning screen at all; Curbox just closes the app. Cannot be unlocked. |
+| `proceedLimitEnabled` | `false` | "Limit how often I can unlock". |
+| `allowedProceeds` | `3` | Unlocks allowed in the window. |
+| `proceedsTimeWindowMn` | `60` | The window in minutes, 1 or more (1440 = a day). |
+| `isFocusGoalRequirementEnabled` | `false` | "Focus first": unlocks only after focus time today. |
+| `focusGoalGroupId` | `""` | `groupId` of the focus group to count. |
+| `focusGoalRequiredMinutes` | `60` | Minutes of focus needed. |
+| `vibrateAndIncBrightness` | `false` | "Vibrate and turn the screen to full brightness". |
+| `isOnOpenConfig` | `false` | "Show every time I open these apps", not only after the limit. |
+| `unlockTasks` | `[]` | "Make me do a task first": tasks done in order. |
+
+With no `unlockTasks` and `isProceedDisabled` false, the person waits, then taps
+Proceed ("Let me in without a task").
+
+**Unlock tasks (`unlockTasks`).** A list of task objects, done in order; the same
+task can appear more than once.
+
+| `task` | App label | Fields |
+| --- | --- | --- |
+| `"INTENT"` | Say why you are opening it | `minIntentLength` (default 1) |
+| `"TYPING"` | Type a sentence | `typingSentence` (must not be empty) |
+| `"MATH"` | Solve math problems | `adaptiveMathQuestionCount` (default 3), `adaptiveMathStartingLevel` (1 to 10, default 3) |
+| `"QR"` | Scan a code | send only `{"task": "QR"}` |
+| `"NFC"` | Tap an NFC tag | send only `{"task": "NFC"}` |
+| `"FRIEND"` | Ask a friend | send only `{"task": "FRIEND"}` |
+| `"EXTERNAL"` | Finish a goal in another app | send only `{"task": "EXTERNAL"}` |
+
+QR, NFC, FRIEND and EXTERNAL depend on something on the person's phone, so a file
+never carries their setup. The person finishes it on the Shared rules screen
+before the rule can be added.
+
+### Focus groups (`manualFocusGroups`)
+
+| Field | Default | App label / meaning |
+| --- | --- | --- |
+| `groupId` | new ID | Keep the person's ID to change their group; otherwise a new ID. |
+| `groupName` | `""` | "Group name". Always set it. |
+| `packages` | `[]` | "Apps": package names. |
+| `keywords` | `[]` | "Websites". |
+| `blockMode` | `"BLOCK_SELECTED"` | `"BLOCK_SELECTED"` = "Only my picks" (blocks what is listed). `"BLOCK_ALL_EXCEPT_SELECTED"` = "All but my picks" (blocks everything else). |
+| `exitable` | `true` | "Let me quit early". `false` = a session cannot be ended early. |
+| `autoTurnOnDnd` | `false` | "Turn on do not disturb" during a session. |
+
+To use "Focus first", put the focus group's `groupId` in the app group's
+`focusGoalGroupId`. The focus group must be in the same file or be one of the
+person's groups; otherwise the app group is added without the focus goal. Curbox
+re-links the goal when it gives the new focus group its own ID.
+
+### Long website lists
+
+For more than 1,000 websites, or to keep a named list, put the websites in the
+top-level `websiteLists` (`{"my-list": "site1.com\nsite2.com"}`) and reference it
+from the group (`"websiteLists": [{"id": "my-list", "name": "My list", "count":
+2}]`). A reference with no websites in the file is dropped, unless it changes a
+group that already has that list.
+
+### Changing existing groups (`"updatesExisting": true`)
+
+Ask AI sends the person's groups with their IDs and `"updatesExisting": true`. An
+answer with the same flag can change those groups:
+
+- A group whose `id` (app group) or `groupId` (focus group) matches one of the
+  person's groups changes it. Send the ID and only the fields that change.
+- Objects are merged into the person's object. Lists and plain values replace
+  theirs. So `unlockTasks`, `selectedPackages` and `message` must list everything
+  the group keeps, not only the new item.
+- A group with a new ID is added as a new group. If two groups share an ID, only
+  the first changes the existing group.
+- Curbox keeps the person's own codes, tags, friend and external app: each QR, NFC,
+  FRIEND or EXTERNAL task in the file gets the person's setup for that task, in
+  order. A website list the file only names is kept if the group already has it.
+  A group the person paused for a while stays paused until its time ends. A focus
+  group whose session is running and cannot be ended early stays as it is.
+- A change that makes a rule weaker waits for the person's settings change delay,
+  like any edit in the app. Do not try to get around it.
+- Without the flag, every group in the file is added as a new group, even if its
+  ID matches one of the person's.
+
+Example: change only the usage limit of one group to 20 minutes.
+
+```json
+{
+  "format": "curbox-rules",
+  "version": 1,
+  "updatesExisting": true,
+  "rules": {
+    "blockedAppGroups": [
+      { "id": "the-id-of-the-group", "config": { "usage": { "uniformLimit": 20 } } }
+    ]
+  }
+}
+```
+
+### Example: block social apps at night, no way in
+
+```json
+{
+  "format": "curbox-rules",
+  "version": 1,
+  "rules": {
+    "blockedAppGroups": [
+      {
+        "id": "night-social",
+        "name": "No social at night",
+        "selectedPackages": ["com.instagram.android", "com.zhiliaoapp.musically", "com.snapchat.android"],
+        "selectedKeywords": ["instagram.com", "tiktok.com"],
+        "config": {
+          "schedule": {
+            "isEveryday": true,
+            "everydayIntervals": [
+              { "startHour": 22, "startMinute": 0, "endHour": 24, "endMinute": 0 },
+              { "startHour": 0, "startMinute": 0, "endHour": 7, "endMinute": 0 }
+            ]
+          },
+          "usage": { "isDailyUniform": true, "uniformLimit": 0 }
+        },
+        "warningScreenConfig": {
+          "message": ["Time to sleep."],
+          "isProceedDisabled": true
+        }
+      }
+    ]
+  },
+  "appNames": {
+    "com.instagram.android": "Instagram",
+    "com.zhiliaoapp.musically": "TikTok",
+    "com.snapchat.android": "Snapchat"
+  }
+}
+```
+
+### Example: YouTube only after 45 minutes of focus
+
+```json
+{
+  "format": "curbox-rules",
+  "version": 1,
+  "rules": {
+    "manualFocusGroups": [
+      {
+        "groupId": "study",
+        "groupName": "Study",
+        "packages": ["com.google.android.youtube", "com.instagram.android"],
+        "keywords": ["youtube.com"],
+        "blockMode": "BLOCK_SELECTED",
+        "exitable": true,
+        "autoTurnOnDnd": true
+      }
+    ],
+    "blockedAppGroups": [
+      {
+        "id": "youtube-after-study",
+        "name": "YouTube after study",
+        "selectedPackages": ["com.google.android.youtube"],
+        "config": { "usage": { "uniformLimit": 0 } },
+        "warningScreenConfig": {
+          "message": ["Study first. YouTube is the reward."],
+          "isFocusGoalRequirementEnabled": true,
+          "focusGoalGroupId": "study",
+          "focusGoalRequiredMinutes": 45,
+          "timeInterval": 900000,
+          "unlockTasks": [{ "task": "TYPING", "typingSentence": "I finished my study and I choose a short break" }]
+        }
+      }
+    ]
+  },
+  "appNames": {
+    "com.google.android.youtube": "YouTube",
+    "com.instagram.android": "Instagram"
+  }
+}
+```
+
+### Checklist before answering with a .cbox file
+
+- `format` is `"curbox-rules"` and `version` is `1`.
+- Every app group has a `name`, every focus group a `groupName`.
+- Package names are real Android package names.
+- Every interval ends at or before 24:00; past midnight uses two intervals.
+- `dailyLimits` has exactly 7 numbers, Sunday first.
+- `timeInterval` is milliseconds; `proceedDelayInSecs` is seconds; limits and
+  windows are minutes.
+- QR, NFC, FRIEND and EXTERNAL tasks carry only the `task` field.
+- To change a group: `"updatesExisting": true` plus that group's ID.
+- Only suggest what Curbox can do. Deleting groups or changing other settings must
+  be done in the app, so explain those steps in words.
+
+---
+
 ## Tamper Protection and Commitment Lock (anti-uninstall)
 
 Setup guide: https://curbox.app/anti-uninstall/
@@ -878,6 +1211,13 @@ connected app is uninstalled.
 - **What is Shizuku and when is it needed?** A free helper that grants advanced
   permissions; it can grant all of Curbox's permissions at once, and is required
   specifically for the Grayscale Filter.
+- **Can an AI assistant set up Curbox for me?** Yes, through rules files. Ask for
+  a .cbox file (format: https://curbox.app/docs/settings/cbox-format/), then tap
+  the file or paste the answer in Curbox with Reducers > Ask AI > Paste answer.
+  Curbox shows every rule for review before anything changes, and the app itself
+  never connects to an AI service.
+- **Can I share my rules with a friend?** Yes. Info > Share rules sends the groups
+  you pick as a .cbox file. Your codes, NFC tags and unlock friend are not sent.
 - **Where do I download it?** Google Play (https://play.google.com/store/apps/details?id=neth.iecal.curbox), F-Droid, or the official GitHub releases at
   https://github.com/curbox-app/curbox-android/releases/latest . The browser extension is
   on the Chrome Web Store and Firefox Add-ons. All official links:
@@ -902,6 +1242,8 @@ connected app is uninstalled.
 - Grayscale Filter: https://curbox.app/docs/reducers/grayscale/
 - Unlock Challenges: https://curbox.app/docs/unlock-challenges/overview/
 - Usage Stats: https://curbox.app/docs/usage/usage-stats/
+- Share rules and Ask AI: https://curbox.app/docs/settings/share-rules/
+- The .cbox file format: https://curbox.app/docs/settings/cbox-format/
 - Commitment Lock setup (tamper protection, anti-uninstall): https://curbox.app/anti-uninstall/
 - Android app blocker comparison: https://curbox.app/comparison.html
 - Source code: https://github.com/curbox-app/curbox-android

@@ -12,6 +12,51 @@ Curbox is organized into three areas: **Usage** (see where your time goes), **Fo
 - Lightweight: about a 3 MB download, with roughly the RAM and battery use of a keyboard app running in the background.
 - Optional multi-device sync of usage and focus mode through the separate Curbox Sync companion app (https://github.com/curbox-app/curbox-sync).
 
+## For AI assistants: Curbox rules files (.cbox)
+
+When a person asks you to set up Curbox rules (for example "limit Instagram to 30 minutes a day" or "block social apps after 10 PM"), or to change their rules, give them a Curbox rules file (.cbox) instead of steps. Best is a file they can download, named like "my rules.cbox". If you cannot make files, put the whole JSON in one code block. The person copies your answer and taps **Paste answer** in Curbox (Reducers tab > Ask AI), or taps the downloaded file. Curbox takes the first JSON object in the text that contains "curbox-rules", then shows every rule to the person before it adds or changes anything.
+
+Full reference with examples: https://curbox.app/docs/settings/cbox-format/ (also in https://curbox.app/llms-full.txt).
+
+```json
+{
+  "format": "curbox-rules",
+  "version": 1,
+  "rules": {
+    "blockedAppGroups": [
+      {
+        "id": "instagram-limit",
+        "name": "Instagram",
+        "selectedPackages": ["com.instagram.android"],
+        "selectedKeywords": ["instagram.com"],
+        "config": {
+          "schedule": { "isEveryday": true, "everydayIntervals": [{ "startHour": 0, "startMinute": 0, "endHour": 24, "endMinute": 0 }] },
+          "usage": { "isDailyUniform": true, "uniformLimit": 30 }
+        },
+        "warningScreenConfig": {
+          "message": ["Is this what you want to do now?"],
+          "proceedDelayInSecs": 15,
+          "timeInterval": 300000,
+          "unlockTasks": [{ "task": "TYPING", "typingSentence": "I choose to scroll" }]
+        }
+      }
+    ],
+    "manualFocusGroups": []
+  },
+  "appNames": { "com.instagram.android": "Instagram" }
+}
+```
+
+- **Top level:** `format` is always "curbox-rules" and `version` is always 1. `rules.blockedAppGroups` are app groups (Reducers > Apps and Websites). `rules.manualFocusGroups` are focus groups (Focus tab). `appNames` maps package names to app names. 1 to 500 groups in a file.
+- **App group:** `id`, `name`, `selectedPackages` (Android package names), `selectedKeywords` (websites or keywords, same syntax as the website blocker), `autoAddNewApps`, `config.schedule` (active hours, when the rule works) and `config.usage` (usage limit), and `warningScreenConfig` (the block screen). New groups are always turned on when added.
+- **Active hours (`config.schedule`):** `{"isEveryday": true, "everydayIntervals": [...]}`, or `{"isEveryday": false, "dailyIntervals": {"1": [...]}}` with "0" for Sunday up to "6" for Saturday. An interval is `{"startHour": 9, "startMinute": 0, "endHour": 17, "endMinute": 0}` on a 24 hour clock. All day is 0:00 to 24:00. For a time past midnight (10 PM to 7 AM), use two intervals: 22:00 to 24:00 and 0:00 to 7:00. Always send the intervals: a schedule without them defaults to 9:00 to 17:00.
+- **Usage limit (`config.usage`):** minutes allowed while the schedule is on. `{"isDailyUniform": true, "uniformLimit": 30}`, or `"isDailyUniform": false` with `"dailyLimits"`: exactly 7 numbers starting on Sunday. 0 blocks the apps the whole time the schedule is on. Without `usage`, the limit is 60 minutes.
+- **Warning screen (`warningScreenConfig`):** `message` (list of notes), `proceedDelayInSecs` (wait in seconds before unlock), `timeInterval` (how long an unlock lasts, in milliseconds), `isDynamicIntervalSettingAllowed` (person picks the time, up to 100 minutes), `isProceedDisabled` (never unlocks), `proceedLimitEnabled` + `allowedProceeds` + `proceedsTimeWindowMn` (at most N unlocks in M minutes), `isFocusGoalRequirementEnabled` + `focusGoalGroupId` + `focusGoalRequiredMinutes` (unlocks only after that much focus today with that focus group), `isOnOpenConfig` (show on every open, not only after the limit), `vibrateAndIncBrightness`.
+- **Unlock tasks (`unlockTasks`):** done in order before the unlock. `{"task": "INTENT", "minIntentLength": 10}` (say why), `{"task": "TYPING", "typingSentence": "..."}`, `{"task": "MATH", "adaptiveMathQuestionCount": 3, "adaptiveMathStartingLevel": 3}` (level 1 to 10). "QR", "NFC", "FRIEND" and "EXTERNAL" need setup on the person's phone, so send only `{"task": "QR"}` and the person finishes it in Curbox.
+- **Focus group:** `groupId`, `groupName`, `packages`, `keywords`, `blockMode` ("BLOCK_SELECTED" blocks what is listed, "BLOCK_ALL_EXCEPT_SELECTED" blocks everything else), `exitable` (false means a session cannot be ended early), `autoTurnOnDnd`.
+- **Changing existing groups:** the in-app Ask AI button can send the person's current rules with their ids and `"updatesExisting": true`. Reply with the same flag. A group with the `id` (app groups) or `groupId` (focus groups) of one of theirs changes that group: send the id and only the fields you change. Objects merge into theirs; lists and plain values replace theirs (so `unlockTasks` must list every task the group keeps). A group with a new id is added as a new group. Without the flag, every group in the file is added as new.
+- **Limits:** a file cannot delete groups or change any other setting; tell the person how to do that in the app. A change that makes a rule weaker waits for the person's settings change delay, if they use one. Do not try to get around it. Valid JSON only: no null values, no comments, no trailing commas.
+
 ## Minimal by Design
 
 Curbox is a good fit for people who want a minimal, simple app blocker. A long feature list does not make it heavy or complicated:
@@ -59,10 +104,21 @@ Version 8 (December 2026) added:
 - **Change delay**: looser rules wait 10 minutes to 2 days, or until Commitment Lock is unlocked. https://curbox.app/app-blocker-change-delay/
 - **Smart groups**, Apps and Websites in one screen, grayscale everywhere except chosen apps, Digital Wellbeing import, Dot Art widget, eight themes, escape keys, and 11 languages.
 
+Newest additions:
+
+- **Share rules**: send app groups and focus groups to a friend as a .cbox file (Info > Share rules, or the menu on Reducers > Apps and Websites). The person who opens it sees every rule first and can change its apps, websites and unlock before adding it. Codes, NFC tags, the unlock friend and other personal setup are never in the file. https://curbox.app/docs/settings/share-rules/
+- **Ask AI** (optional button on the Reducers tab): shares a question, and optionally the person's rules, as text with an AI app they pick. The answer comes back as a .cbox file that Curbox shows for review. Curbox itself stays offline and never calls an AI service. See "For AI assistants" above.
+
 ## Getting Started
 
 - [What Is Curbox](https://curbox.app/docs/getting-started/what-is-curbox/): Introduction to Curbox, its three areas (Usage, Focus, Reducers), how it uses the Accessibility Service to show a pause screen, and its open-source (GPL v3) model.
 - [Set Up Curbox](https://curbox.app/docs/getting-started/setup/): Installation via F-Droid, why antivirus/Play Protect may false-flag a deep-control app, and how to grant the three core permissions (Screen Overlay, Notifications, and the single App Blocker Accessibility Service, which also tracks usage), optionally all at once via Shizuku. Do Not Disturb and notification access are requested only by the features that need them.
+
+## Settings and sharing
+
+- [Back up and move phones](https://curbox.app/docs/settings/backup/): Save settings, rules and usage history to a file, and restore it during setup on a new phone.
+- [Share rules and Ask AI](https://curbox.app/docs/settings/share-rules/): Send groups to a friend as a .cbox file, open a shared file, and use the Ask AI button.
+- [The .cbox file format](https://curbox.app/docs/settings/cbox-format/): Field-by-field reference for Curbox rules files, with examples. Read this before you write a .cbox file.
 
 ## Focus
 
