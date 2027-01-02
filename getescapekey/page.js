@@ -211,7 +211,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     showError(null, $("formError"), error.message === "busy"
       ? "Too many requests are coming in right now. Wait a few minutes, then press Send again."
-      : "Your request couldn't be sent. Check your internet connection and try again. If it keeps failing, tap Ask for a key in the app, which opens an email instead.");
+      : "Your request couldn't be sent. Check your internet connection and try again. If it keeps failing, wait a few minutes or try another browser. Emailing us won't get you a key.");
   } finally {
     send.disabled = false;
     send.textContent = "Send request";

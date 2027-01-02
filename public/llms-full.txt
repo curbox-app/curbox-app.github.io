@@ -800,7 +800,8 @@ Curbox 8 (December 2026) was the biggest update so far. Each item has its own pa
   Turning a blocker off asks for its challenge (lost QR code or NFC tag: wait 5
   minutes instead).
 - **Escape key**: a locked-out user can send a code to the developer and get a
-  one-time key that only works on that phone. It ends every wait and unlocks
+  one-time key that only works on that phone. The only way to ask is the form at
+  https://curbox.app/getescapekey/ (emails don't get a key). It ends every wait and unlocks
   Commitment Lock.
 - **New warning screen**: a small card over the app with the user's message first.
   Earn an unlock, then pick how long; hold + to add time, each minute heavier than

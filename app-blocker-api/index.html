@@ -385,7 +385,7 @@ val status = withContext(Dispatchers.IO) {
         putString("activity", "com.example.practice.CheckRequirementActivity")
     })
 }</code></pre>
-                <p>The check activity must live in your own package, be exported, and require no manifest permission. Each package can register up to 50 requirements, and a registered ID cannot be edited in place, so a requirement a user picked never silently changes meaning. A real example is Curbox's <a href="/location-based-app-blocker/">Location Blocker</a>, an open source add-on that lets users unlock only at, or only away from, a saved place.</p>
+                <p>The check activity must live in your own package, be exported, and require no manifest permission. Each package can register up to 50 requirements, and a registered ID cannot be edited in place, so a requirement a user picked never silently changes meaning. A real example is Curbox's <a href="/location-based-app-blocker/">Location Blocker</a>, an open source add-on that lets users unlock only at, or only away from, a saved place. See <a href="/add-ons/">every app built on the API</a>, and open an issue there to add yours.</p>
 
                 <h2 id="security">Security model</h2>
                 <ul>
@@ -407,6 +407,7 @@ val status = withContext(Dispatchers.IO) {
 
                 <h2>Related</h2>
                 <p class="related">
+                    <a href="/add-ons/">Apps built on the API</a>
                     <a href="/location-based-app-blocker/">Location-based app blocker</a>
                     <a href="/pomodoro-app-blocker/">Pomodoro app blocker</a>
                     <a href="/screen-time-tracker-android/">Screen time tracker</a>

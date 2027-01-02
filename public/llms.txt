@@ -124,6 +124,7 @@ Version 8 (December 2026) added:
 - [Location-based blocking](https://curbox.app/location-based-app-blocker/): The location blocker add-on built on the Curbox API.
 - [Browser extension](https://curbox.app/website-blocker-extension/): Website blocking, feed filtering and focus mode for Chrome and Firefox.
 - [Curbox API](https://curbox.app/app-blocker-api/): Developer integration overview.
+- [Add-ons](https://curbox.app/add-ons/): Apps that use the Curbox API: Workout Unlock (unlock with a camera-counted workout), Location Blocker (unlock only at or away from a saved place) and Pomodice (a dice-based interval timer that starts focus and switches blockers). Developers can open a GitHub issue to get listed.
 - [Focus beats](https://curbox.app/focus-music-app/): Wordless focus music in 13 styles inside focus mode.
 - [Focus timelapse](https://curbox.app/study-timelapse-app/): Record a study timelapse of your desk or screen and share a focus card.
 - [Nudges](https://curbox.app/screen-time-nudges/): Friendly reminders when you scroll too long, with Chill, Balanced and Strict levels.

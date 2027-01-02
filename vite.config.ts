@@ -60,6 +60,8 @@ const guidePages = [
   'location-based-app-blocker',
   'website-blocker-extension',
   'app-blocker-api',
+  // Apps that use the Curbox API. New ones come in as issues on GitHub.
+  'add-ons',
   // Version 8 features.
   'focus-music-app',
   'study-timelapse-app',
